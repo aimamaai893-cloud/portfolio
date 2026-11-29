@@ -106,6 +106,10 @@ dialog .b{padding:20px}
 .work .client{color:var(--mute);font-size:17px}
 .work .intro{color:var(--mute);margin-top:18px;white-space:pre-line}
 .work .note{color:var(--mute);margin-top:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.case{padding:56px 0 8px}
+.ov{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin-top:8px;background:var(--soft);border-radius:20px;padding:28px}
+.ov>div+div{border-left:1px solid rgba(108,92,231,.18);padding-left:24px}
+.ov div b{font-size:15px}
 .hero-img{margin-top:36px;border-radius:20px;overflow:hidden}
 .hero-img img{width:100%;display:block}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
@@ -117,6 +121,8 @@ dialog .b{padding:20px}
 .pager a:hover{border-color:var(--accent);color:var(--accent)}
 .pager a span{color:var(--mute);font-size:13px;display:block}
 @media(max-width:760px){.gallery{grid-template-columns:1fr}}
+@media(max-width:760px){.ov{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.ov>div:nth-child(odd){border-left:0;padding-left:0}}
 </style>
 <script>window.PAGE_I18N={
  "__title__": {
@@ -138,6 +144,26 @@ dialog .b{padding:20px}
  "chip1": {
   "zh": "國內二手票券交易規劃",
   "en": "Domestic Second-hand Ticket Trading Planning"
+ },
+ "h_overview": {
+  "zh": "專案概覽<span class=\"dot\">.</span>",
+  "en": "Project Overview<span class=\"dot\">.</span>"
+ },
+ "ov_role_b": {
+  "zh": "UIUX 設計師",
+  "en": "UI/UX Designer"
+ },
+ "ov_user_b": {
+  "zh": "票券供給方、票券需求方",
+  "en": "Ticket providers, ticket requesters"
+ },
+ "ov_sys_b": {
+  "zh": "TRANSFER 數位票券安全轉移交易 APP",
+  "en": "TRANSFER Digital Ticket Secure Transfer & Trading App"
+ },
+ "ov_scope_b": {
+  "zh": "實名制票券權限安全轉移、避免誤觸個資保護法、快速購票線上釋出票券、紙本轉數位化、票券優惠",
+  "en": "Real-name ticket rights transfer, personal data protection compliance, quick online ticket purchase and release, paper-to-digital conversion, ticket discounts"
  }
 }</script>
 <script src="../assets/i18n.js"></script>
@@ -154,6 +180,15 @@ dialog .b{padding:20px}
   
   
   </div>
+  <section class="case" id="overview">
+    <div class="hd"><span>OVERVIEW</span><h2 data-i18n-html="h_overview">專案概覽<span class="dot">.</span></h2></div>
+    <div class="ov">
+      <div><b data-i18n="ov_role_b">UIUX 設計師</b></div>
+      <div><b data-i18n="ov_user_b">票券供給方、票券需求方</b></div>
+      <div><b data-i18n="ov_sys_b">TRANSFER 數位票券安全轉移交易 APP</b></div>
+      <div><b data-i18n="ov_scope_b">實名制票券權限安全轉移、避免誤觸個資保護法、快速購票線上釋出票券、紙本轉數位化、票券優惠</b></div>
+    </div>
+  </section>
   <div class="hero-img"><img src="../assets/works/transfer/transfer-5.jpg" alt="TRANSFER 數位化交易平台" data-i18n-attr="alt:title"></div>
   <div class="gallery"><figure><img loading="lazy" src="../assets/works/transfer/transfer-1.jpg" alt="TRANSFER 數位化交易平台 作品圖"></figure><figure><img loading="lazy" src="../assets/works/transfer/transfer-2.jpg" alt="TRANSFER 數位化交易平台 作品圖"></figure><figure><img loading="lazy" src="../assets/works/transfer/transfer-3.jpg" alt="TRANSFER 數位化交易平台 作品圖"></figure><figure><img loading="lazy" src="../assets/works/transfer/transfer-4.jpg" alt="TRANSFER 數位化交易平台 作品圖"></figure><figure><img loading="lazy" src="../assets/works/transfer/transfer-6.jpg" alt="TRANSFER 數位化交易平台 作品圖"></figure></div>
   <div class="pager"><a href="tifun.html"><span data-i18n="prev" style="display:inline;font-size:inherit;color:inherit">← 上一個作品</span><span data-i18n-title="tifun">Tifun 企業活動報名系統</span></a><a href="multidim.html" style="text-align:right"><span data-i18n="next" style="display:inline;font-size:inherit;color:inherit">下一個作品 →</span><span data-i18n-title="multidim">多維度國家空間資訊服務平臺</span></a></div>

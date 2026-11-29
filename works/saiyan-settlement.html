@@ -149,146 +149,138 @@ dialog .b{padding:20px}
 </style>
 <script>document.documentElement.classList.add("i18n-pending")</script>
 <script>window.PAGE_I18N={
-  "__title__": {
-    "zh": "Internal Transfer 內部轉帳｜Laly Chang 作品集",
-    "en": "Internal Transfer | Laly Chang Portfolio"
-  },
-  "__desc__": {
-    "zh": "Internal Transfer 內部轉帳｜Laly Chang，後台管理系統",
-    "en": "Internal Transfer | Laly Chang, Back-office Systems"
-  },
-  "tag": {
-    "zh": "後台管理系統",
-    "en": "Back-office Systems"
-  },
-  "h1": {
-    "zh": "Internal Transfer 內部轉帳",
-    "en": "Internal Transfer"
-  },
-  "chip1": {
-    "zh": "行政內部對帳系統",
-    "en": "Internal Reconciliation System"
-  },
-  "intro": {
-    "zh": "處理平台內部轉帳的結算後台模組，橫跨 Saiyan、MTBO（KingsPay）與 Leo 三個系統。",
-    "en": "A back-office settlement module for internal platform transfers, spanning three systems: Saiyan, MTBO (KingsPay), and Leo."
-  },
-  "h_overview": {
-    "zh": "專案概覽<span class=\"dot\">.</span>",
-    "en": "Project Overview<span class=\"dot\">.</span>"
-  },
-  "ov_role_l": {
-    "zh": "我的角色",
-    "en": "My Role"
-  },
-  "ov_role_v": {
-    "zh": "流程與介面設計",
-    "en": "Flow & interface design"
-  },
-  "ov_user_l": {
-    "zh": "使用者",
-    "en": "Users"
-  },
-  "ov_user_b": {
-    "zh": "ACC 行政人員",
-    "en": "ACC Admin Staff"
-  },
-  "ov_user_v": {
-    "zh": "金流 Provider",
-    "en": "Payment Provider"
-  },
-  "ov_sys_l": {
-    "zh": "系統",
-    "en": "Systems"
-  },
-  "ov_sys_v": {
-    "zh": "三個系統連動",
-    "en": "Three systems in sync"
-  },
-  "ov_scope_l": {
-    "zh": "範圍",
-    "en": "Scope"
-  },
-  "ov_scope_v": {
-    "zh": "狀態同步 · 對帳",
-    "en": "Status sync · Reconciliation"
-  },
-  "h_bg": {
-    "zh": "背景與問題<span class=\"dot\">.</span>",
-    "en": "Background & Problem<span class=\"dot\">.</span>"
-  },
-  "bg_p1": {
-    "zh": "ACC（用 Saiyan）與金流 Provider（用 MTBO）是合作關係，需要定期比對兩個系統的 Internal Transfer 帳目。在這之前，ACC 在 Leo（Saiyan 的前身舊系統）記帳，Provider 在 MTBO 記帳：Provider 先記帳、匯出給 ACC，ACC 再到 Leo 記帳，兩邊都要重複記帳。",
-    "en": "ACC (on Saiyan) and the payment provider (on MTBO) work as partners and need to regularly reconcile Internal Transfer records across the two systems. Before this, ACC kept its books in Leo (Saiyan's predecessor, the legacy system) while the provider recorded in MTBO: the provider recorded first, exported to ACC, and ACC recorded it again in Leo — double bookkeeping on both sides."
-  },
-  "bg_p2": {
-    "zh": "技術上 Leo 無法與 MTBO 串接，兩個系統始終連動不起來；而且 ACC 只能知道轉帳銀行、金額與手續費，用戶銀行個資得手動刪除修改後才能轉交。",
-    "en": "Technically, Leo could not integrate with MTBO, so the two systems never synced. And ACC only needed the transfer bank, amount, and fees — user bank details had to be manually removed before handover."
-  },
-  "h_flow": {
-    "zh": "使用者流程<span class=\"dot\">.</span>",
-    "en": "User Flow<span class=\"dot\">.</span>"
-  },
-  "flow_intro": {
-    "zh": "內部轉帳橫跨 Saiyan、MTBO（KingsPay）與 Leo 三個系統：Leo 是 Saiyan 的前身舊系統，流程從 Leo 開始，Saiyan 建立轉帳，MTBO 確認並更新狀態，資訊與狀態同步回 Saiyan 與 Leo。",
-    "en": "Internal transfers span three systems — Saiyan, MTBO (KingsPay), and Leo. Leo is Saiyan's predecessor, the legacy system; the flow starts in Leo, transfers are created in Saiyan, MTBO confirms and updates the status, and information and status sync back to Saiyan and Leo."
-  },
-  "h_dec": {
-    "zh": "關鍵設計決定<span class=\"dot\">.</span>",
-    "en": "Key Design Decisions<span class=\"dot\">.</span>"
-  },
-  "dec1_t": {
-    "zh": "建立前先檢查",
-    "en": "Check before creating"
-  },
-  "dec1_b": {
-    "zh": "建立轉帳前先確認是否已建過，避免重複建立。",
-    "en": "Before creating a transfer, check whether it already exists — no duplicates."
-  },
-  "dec2_t": {
-    "zh": "狀態更新集中在 MTBO",
-    "en": "Status updates live in MTBO"
-  },
-  "dec2_b": {
-    "zh": "確認與更新（Success / Reject）只在 MTBO 做，責任清楚。",
-    "en": "Confirmation and updates (Success / Reject) happen only in MTBO, so ownership is clear."
-  },
-  "dec3_t": {
-    "zh": "更新後自動同步三邊",
-    "en": "Auto-sync across all three systems"
-  },
-  "dec3_b": {
-    "zh": "狀態更新後自動同步回 Saiyan 的轉帳列表與 Leo 的報表，三邊狀態一致，不用人工對帳。",
-    "en": "After an update, the status syncs back automatically to Saiyan's transfer list and Leo's statements — all three stay consistent, with no manual reconciliation."
-  },
-  "dec4_t": {
-    "zh": "個資不進 ACC 的視野",
-    "en": "Personal data stays out of ACC's view"
-  },
-  "dec4_b": {
-    "zh": "Saiyan 可以看到轉帳已成立，但同步的資料只包含轉帳銀行、金額與手續費，用戶銀行個資不會同步過去，不用再手動刪除修改。",
-    "en": "Saiyan can see that a transfer was created, but the synced data only includes the transfer bank, amount, and fees — user bank details are never synced over, so nothing needs to be manually removed."
-  },
-  "dec5_t": {
-    "zh": "三種轉帳共用一個入口",
-    "en": "One entry for three transfer types"
-  },
-  "dec5_b": {
-    "zh": "Topup / Settlement / InterBank 共用同一個建立彈窗。",
-    "en": "Topup / Settlement / InterBank share a single create popup."
-  },
-  "h_outcome": {
-    "zh": "成果<span class=\"dot\">.</span>",
-    "en": "Outcome<span class=\"dot\">.</span>"
-  },
-  "out_cap": {
-    "zh": "Provider 的工作時間減少",
-    "en": "Reduction in provider work time"
-  },
-  "out_p": {
-    "zh": "Provider 建立項目、手動匯出的步驟減少；用戶銀行個資也不會再出現在 ACC 看得到的資料裡。",
-    "en": "The provider's steps for creating items and exporting manually are reduced — and user bank details no longer appear in any data ACC can see."
-  }
+ "__title__": {
+  "zh": "Internal Transfer 內部轉帳｜Laly Chang 作品集",
+  "en": "Internal Transfer | Laly Chang Portfolio"
+ },
+ "__desc__": {
+  "zh": "Internal Transfer 內部轉帳｜Laly Chang，後台管理系統",
+  "en": "Internal Transfer | Laly Chang, Back-office Systems"
+ },
+ "tag": {
+  "zh": "後台管理系統",
+  "en": "Back-office Systems"
+ },
+ "h1": {
+  "zh": "Internal Transfer 內部轉帳",
+  "en": "Internal Transfer"
+ },
+ "chip1": {
+  "zh": "行政內部對帳系統",
+  "en": "Internal Reconciliation System"
+ },
+ "intro": {
+  "zh": "處理平台內部轉帳的結算後台模組，橫跨 Saiyan、MTBO（KingsPay）與 Leo 三個系統。",
+  "en": "A back-office settlement module for internal platform transfers, spanning three systems: Saiyan, MTBO (KingsPay), and Leo."
+ },
+ "h_overview": {
+  "zh": "專案概覽<span class=\"dot\">.</span>",
+  "en": "Project Overview<span class=\"dot\">.</span>"
+ },
+ "ov_role_l": {
+  "zh": "我的角色",
+  "en": "My Role"
+ },
+ "ov_user_l": {
+  "zh": "使用者",
+  "en": "Users"
+ },
+ "ov_user_b": {
+  "zh": "Account Team 客戶管理團隊",
+  "en": "Account Team"
+ },
+ "ov_sys_l": {
+  "zh": "系統",
+  "en": "Systems"
+ },
+ "ov_sys_b": {
+  "zh": "橫跨 Saiyan、MTBO、Leo 三個系統",
+  "en": "Spanning three systems: Saiyan, MTBO and Leo"
+ },
+ "ov_scope_l": {
+  "zh": "範圍",
+  "en": "Scope"
+ },
+ "ov_scope_b": {
+  "zh": "處理跨平台內部轉帳的結算後台模組",
+  "en": "Settlement back-office module for cross-platform internal transfers"
+ },
+ "h_bg": {
+  "zh": "背景與問題<span class=\"dot\">.</span>",
+  "en": "Background & Problem<span class=\"dot\">.</span>"
+ },
+ "bg_p1": {
+  "zh": "ACC（用 Saiyan）與金流 Provider（用 MTBO）是合作關係，需要定期比對兩個系統的 Internal Transfer 帳目。在這之前，ACC 在 Leo（Saiyan 的前身舊系統）記帳，Provider 在 MTBO 記帳：Provider 先記帳、匯出給 ACC，ACC 再到 Leo 記帳，兩邊都要重複記帳。",
+  "en": "ACC (on Saiyan) and the payment provider (on MTBO) work as partners and need to regularly reconcile Internal Transfer records across the two systems. Before this, ACC kept its books in Leo (Saiyan's predecessor, the legacy system) while the provider recorded in MTBO: the provider recorded first, exported to ACC, and ACC recorded it again in Leo — double bookkeeping on both sides."
+ },
+ "bg_p2": {
+  "zh": "技術上 Leo 無法與 MTBO 串接，兩個系統始終連動不起來；而且 ACC 只能知道轉帳銀行、金額與手續費，用戶銀行個資得手動刪除修改後才能轉交。",
+  "en": "Technically, Leo could not integrate with MTBO, so the two systems never synced. And ACC only needed the transfer bank, amount, and fees — user bank details had to be manually removed before handover."
+ },
+ "h_flow": {
+  "zh": "使用者流程<span class=\"dot\">.</span>",
+  "en": "User Flow<span class=\"dot\">.</span>"
+ },
+ "flow_intro": {
+  "zh": "內部轉帳橫跨 Saiyan、MTBO（KingsPay）與 Leo 三個系統：Leo 是 Saiyan 的前身舊系統，流程從 Leo 開始，Saiyan 建立轉帳，MTBO 確認並更新狀態，資訊與狀態同步回 Saiyan 與 Leo。",
+  "en": "Internal transfers span three systems — Saiyan, MTBO (KingsPay), and Leo. Leo is Saiyan's predecessor, the legacy system; the flow starts in Leo, transfers are created in Saiyan, MTBO confirms and updates the status, and information and status sync back to Saiyan and Leo."
+ },
+ "h_dec": {
+  "zh": "關鍵設計決定<span class=\"dot\">.</span>",
+  "en": "Key Design Decisions<span class=\"dot\">.</span>"
+ },
+ "dec1_t": {
+  "zh": "建立前先檢查",
+  "en": "Check before creating"
+ },
+ "dec1_b": {
+  "zh": "建立轉帳前先確認是否已建過，避免重複建立。",
+  "en": "Before creating a transfer, check whether it already exists — no duplicates."
+ },
+ "dec2_t": {
+  "zh": "狀態更新集中在 MTBO",
+  "en": "Status updates live in MTBO"
+ },
+ "dec2_b": {
+  "zh": "確認與更新（Success / Reject）只在 MTBO 做，責任清楚。",
+  "en": "Confirmation and updates (Success / Reject) happen only in MTBO, so ownership is clear."
+ },
+ "dec3_t": {
+  "zh": "更新後自動同步三邊",
+  "en": "Auto-sync across all three systems"
+ },
+ "dec3_b": {
+  "zh": "狀態更新後自動同步回 Saiyan 的轉帳列表與 Leo 的報表，三邊狀態一致，不用人工對帳。",
+  "en": "After an update, the status syncs back automatically to Saiyan's transfer list and Leo's statements — all three stay consistent, with no manual reconciliation."
+ },
+ "dec4_t": {
+  "zh": "個資不進 ACC 的視野",
+  "en": "Personal data stays out of ACC's view"
+ },
+ "dec4_b": {
+  "zh": "Saiyan 可以看到轉帳已成立，但同步的資料只包含轉帳銀行、金額與手續費，用戶銀行個資不會同步過去，不用再手動刪除修改。",
+  "en": "Saiyan can see that a transfer was created, but the synced data only includes the transfer bank, amount, and fees — user bank details are never synced over, so nothing needs to be manually removed."
+ },
+ "dec5_t": {
+  "zh": "三種轉帳共用一個入口",
+  "en": "One entry for three transfer types"
+ },
+ "dec5_b": {
+  "zh": "Topup / Settlement / InterBank 共用同一個建立彈窗。",
+  "en": "Topup / Settlement / InterBank share a single create popup."
+ },
+ "h_outcome": {
+  "zh": "成果<span class=\"dot\">.</span>",
+  "en": "Outcome<span class=\"dot\">.</span>"
+ },
+ "out_cap": {
+  "zh": "Provider 的工作時間減少",
+  "en": "Reduction in provider work time"
+ },
+ "out_p": {
+  "zh": "Provider 建立項目、手動匯出的步驟減少；用戶銀行個資也不會再出現在 ACC 看得到的資料裡。",
+  "en": "The provider's steps for creating items and exporting manually are reduced — and user bank details no longer appear in any data ACC can see."
+ }
 };</script>
 <script src="../assets/i18n.js"></script>
 </head>
@@ -309,10 +301,10 @@ dialog .b{padding:20px}
   <section class="case" id="overview">
     <div class="hd"><span>OVERVIEW</span><h2 data-i18n-html="h_overview">專案概覽<span class="dot">.</span></h2></div>
     <div class="ov">
-      <div><small data-i18n="ov_role_l">我的角色</small><b>Product Designer</b><span data-i18n="ov_role_v">流程與介面設計</span></div>
-      <div><small data-i18n="ov_user_l">使用者</small><b data-i18n="ov_user_b">ACC 行政人員</b><span data-i18n="ov_user_v">金流 Provider</span></div>
-      <div><small data-i18n="ov_sys_l">系統</small><b>Saiyan · MTBO · Leo</b><span data-i18n="ov_sys_v">三個系統連動</span></div>
-      <div><small data-i18n="ov_scope_l">範圍</small><b>Internal Transfer</b><span data-i18n="ov_scope_v">狀態同步 · 對帳</span></div>
+      <div><small data-i18n="ov_role_l">我的角色</small><b>Product Designer</b></div>
+      <div><small data-i18n="ov_user_l">使用者</small><b data-i18n="ov_user_b">Account Team 客戶管理團隊</b></div>
+      <div><small data-i18n="ov_sys_l">系統</small><b data-i18n="ov_sys_b">橫跨 Saiyan、MTBO、Leo 三個系統</b></div>
+      <div><small data-i18n="ov_scope_l">範圍</small><b data-i18n="ov_scope_b">處理跨平台內部轉帳的結算後台模組</b></div>
     </div>
   </section>
   <section class="case" id="background">

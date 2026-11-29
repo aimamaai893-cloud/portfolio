@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GainCome 診健康｜形象網站｜Laly Chang 作品集</title>
-<meta name="description" content="GainCome 診健康｜形象網站｜Laly Chang，網站與平台設計">
+<title>GainCome 診健康｜Laly Chang 作品集</title>
+<meta name="description" content="GainCome 診健康｜Laly Chang，網站與平台設計">
 <meta name="theme-color" content="#6c5ce7">
 <script>document.documentElement.classList.add("i18n-pending")</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c5ce7'/%3E%3Ctext x='32' y='44' font-size='36' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3EL.%3C/text%3E%3C/svg%3E">
@@ -106,6 +106,44 @@ dialog .b{padding:20px}
 .work .client{color:var(--mute);font-size:17px}
 .work .intro{color:var(--mute);margin-top:18px;white-space:pre-line}
 .work .note{color:var(--mute);margin-top:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.case{padding:56px 0 8px}
+.ov{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin-top:8px;background:var(--soft);border-radius:20px;padding:28px}
+.ov>div+div{border-left:1px solid rgba(108,92,231,.18);padding-left:24px}
+.ov small{display:block;font-size:12px;color:var(--mute);font-weight:700;margin-bottom:6px}
+.ov b{font-size:15px;line-height:1.6}
+.hd+.bg-role{margin-top:8px}
+.bg-role{margin-top:28px}
+.bg-role h3{font-size:20px;margin:0 0 10px}
+.bg-role p{margin:0}
+.pill{display:inline-block;padding:4px 14px;border-radius:99px;color:#fff;font-size:15px;font-weight:700;vertical-align:middle}
+.pill-po{background:#4a90d9}
+.pill-ds{background:#6c5ce7}
+.res-list{margin:12px 0 0 20px}
+.res-list li{margin-bottom:8px}
+.res-note{margin-top:20px;color:var(--mute)}
+.scn{margin-top:28px;border:1px solid var(--line);border-radius:20px;padding:24px 28px}
+.scn h3{font-size:20px;margin-bottom:16px}
+.scn-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.scn h4{font-size:13px;letter-spacing:.12em;color:var(--mute);margin-bottom:8px}
+.scn ul{margin:0 0 0 20px}
+.scn ul li{margin-bottom:6px}
+.scn .out{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-weight:700}
+.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+.ai-card{border:1px solid var(--line);border-radius:20px;padding:24px}
+.ai-card h3{font-size:18px;margin-bottom:4px}
+.ai-card small{display:block;color:var(--accent);font-weight:700;font-size:13px;margin-bottom:10px}
+.ai-card p{margin:0;color:var(--mute)}
+.ai-note{margin-top:20px;font-weight:700}
+.road-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:8px}
+.road-card{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--soft)}
+.road-card h3{font-size:18px}
+.road-card .date{color:var(--mute);font-size:14px}
+.road-card ul{margin:12px 0 0 20px}
+.road-card ul li{margin-bottom:4px}
+.road-card .gate{margin-top:12px;font-size:14px;font-weight:700;color:var(--accent)}
+html[lang="en"] .hd>span{display:none}
+@media(max-width:760px){.ov{grid-template-columns:1fr 1fr}.ov>div:nth-child(odd){border-left:0;padding-left:0}.scn-grid{grid-template-columns:1fr}.ai-grid{grid-template-columns:1fr}.road-grid{grid-template-columns:1fr}}
+
 .hero-img{margin-top:36px;border-radius:20px;overflow:hidden}
 .hero-img img{width:100%;display:block}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
@@ -120,28 +158,312 @@ dialog .b{padding:20px}
 </style>
 <script>window.PAGE_I18N={
  "__title__": {
-  "zh": "GainCome 診健康｜形象網站｜Laly Chang 作品集",
-  "en": "GainCome Dental Health | Brand Website | Laly Chang Portfolio"
+  "zh": "GainCome 診健康｜Laly Chang 作品集",
+  "en": "GainCome Dental Health | Laly Chang Portfolio"
  },
  "__desc__": {
-  "zh": "GainCome 診健康｜形象網站｜Laly Chang，網站與平台設計",
-  "en": "GainCome Dental Health | Brand Website | Laly Chang, Web & Platform Design"
+  "zh": "GainCome 診健康｜Laly Chang，網站與平台設計",
+  "en": "GainCome Dental Health | Laly Chang, Web & Platform Design"
  },
  "tag": {
   "zh": "網站與平台設計",
   "en": "Web & Platform Design"
  },
  "title": {
-  "zh": "GainCome 診健康｜形象網站",
-  "en": "GainCome Dental Health | Brand Website"
+  "zh": "GainCome 診健康",
+  "en": "GainCome Dental Health"
  },
  "chip1": {
-  "zh": "形象網站設計",
-  "en": "Brand website design"
+  "zh": "Cloud HIS 智慧診所管理系統",
+  "en": "Cloud HIS Smart Clinic Management System"
  },
  "intro": {
-  "zh": "給已經開業、有兩位以上醫師的牙醫診所。GainCome 診健康把看診、庫存、醫師拆帳和薪資放進同一套系統，形象網站以實際作業情境呈現產品價值，月底不用再對 Excel。",
-  "en": "For dental clinics already in practice with two or more dentists. GainCome Dental Health puts appointments, inventory, doctor revenue-split and payroll in one system, and the brand website shows the product's value through real work scenarios — no more reconciling Excel at month-end."
+  "zh": "給已經開業、有兩位以上醫師的牙醫診所。輸入一次療程，庫存、醫師拆帳、薪資跟著走——GainCome 診健康把看診、庫存、拆帳、薪資和自費分期放進同一套 Cloud HIS。",
+  "en": "For independent dental clinics already in practice with two or more dentists. Enter a procedure once, and stock, dentist pay split and payroll follow — GainCome Dental Health puts appointments, inventory, pay split, payroll and self-pay plans in one Cloud HIS."
+ },
+ "h_overview": {
+  "zh": "專案概覽<span class=\"dot\">.</span>",
+  "en": "Project Overview<span class=\"dot\">.</span>"
+ },
+ "ov_role_l": {
+  "zh": "我的角色",
+  "en": "My Role"
+ },
+ "ov_role_b": {
+  "zh": "Product Owner + Product Designer",
+  "en": "Product Owner + Product Designer"
+ },
+ "ov_user_l": {
+  "zh": "使用者",
+  "en": "Users"
+ },
+ "ov_user_b": {
+  "zh": "獨立牙醫診所：院長、醫師、櫃檯、助理",
+  "en": "Independent dental clinic team: owner, dentists, front desk, assistants"
+ },
+ "ov_sys_l": {
+  "zh": "系統",
+  "en": "System"
+ },
+ "ov_sys_b": {
+  "zh": "GainCome Cloud HIS 智慧診所管理系統",
+  "en": "GainCome Cloud HIS Smart Clinic Management System"
+ },
+ "ov_scope_l": {
+  "zh": "範圍",
+  "en": "Scope"
+ },
+ "ov_scope_b": {
+  "zh": "掛號看診、庫存、醫師拆帳、排班與薪資、自費分期、AI 助理",
+  "en": "Appointments, inventory, dentist pay split, rosters & payroll, self-pay plans, AI assistant"
+ },
+ "h_role": {
+  "zh": "我的角色<span class=\"dot\">.</span>",
+  "en": "My Role<span class=\"dot\">.</span>"
+ },
+ "role_po_t": {
+  "zh": "產品負責人",
+  "en": "Product Owner"
+ },
+ "role_po_p": {
+  "zh": "產品方向與優先順序：以診所訪談與競品缺口決定先做什麼。分階段交付與驗證：MVP → Phase 1 → Phase 2，每個階段都有明確的 Gate 與成功標準；2027 年 2 月 19 日做 Go / Pivot / Stop 決策。",
+  "en": "Product direction and priorities: deciding what to build first from clinic interviews and competitor gaps. Phased delivery and validation: MVP → Phase 1 → Phase 2, each with a clear gate and success criteria; Go / Pivot / Stop decision on Feb 19, 2027."
+ },
+ "role_ds_t": {
+  "zh": "產品設計師",
+  "en": "Product Designer"
+ },
+ "role_ds_p": {
+  "zh": "使用者研究與情境流程：診所訪談、三個日常作業情境的現況與目標流程。AI 助理體驗：申報檢查、健保規則查詢、人力調度，都以「AI 建議、人員確認」為原則。形象網站設計：以實際作業情境呈現產品價值。",
+  "en": "User research and scenario flows: clinic interviews, and current-vs-target flows for three daily scenarios. AI assistant experience: claim checks, NHI rule lookup and staffing help — always \"AI suggests, people confirm\". Brand website design: showing the product value through real work scenarios."
+ },
+ "h_bg": {
+  "zh": "背景與問題<span class=\"dot\">.</span>",
+  "en": "Background & Problem<span class=\"dot\">.</span>"
+ },
+ "bg_p": {
+  "zh": "診所每天靠 HIS、Excel、紙本和付費加購模組撐著。系統只處理了約一成的工作，剩下的全是人工——月底再把紙上的紀錄一筆一筆打進系統。",
+  "en": "Clinics run every day on an HIS plus Excel, paper and paid add-ons. The system handles about 10% of the work; the rest is done by hand — and typed in at month end."
+ },
+ "stat1_b": {
+  "zh": "1.5+ 小時",
+  "en": "1.5+ hours"
+ },
+ "stat1_s": {
+  "zh": "每月人工重建班表",
+  "en": "rebuilding rosters by hand every month"
+ },
+ "stat2_b": {
+  "zh": "~90%",
+  "en": "~90%"
+ },
+ "stat2_s": {
+  "zh": "庫存紀錄仍在紙上",
+  "en": "of stock records still kept on paper"
+ },
+ "stat3_b": {
+  "zh": "~90%",
+  "en": "~90%"
+ },
+ "stat3_s": {
+  "zh": "採購單人工處理",
+  "en": "of purchase orders handled by hand"
+ },
+ "h_research": {
+  "zh": "前期研究<span class=\"dot\">.</span>",
+  "en": "Early Research<span class=\"dot\">.</span>"
+ },
+ "res_lead": {
+  "zh": "2026 年 11 月 27 日，訪談一間使用樂晴的獨立牙醫診所，受訪者負責行政、帳務與管理。目標客群是已開業多年、2 位以上醫師、有植牙與矯正等自費項目的獨立健保診所——全台共 7,128 間牙醫診所。",
+  "en": "On Nov 27, 2026, we interviewed an independent dental clinic on Leqing; the interviewee runs admin, accounts and management. Our target is independent NHI-contracted clinics, running for years, with two or more dentists and self-pay work such as implants and orthodontics — 7,128 dental clinics in Taiwan."
+ },
+ "res_list_t": {
+  "zh": "她最想修好的五件事，依序是：",
+  "en": "What she wants fixed, in her order:"
+ },
+ "res_list": {
+  "zh": "<li>庫存進出與醫師拆帳——條碼、分裝、診所計價規則</li><li>手術材料單——醫師挑選、助理簽收</li><li>未完成療程與未收餘款——依期間與療程類型篩選</li><li>技工單——目前走 LINE 與 email，沒有系統涵蓋</li><li>照片與掃描檔——自動歸檔到病人名下</li>",
+  "en": "<li>Stock in and out, and the dentist pay split — barcodes, split packs, per-clinic costing rules</li><li>Surgery material slips — picked by the dentist, signed for by the assistant</li><li>Unfinished treatments and unpaid balances — filtered by period and treatment type</li><li>Lab work orders — run on LINE and email today; no system covers it</li><li>Photos and scans — filed to the patient automatically</li>"
+ },
+ "res_note": {
+  "zh": "轉換條件：需要熟悉健保的人到場協助；預算約多 NT$10K（期間不確定）；要在她自己的資料與條碼上 demo。樣本目前只有這一間診所（n = 1）。",
+  "en": "To switch, she wants an NHI-savvy person on site, a budget of about NT$10K more (period unclear), and a demo on her own data and barcodes. So far this is one clinic (n = 1)."
+ },
+ "h_scen": {
+  "zh": "三個情境<span class=\"dot\">.</span>",
+  "en": "Three Scenarios<span class=\"dot\">.</span>"
+ },
+ "scn_cur": {
+  "zh": "現況",
+  "en": "Current"
+ },
+ "scn_with": {
+  "zh": "使用 GainCome 後",
+  "en": "With GainCome"
+ },
+ "scn1_t": {
+  "zh": "情境一 · 植牙：從診療椅到薪資單（Phase 1）",
+  "en": "Scenario 1 · An implant, from chair to payslip (Phase 1)"
+ },
+ "scn1_c": {
+  "zh": "<li>材料寫在紙上</li><li>月底才打進系統</li><li>2–4 位醫師同一療程，拆帳手算</li>",
+  "en": "<li>Materials written on paper</li><li>Typed in at month end</li><li>2–4 dentists on one treatment; pay split by hand</li>"
+ },
+ "scn1_w": {
+  "zh": "<li>療程代碼帶出材料</li><li>助理掃描植體批號</li><li>庫存與拆帳當次更新</li>",
+  "en": "<li>Procedure code brings up materials</li><li>Assistant scans the implant lot</li><li>Stock and dentist split update same visit</li>"
+ },
+ "scn1_o": {
+  "zh": "月底不用再打字；拆帳不再漏材料；批號可追溯到病人。",
+  "en": "No month-end typing. No missed materials in pay. Lot traceable per patient."
+ },
+ "scn2_t": {
+  "zh": "情境二 · 排班與薪資（Phase 1）",
+  "en": "Scenario 2 · Next month's roster and this month's pay (Phase 1)"
+ },
+ "scn2_c": {
+  "zh": "<li>班表在 Excel 重建</li><li>請假、換班用聊天軟體傳</li><li>薪資從各檔案拼湊，每月約 1.5 小時以上</li>",
+  "en": "<li>Roster rebuilt in Excel</li><li>Leave and swaps arrive by chat</li><li>Pay pieced together from files, ≈ 1.5 h+ a month</li>"
+ },
+ "scn2_w": {
+  "zh": "<li>醫師與員工同一張班表</li><li>請假在系統內申請</li><li>打卡對上排班</li>",
+  "en": "<li>Dentists and staff in one roster</li><li>Leave requested in the system</li><li>Clock-ins matched to the roster</li>"
+ },
+ "scn2_o": {
+  "zh": "排班時間 −50%（試點目標）；每月不用重建 Excel；出勤直接流入薪資。",
+  "en": "−50% roster time (pilot target). No monthly Excel rebuild. Attendance flows into payroll."
+ },
+ "scn3_t": {
+  "zh": "情境三 · 矯正分期（MVP）",
+  "en": "Scenario 3 · An orthodontic plan, paid in instalments (MVP)"
+ },
+ "scn3_c": {
+  "zh": "<li>同意書紙本簽署</li><li>預收款在 HIS 外追蹤</li><li>退款手算，總數常對不上</li>",
+  "en": "<li>Consent signed on paper</li><li>Prepayments tracked outside the HIS</li><li>Refunds worked out by hand; totals often don’t match</li>"
+ },
+ "scn3_w": {
+  "zh": "<li>平板簽署計畫</li><li>分期一次排定</li><li>每筆付款綁定計畫，每日結帳顯示預收與已實現</li>",
+  "en": "<li>Plan signed on a tablet</li><li>Instalments scheduled at once</li><li>Each payment tied to the plan; daily close shows prepaid vs earned</li>"
+ },
+ "scn3_o": {
+  "zh": "預收款每天都對得上；退款綁定計畫；醫師拆帳正確帶入。",
+  "en": "Prepayments match every day. Refunds tied to the plan. Dentist split fed correctly."
+ },
+ "h_ai": {
+  "zh": "AI 助理<span class=\"dot\">.</span>",
+  "en": "AI Assistant<span class=\"dot\">.</span>"
+ },
+ "ai_lead": {
+  "zh": "AI 是給經營診所的人用的。",
+  "en": "AI for the people who run the clinic."
+ },
+ "ai1_t": {
+  "zh": "申報檢查",
+  "en": "Claim check"
+ },
+ "ai1_who": {
+  "zh": "櫃檯 · 月結申報前",
+  "en": "Front desk · before the monthly claim"
+ },
+ "ai1_d": {
+  "zh": "這個月申報準備好了嗎？等你簽核，送出前先檢查過。",
+  "en": "Is this month's claim ready? Waiting for your sign-off. Checked before it's sent."
+ },
+ "ai2_t": {
+  "zh": "健保規則查詢",
+  "en": "Code and rule lookup"
+ },
+ "ai2_who": {
+  "zh": "櫃檯、助理 · 看診中",
+  "en": "Front desk, assistants · during a visit"
+ },
+ "ai2_d": {
+  "zh": "這兩個代碼可以同一診次申報嗎？每個答案都附規則來源。",
+  "en": "Can these two codes go together? Every answer shows its rule."
+ },
+ "ai3_t": {
+  "zh": "營運助理",
+  "en": "Operations assistant"
+ },
+ "ai3_who": {
+  "zh": "櫃檯、主管 · 隨時",
+  "en": "Front desk, manager · any time"
+ },
+ "ai3_d": {
+  "zh": "星期四誰可以代班？答案來自你自己的班表。",
+  "en": "Who can cover Thursday? Answers come from your own roster."
+ },
+ "ai_note": {
+  "zh": "AI 建議，人員確認。沒有人簽核，就不會送出任何申報。",
+  "en": "AI suggests; staff and dentists confirm. Nothing is claimed without a person's sign-off."
+ },
+ "h_road": {
+  "zh": "產品路線<span class=\"dot\">.</span>",
+  "en": "Roadmap<span class=\"dot\">.</span>"
+ },
+ "rd1_t": {
+  "zh": "MVP",
+  "en": "MVP"
+ },
+ "rd1_d": {
+  "zh": "2026 年 12 月",
+  "en": "Dec 2026"
+ },
+ "rd1_items": {
+  "zh": "<li>跑完正常的一天</li><li>掛號到日結</li><li>自費分期</li><li>離線、NHI 測試連線</li>",
+  "en": "<li>Run a normal clinic day</li><li>Booking to daily close</li><li>Self-pay instalments</li><li>Offline, NHI test link</li>"
+ },
+ "rd1_g": {
+  "zh": "Gate：完整跑完一個診所日",
+  "en": "Gate: one full clinic day"
+ },
+ "rd2_t": {
+  "zh": "Phase 1",
+  "en": "Phase 1"
+ },
+ "rd2_d": {
+  "zh": "2027 年 1–2 月",
+  "en": "Jan – Feb 2027"
+ },
+ "rd2_items": {
+  "zh": "<li>把錢算對</li><li>依療程扣庫存</li><li>醫師拆帳</li><li>排班與薪資</li>",
+  "en": "<li>Get the money right</li><li>Stock per procedure</li><li>Dentist pay split</li><li>Rosters and payroll</li>"
+ },
+ "rd2_g": {
+  "zh": "Gate：1+ 合作意向書",
+  "en": "Gate: 1+ letter of intent"
+ },
+ "rd3_t": {
+  "zh": "Phase 2 · 若 Go",
+  "en": "Phase 2 · If Go"
+ },
+ "rd3_d": {
+  "zh": "2027 年 2 月 20 日–12 月",
+  "en": "Feb 20 – Dec 2027"
+ },
+ "rd3_items": {
+  "zh": "<li>上線，加 AI</li><li>正式 NHI 申報</li><li>AI 助理</li><li>院長報表</li>",
+  "en": "<li>Go live, add AI</li><li>Live NHI claims</li><li>AI assistants</li><li>Owner reports</li>"
+ },
+ "rd3_g": {
+  "zh": "Gate：10 間付費診所",
+  "en": "Gate: 10 paying clinics"
+ },
+ "rd4_t": {
+  "zh": "Growth",
+  "en": "Growth"
+ },
+ "rd4_d": {
+  "zh": "2028 年起",
+  "en": "2028 on"
+ },
+ "rd4_items": {
+  "zh": "<li>擴大到更多診所</li><li>小型連鎖</li><li>多分院</li><li>技工單</li>",
+  "en": "<li>Grow to more clinics</li><li>Small chains</li><li>Multiple branches</li><li>Lab work orders</li>"
+ },
+ "rd4_g": {
+  "zh": "Gate：100 間付費診所",
+  "en": "Gate: 100 paying clinics"
  }
 }</script>
 <script src="../assets/i18n.js"></script>
@@ -151,15 +473,98 @@ dialog .b{padding:20px}
 <main class="wrap work">
   <a class="back" href="../index.html#work" data-i18n="back">← 回到作品列表</a>
   <div><span class="tag" data-i18n="tag">網站與平台設計</span>
-  <h1 data-i18n="title">GainCome 診健康｜形象網站</h1>
+  <h1 data-i18n="title">GainCome 診健康</h1>
   
-  <div class="chips"><span data-i18n="chip1">形象網站設計</span></div>
+  <div class="chips"><span data-i18n="chip1">Cloud HIS 智慧診所管理系統</span></div>
   <p class="note" data-i18n="note">為保護客戶/作品原始設計檔案，本頁面展示的設計作品均經過降畫質處理。</p>
-  <p class="intro" data-i18n="intro">給已經開業、有兩位以上醫師的牙醫診所。GainCome 診健康把看診、庫存、醫師拆帳和薪資放進同一套系統，形象網站以實際作業情境呈現產品價值，月底不用再對 Excel。</p>
+  <p class="intro" data-i18n="intro">給已經開業、有兩位以上醫師的牙醫診所。輸入一次療程，庫存、醫師拆帳、薪資跟著走——GainCome 診健康把看診、庫存、拆帳、薪資和自費分期放進同一套 Cloud HIS。</p>
   
   
   </div>
-  <div class="hero-img"><img src="../assets/GainCome_Dental.png" alt="GainCome 診健康｜形象網站" data-i18n-attr="alt:title"></div>
+  <div class="hero-img"><img src="../assets/GainCome_Dental.png" alt="GainCome 診健康" data-i18n-attr="alt:title"></div>
+
+  <section class="case" id="overview">
+    <div class="hd"><span>OVERVIEW</span><h2 data-i18n-html="h_overview">專案概覽<span class="dot">.</span></h2></div>
+    <div class="ov">
+      <div><small data-i18n="ov_role_l">我的角色</small><b data-i18n="ov_role_b">Product Owner + Product Designer</b></div>
+      <div><small data-i18n="ov_user_l">使用者</small><b data-i18n="ov_user_b">獨立牙醫診所：院長、醫師、櫃檯、助理</b></div>
+      <div><small data-i18n="ov_sys_l">系統</small><b data-i18n="ov_sys_b">GainCome Cloud HIS 智慧診所管理系統</b></div>
+      <div><small data-i18n="ov_scope_l">範圍</small><b data-i18n="ov_scope_b">掛號看診、庫存、醫師拆帳、排班與薪資、自費分期、AI 助理</b></div>
+    </div>
+  </section>
+  <section class="case" id="role">
+    <div class="hd"><span>MY ROLE</span><h2 data-i18n-html="h_role">我的角色<span class="dot">.</span></h2></div>
+    <div class="bg-role">
+      <h3><span class="pill pill-po">Product Owner</span> <span data-i18n="role_po_t">產品負責人</span></h3>
+      <p data-i18n="role_po_p">產品方向與優先順序：以診所訪談與競品缺口決定先做什麼。分階段交付與驗證：MVP → Phase 1 → Phase 2，每個階段都有明確的 Gate 與成功標準；2027 年 2 月 19 日做 Go / Pivot / Stop 決策。</p>
+    </div>
+    <div class="bg-role">
+      <h3><span class="pill pill-ds">Product Designer</span> <span data-i18n="role_ds_t">產品設計師</span></h3>
+      <p data-i18n="role_ds_p">使用者研究與情境流程：診所訪談、三個日常作業情境的現況與目標流程。AI 助理體驗：申報檢查、健保規則查詢、人力調度，都以「AI 建議、人員確認」為原則。形象網站設計：以實際作業情境呈現產品價值。</p>
+    </div>
+  </section>
+  <section class="case" id="background">
+    <div class="hd"><span>BACKGROUND</span><h2 data-i18n-html="h_bg">背景與問題<span class="dot">.</span></h2></div>
+    <p data-i18n="bg_p">診所每天靠 HIS、Excel、紙本和付費加購模組撐著。系統只處理了約一成的工作，剩下的全是人工——月底再把紙上的紀錄一筆一筆打進系統。</p>
+    <div class="stats" style="margin-top:28px">
+      <div><b data-i18n="stat1_b">1.5+ 小時</b><span data-i18n="stat1_s">每月人工重建班表</span></div>
+      <div><b data-i18n="stat2_b">~90%</b><span data-i18n="stat2_s">庫存紀錄仍在紙上</span></div>
+      <div><b data-i18n="stat3_b">~90%</b><span data-i18n="stat3_s">採購單人工處理</span></div>
+    </div>
+  </section>
+  <section class="case" id="research">
+    <div class="hd"><span>RESEARCH</span><h2 data-i18n-html="h_research">前期研究<span class="dot">.</span></h2></div>
+    <p data-i18n="res_lead">2026 年 11 月 27 日，訪談一間使用樂晴的獨立牙醫診所，受訪者負責行政、帳務與管理。目標客群是已開業多年、2 位以上醫師、有植牙與矯正等自費項目的獨立健保診所——全台共 7,128 間牙醫診所。</p>
+    <p style="margin-top:20px" data-i18n="res_list_t">她最想修好的五件事，依序是：</p>
+    <ol class="res-list" data-i18n-html="res_list"><li>庫存進出與醫師拆帳——條碼、分裝、診所計價規則</li><li>手術材料單——醫師挑選、助理簽收</li><li>未完成療程與未收餘款——依期間與療程類型篩選</li><li>技工單——目前走 LINE 與 email，沒有系統涵蓋</li><li>照片與掃描檔——自動歸檔到病人名下</li></ol>
+    <p class="res-note" data-i18n="res_note">轉換條件：需要熟悉健保的人到場協助；預算約多 NT$10K（期間不確定）；要在她自己的資料與條碼上 demo。樣本目前只有這一間診所（n = 1）。</p>
+  </section>
+  <section class="case" id="scenarios">
+    <div class="hd"><span>SCENARIOS</span><h2 data-i18n-html="h_scen">三個情境<span class="dot">.</span></h2></div>
+    <div class="scn">
+      <h3 data-i18n="scn1_t">情境一 · 植牙：從診療椅到薪資單（Phase 1）</h3>
+      <div class="scn-grid">
+        <div><h4 data-i18n="scn_cur">現況</h4><ul data-i18n-html="scn1_c"><li>材料寫在紙上</li><li>月底才打進系統</li><li>2–4 位醫師同一療程，拆帳手算</li></ul></div>
+        <div><h4 data-i18n="scn_with">使用 GainCome 後</h4><ul data-i18n-html="scn1_w"><li>療程代碼帶出材料</li><li>助理掃描植體批號</li><li>庫存與拆帳當次更新</li></ul></div>
+      </div>
+      <p class="out" data-i18n="scn1_o">月底不用再打字；拆帳不再漏材料；批號可追溯到病人。</p>
+    </div>
+    <div class="scn">
+      <h3 data-i18n="scn2_t">情境二 · 排班與薪資（Phase 1）</h3>
+      <div class="scn-grid">
+        <div><h4 data-i18n="scn_cur">現況</h4><ul data-i18n-html="scn2_c"><li>班表在 Excel 重建</li><li>請假、換班用聊天軟體傳</li><li>薪資從各檔案拼湊，每月約 1.5 小時以上</li></ul></div>
+        <div><h4 data-i18n="scn_with">使用 GainCome 後</h4><ul data-i18n-html="scn2_w"><li>醫師與員工同一張班表</li><li>請假在系統內申請</li><li>打卡對上排班</li></ul></div>
+      </div>
+      <p class="out" data-i18n="scn2_o">排班時間 −50%（試點目標）；每月不用重建 Excel；出勤直接流入薪資。</p>
+    </div>
+    <div class="scn">
+      <h3 data-i18n="scn3_t">情境三 · 矯正分期（MVP）</h3>
+      <div class="scn-grid">
+        <div><h4 data-i18n="scn_cur">現況</h4><ul data-i18n-html="scn3_c"><li>同意書紙本簽署</li><li>預收款在 HIS 外追蹤</li><li>退款手算，總數常對不上</li></ul></div>
+        <div><h4 data-i18n="scn_with">使用 GainCome 後</h4><ul data-i18n-html="scn3_w"><li>平板簽署計畫</li><li>分期一次排定</li><li>每筆付款綁定計畫，每日結帳顯示預收與已實現</li></ul></div>
+      </div>
+      <p class="out" data-i18n="scn3_o">預收款每天都對得上；退款綁定計畫；醫師拆帳正確帶入。</p>
+    </div>
+  </section>
+  <section class="case" id="ai">
+    <div class="hd"><span>AI IN DAILY WORK</span><h2 data-i18n-html="h_ai">AI 助理<span class="dot">.</span></h2></div>
+    <p data-i18n="ai_lead">AI 是給經營診所的人用的。</p>
+    <div class="ai-grid">
+      <div class="ai-card"><h3 data-i18n="ai1_t">申報檢查</h3><small data-i18n="ai1_who">櫃檯 · 月結申報前</small><p data-i18n="ai1_d">這個月申報準備好了嗎？等你簽核，送出前先檢查過。</p></div>
+      <div class="ai-card"><h3 data-i18n="ai2_t">健保規則查詢</h3><small data-i18n="ai2_who">櫃檯、助理 · 看診中</small><p data-i18n="ai2_d">這兩個代碼可以同一診次申報嗎？每個答案都附規則來源。</p></div>
+      <div class="ai-card"><h3 data-i18n="ai3_t">營運助理</h3><small data-i18n="ai3_who">櫃檯、主管 · 隨時</small><p data-i18n="ai3_d">星期四誰可以代班？答案來自你自己的班表。</p></div>
+    </div>
+    <p class="ai-note" data-i18n="ai_note">AI 建議，人員確認。沒有人簽核，就不會送出任何申報。</p>
+  </section>
+  <section class="case" id="roadmap">
+    <div class="hd"><span>ROADMAP</span><h2 data-i18n-html="h_road">產品路線<span class="dot">.</span></h2></div>
+    <div class="road-grid">
+      <div class="road-card"><h3 data-i18n="rd1_t">MVP</h3><div class="date" data-i18n="rd1_d">2026 年 12 月</div><ul data-i18n-html="rd1_items"><li>跑完正常的一天</li><li>掛號到日結</li><li>自費分期</li><li>離線、NHI 測試連線</li></ul><div class="gate" data-i18n="rd1_g">Gate：完整跑完一個診所日</div></div>
+      <div class="road-card"><h3 data-i18n="rd2_t">Phase 1</h3><div class="date" data-i18n="rd2_d">2027 年 1–2 月</div><ul data-i18n-html="rd2_items"><li>把錢算對</li><li>依療程扣庫存</li><li>醫師拆帳</li><li>排班與薪資</li></ul><div class="gate" data-i18n="rd2_g">Gate：1+ 合作意向書</div></div>
+      <div class="road-card"><h3 data-i18n="rd3_t">Phase 2 · 若 Go</h3><div class="date" data-i18n="rd3_d">2027 年 2 月 20 日–12 月</div><ul data-i18n-html="rd3_items"><li>上線，加 AI</li><li>正式 NHI 申報</li><li>AI 助理</li><li>院長報表</li></ul><div class="gate" data-i18n="rd3_g">Gate：10 間付費診所</div></div>
+      <div class="road-card"><h3 data-i18n="rd4_t">Growth</h3><div class="date" data-i18n="rd4_d">2028 年起</div><ul data-i18n-html="rd4_items"><li>擴大到更多診所</li><li>小型連鎖</li><li>多分院</li><li>技工單</li></ul><div class="gate" data-i18n="rd4_g">Gate：100 間付費診所</div></div>
+    </div>
+  </section>
   <div class="pager"><a href="cleaner-3d.html"><span data-i18n="prev" style="display:inline;font-size:inherit;color:inherit">← 上一個作品</span><span data-i18n-title="cleaner-3d">The Cleaner 護攤娛樂海灘涼鞋</span></a></div>
 </main>
 <footer><div class="wrap"><h2 data-i18n-html="foot_h">與我聯絡<span class="dot">.</span></h2><p data-i18n="foot_p">歡迎透過以下方式與我聯絡。</p><a class="btn" href="mailto:lalydesignwork2023@gmail.com">lalydesignwork2023@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/laly-chang-350393335" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://medium.com/@lalydesignwork2023" target="_blank" rel="noopener" data-i18n="foot_medium">Medium</a><small data-i18n="foot_copy">© 2026 Laly Chang · Laly.Lab 品牌實驗室</small></div></footer>
