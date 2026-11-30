@@ -113,13 +113,12 @@ dialog .b{padding:20px}
 .gallery img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery.single{grid-template-columns:1fr}
 .flow{padding:56px 0 8px}
-.flow-intro{color:var(--mute);margin-top:12px}
 .fc-wrap{max-width:1040px;margin:28px auto 0}.fc-wrap svg{width:100%;height:auto;display:block}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 28px}
 .legend span{border:1.5px solid var(--line);border-radius:99px;padding:5px 14px;font-size:13px;color:var(--mute);background:#fff}
 .legend .lg-s{border-color:#4a90d9;color:#1e5f9e}
 .legend .lg-m{border-color:#6c5ce7;color:#5748c9}
-.legend .lg-l{border-color:#a78bfa;color:#7c5cd6}
+.legend .lg-l{border-color:#b5b5bd;color:#6b6b7b}
 .legend .lg-d{border-color:#1b1b24;color:#1b1b24}
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:56px 0 8px}
 .pager a{border:1.5px solid var(--line);border-radius:99px;padding:10px 22px;font-size:15px}
@@ -133,12 +132,6 @@ dialog .b{padding:20px}
 .ov div small{display:block;color:var(--mute);font-size:12px;letter-spacing:.12em;font-weight:700;margin-bottom:4px}
 .ov div b{font-size:15px}
 .ov div span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
-.dec{margin-top:8px;}
-.dec>div{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
-.dec>div:last-child{border-bottom:0}
-.dec i{font-style:normal;font-weight:700;color:var(--accent);font-size:20px;line-height:1.4;flex:none}
-.dec b{display:block;font-size:16px}
-.dec span{color:var(--mute);font-size:15px}
 .outcome{margin-top:8px;background:var(--soft);border-radius:20px;padding:32px;text-align:center}
 .outcome b{display:block;font-size:clamp(40px,6vw,56px);font-weight:700;color:var(--accent);line-height:1.1}
 .outcome>span{font-size:15px;color:var(--mute)}
@@ -206,64 +199,16 @@ dialog .b{padding:20px}
   "en": "Background & Problem<span class=\"dot\">.</span>"
  },
  "bg_p1": {
-  "zh": "ACC（用 Saiyan）與金流 Provider（用 MTBO）是合作關係，需要定期比對兩個系統的 Internal Transfer 帳目。在這之前，ACC 在 Leo（Saiyan 的前身舊系統）記帳，Provider 在 MTBO 記帳：Provider 先記帳、匯出給 ACC，ACC 再到 Leo 記帳，兩邊都要重複記帳。",
-  "en": "ACC (on Saiyan) and the payment provider (on MTBO) work as partners and need to regularly reconcile Internal Transfer records across the two systems. Before this, ACC kept its books in Leo (Saiyan's predecessor, the legacy system) while the provider recorded in MTBO: the provider recorded first, exported to ACC, and ACC recorded it again in Leo — double bookkeeping on both sides."
+  "zh": "Account team（使用 Saiyan）與金流服務商（使用 MTBO）需定期核對內部轉帳帳目。過去雙方分別使用 Leo（Saiyan 前身）與 MTBO 記帳，由金流服務商匯出資料，再由 Account team 手動登錄，造成重複記帳。",
+  "en": "The Account team (using Saiyan) and the payment provider (using MTBO) need to regularly reconcile internal transfer records. Previously, each side kept its own books — Leo (Saiyan’s predecessor) and MTBO — with the payment provider exporting the data for the Account team to enter by hand, causing double bookkeeping."
  },
  "bg_p2": {
-  "zh": "技術上 Leo 無法與 MTBO 串接，兩個系統始終連動不起來；而且 ACC 只能知道轉帳銀行、金額與手續費，用戶銀行個資得手動刪除修改後才能轉交。",
-  "en": "Technically, Leo could not integrate with MTBO, so the two systems never synced. And ACC only needed the transfer bank, amount, and fees — user bank details had to be manually removed before handover."
+  "zh": "由於兩套系統無法串接，帳務無法自動同步，資料交接前還需人工處理用戶銀行個資，增加作業負擔與核帳複雜度。",
+  "en": "Because the two systems could not be connected, records could not sync automatically, and user bank details had to be handled manually before every handover — adding workload and reconciliation complexity."
  },
  "h_flow": {
   "zh": "使用者流程<span class=\"dot\">.</span>",
   "en": "User Flow<span class=\"dot\">.</span>"
- },
- "flow_intro": {
-  "zh": "內部轉帳橫跨 Saiyan、MTBO（KingsPay）與 Leo 三個系統：Leo 是 Saiyan 的前身舊系統，流程從 Leo 開始，Saiyan 建立轉帳，MTBO 確認並更新狀態，資訊與狀態同步回 Saiyan 與 Leo。",
-  "en": "Internal transfers span three systems — Saiyan, MTBO (KingsPay), and Leo. Leo is Saiyan's predecessor, the legacy system; the flow starts in Leo, transfers are created in Saiyan, MTBO confirms and updates the status, and information and status sync back to Saiyan and Leo."
- },
- "h_dec": {
-  "zh": "關鍵設計決定<span class=\"dot\">.</span>",
-  "en": "Key Design Decisions<span class=\"dot\">.</span>"
- },
- "dec1_t": {
-  "zh": "建立前先檢查",
-  "en": "Check before creating"
- },
- "dec1_b": {
-  "zh": "建立轉帳前先確認是否已建過，避免重複建立。",
-  "en": "Before creating a transfer, check whether it already exists — no duplicates."
- },
- "dec2_t": {
-  "zh": "狀態更新集中在 MTBO",
-  "en": "Status updates live in MTBO"
- },
- "dec2_b": {
-  "zh": "確認與更新（Success / Reject）只在 MTBO 做，責任清楚。",
-  "en": "Confirmation and updates (Success / Reject) happen only in MTBO, so ownership is clear."
- },
- "dec3_t": {
-  "zh": "更新後自動同步三邊",
-  "en": "Auto-sync across all three systems"
- },
- "dec3_b": {
-  "zh": "狀態更新後自動同步回 Saiyan 的轉帳列表與 Leo 的報表，三邊狀態一致，不用人工對帳。",
-  "en": "After an update, the status syncs back automatically to Saiyan's transfer list and Leo's statements — all three stay consistent, with no manual reconciliation."
- },
- "dec4_t": {
-  "zh": "個資不進 ACC 的視野",
-  "en": "Personal data stays out of ACC's view"
- },
- "dec4_b": {
-  "zh": "Saiyan 可以看到轉帳已成立，但同步的資料只包含轉帳銀行、金額與手續費，用戶銀行個資不會同步過去，不用再手動刪除修改。",
-  "en": "Saiyan can see that a transfer was created, but the synced data only includes the transfer bank, amount, and fees — user bank details are never synced over, so nothing needs to be manually removed."
- },
- "dec5_t": {
-  "zh": "三種轉帳共用一個入口",
-  "en": "One entry for three transfer types"
- },
- "dec5_b": {
-  "zh": "Topup / Settlement / InterBank 共用同一個建立彈窗。",
-  "en": "Topup / Settlement / InterBank share a single create popup."
  },
  "h_outcome": {
   "zh": "成果<span class=\"dot\">.</span>",
@@ -304,12 +249,11 @@ dialog .b{padding:20px}
   </section>
   <section class="case" id="background">
     <div class="hd"><span>BACKGROUND</span><h2 data-i18n-html="h_bg">背景與問題<span class="dot">.</span></h2></div>
-    <p data-i18n="bg_p1">ACC（用 Saiyan）與金流 Provider（用 MTBO）是合作關係，需要定期比對兩個系統的 Internal Transfer 帳目。在這之前，ACC 在 Leo（Saiyan 的前身舊系統）記帳，Provider 在 MTBO 記帳：Provider 先記帳、匯出給 ACC，ACC 再到 Leo 記帳，兩邊都要重複記帳。</p>
-    <p data-i18n="bg_p2">技術上 Leo 無法與 MTBO 串接，兩個系統始終連動不起來；而且 ACC 只能知道轉帳銀行、金額與手續費，用戶銀行個資得手動刪除修改後才能轉交。</p>
+    <p data-i18n="bg_p1">Account team（使用 Saiyan）與金流服務商（使用 MTBO）需定期核對內部轉帳帳目。過去雙方分別使用 Leo（Saiyan 前身）與 MTBO 記帳，由金流服務商匯出資料，再由 Account team 手動登錄，造成重複記帳。</p>
+    <p data-i18n="bg_p2">由於兩套系統無法串接，帳務無法自動同步，資料交接前還需人工處理用戶銀行個資，增加作業負擔與核帳複雜度。</p>
   </section>
   <section class="flow" id="user-flow">
     <div class="hd"><span>USER FLOW</span><h2 data-i18n-html="h_flow">使用者流程<span class="dot">.</span></h2></div>
-    <p class="flow-intro" data-i18n="flow_intro">內部轉帳橫跨 Saiyan、MTBO（KingsPay）與 Leo 三個系統：Leo 是 Saiyan 的前身舊系統，流程從 Leo 開始，Saiyan 建立轉帳，MTBO 確認並更新狀態，資訊與狀態同步回 Saiyan 與 Leo。</p>
     <div class="legend"><span class="lg-s">■ Saiyan (ACC User)</span><span class="lg-m">■ MTBO (KingsPay User)</span><span class="lg-l">■ Leo</span><span class="lg-d">◆ Decision Point</span></div>
     <div class="fc-wrap">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 840" width="100%" font-family="Noto Sans TC, Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, system-ui, sans-serif" role="img" aria-label="Settlement internal transfer user flow across Saiyan, MTBO and Leo">
@@ -317,7 +261,7 @@ dialog .b{padding:20px}
       <defs>
       <marker id="ar-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#4a90d9"/></marker>
       <marker id="ar-purple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6c5ce7"/></marker>
-      <marker id="ar-leo" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#a78bfa"/></marker>
+      <marker id="ar-leo" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b5b5bd"/></marker>
       <marker id="ar-ink" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1b1b24"/></marker>
       </defs>
       <rect x="20" y="40" width="1240" height="320" rx="20" fill="#f0f7ff" stroke="#4a90d9" stroke-width="1.5"/>
@@ -340,7 +284,7 @@ dialog .b{padding:20px}
       <line x1="1220" y1="280" x2="1220" y2="760" stroke="#6c5ce7" stroke-width="2"/>
       <line x1="1220" y1="280" x2="1035" y2="280" stroke="#6c5ce7" stroke-width="2" marker-end="url(#ar-purple)"/>
       <line x1="1220" y1="760" x2="1095" y2="760" stroke="#6c5ce7" stroke-width="2" marker-end="url(#ar-purple)"/>
-      <rect x="30" y="92" width="150" height="56" rx="14" fill="#fff" stroke="#a78bfa" stroke-width="1.5"/>
+      <rect x="30" y="92" width="150" height="56" rx="14" fill="#fff" stroke="#b5b5bd" stroke-width="1.5"/>
       <text x="105" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b24">Leo page</text>
       <rect x="210" y="92" width="150" height="56" rx="14" fill="#fff" stroke="#4a90d9" stroke-width="1.5"/>
       <text x="285" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b24">Saiyan page</text>
@@ -351,7 +295,7 @@ dialog .b{padding:20px}
       <text x="700" y="135" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b24">created?</text>
       <rect x="825" y="88" width="190" height="64" rx="14" fill="#fff" stroke="#4a90d9" stroke-width="1.5"/>
       <text x="920" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b24">Create popup</text>
-      <text x="920" y="134" text-anchor="middle" font-size="12" fill="#6b6b7b">Topup / Settlement / InterBank</text>
+      <text x="920" y="134" text-anchor="middle" font-size="12" fill="#6b6b7b">InterBank</text>
       <rect x="805" y="248" width="230" height="64" rx="14" fill="#fff" stroke="#4a90d9" stroke-width="1.5"/>
       <text x="920" y="274" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b24">Internal Transfer table</text>
       <text x="920" y="294" text-anchor="middle" font-size="12" fill="#6b6b7b">See all transfer list</text>
@@ -369,7 +313,7 @@ dialog .b{padding:20px}
       <rect x="785" y="608" width="210" height="64" rx="14" fill="#fff" stroke="#6c5ce7" stroke-width="1.5"/>
       <text x="890" y="634" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b24">Update Table Status</text>
       <text x="890" y="654" text-anchor="middle" font-size="12" fill="#6b6b7b">Status: Reject</text>
-      <rect x="905" y="732" width="190" height="56" rx="14" fill="#fff" stroke="#a78bfa" stroke-width="1.5"/>
+      <rect x="905" y="732" width="190" height="56" rx="14" fill="#fff" stroke="#b5b5bd" stroke-width="1.5"/>
       <text x="1000" y="765" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b24">Leo - Stmt(w)(o)</text>
       <text x="800" y="105" font-size="12" font-weight="700" fill="#1e5f9e">No</text>
       <text x="712" y="230" font-size="12" font-weight="700" fill="#1e5f9e">Yes</text>
@@ -380,16 +324,6 @@ dialog .b{padding:20px}
       <text x="1150" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#5748c9">Info &amp; Status synced with Saiyan</text>
       <text x="1000" y="812" text-anchor="middle" font-size="12" font-weight="700" fill="#5748c9">Info &amp; Status synced with Leo</text>
       </svg>
-    </div>
-  </section>
-  <section class="case" id="decisions">
-    <div class="hd"><span>KEY DECISIONS</span><h2 data-i18n-html="h_dec">關鍵設計決定<span class="dot">.</span></h2></div>
-    <div class="dec">
-      <div><i>01</i><div><b data-i18n="dec1_t">建立前先檢查</b><span data-i18n="dec1_b">建立轉帳前先確認是否已建過，避免重複建立。</span></div></div>
-      <div><i>02</i><div><b data-i18n="dec2_t">狀態更新集中在 MTBO</b><span data-i18n="dec2_b">確認與更新（Success / Reject）只在 MTBO 做，責任清楚。</span></div></div>
-      <div><i>03</i><div><b data-i18n="dec3_t">更新後自動同步三邊</b><span data-i18n="dec3_b">狀態更新後自動同步回 Saiyan 的轉帳列表與 Leo 的報表，三邊狀態一致，不用人工對帳。</span></div></div>
-      <div><i>04</i><div><b data-i18n="dec4_t">個資不進 ACC 的視野</b><span data-i18n="dec4_b">Saiyan 可以看到轉帳已成立，但同步的資料只包含轉帳銀行、金額與手續費，用戶銀行個資不會同步過去，不用再手動刪除修改。</span></div></div>
-      <div><i>05</i><div><b data-i18n="dec5_t">三種轉帳共用一個入口</b><span data-i18n="dec5_b">Topup / Settlement / InterBank 共用同一個建立彈窗。</span></div></div>
     </div>
   </section>
   <section class="case" id="outcome">
