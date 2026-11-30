@@ -109,6 +109,7 @@ dialog .b{padding:20px}
 .case{padding:56px 0 8px}
 .ov{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin-top:8px;background:var(--soft);border-radius:20px;padding:28px}
 .ov>div+div{border-left:1px solid rgba(108,92,231,.18);padding-left:24px}
+.ov div small{display:block;color:var(--mute);font-size:12px;letter-spacing:.12em;font-weight:700;margin-bottom:4px}
 .ov div b{font-size:15px}
 .hero-img{margin-top:36px;border-radius:20px;overflow:hidden}
 .hero-img img{width:100%;display:block}
@@ -150,20 +151,36 @@ dialog .b{padding:20px}
   "en": "Project Overview<span class=\"dot\">.</span>"
  },
  "ov_role_b": {
-  "zh": "UIUX 設計師",
-  "en": "UI/UX Designer"
+  "zh": "Product Owner<br>UX Researcher",
+  "en": "Product Owner<br>UX Researcher"
  },
  "ov_user_b": {
-  "zh": "票券供給方、票券需求方",
-  "en": "Ticket providers, ticket requesters"
+  "zh": "票券供給方<br>票券需求方",
+  "en": "Ticket providers<br>Ticket requesters"
  },
  "ov_sys_b": {
-  "zh": "TRANSFER 數位票券安全轉移交易 APP",
-  "en": "TRANSFER Digital Ticket Secure Transfer & Trading App"
+  "zh": "國內二手數位票券交易",
+  "en": "Domestic second-hand digital ticket trading"
  },
  "ov_scope_b": {
-  "zh": "實名制票券權限安全轉移、避免誤觸個資保護法、快速購票線上釋出票券、紙本轉數位化、票券優惠",
-  "en": "Real-name ticket rights transfer, personal data protection compliance, quick online ticket purchase and release, paper-to-digital conversion, ticket discounts"
+  "zh": "實名制票券權限安全轉移<br>快速線上釋出票券<br>紙本轉數位化",
+  "en": "Secure transfer of real-name ticket rights<br>Quick online ticket release<br>Paper-to-digital conversion"
+ },
+ "ov_role_l": {
+  "zh": "我的角色",
+  "en": "My Role"
+ },
+ "ov_user_l": {
+  "zh": "使用者",
+  "en": "Users"
+ },
+ "ov_sys_l": {
+  "zh": "系統",
+  "en": "Systems"
+ },
+ "ov_scope_l": {
+  "zh": "範圍",
+  "en": "Scope"
  }
 }</script>
 <script src="../assets/i18n.js"></script>
@@ -183,10 +200,10 @@ dialog .b{padding:20px}
   <section class="case" id="overview">
     <div class="hd"><span>OVERVIEW</span><h2 data-i18n-html="h_overview">專案概覽<span class="dot">.</span></h2></div>
     <div class="ov">
-      <div><b data-i18n="ov_role_b">UIUX 設計師</b></div>
-      <div><b data-i18n="ov_user_b">票券供給方、票券需求方</b></div>
-      <div><b data-i18n="ov_sys_b">TRANSFER 數位票券安全轉移交易 APP</b></div>
-      <div><b data-i18n="ov_scope_b">實名制票券權限安全轉移、避免誤觸個資保護法、快速購票線上釋出票券、紙本轉數位化、票券優惠</b></div>
+      <div><small data-i18n="ov_role_l">我的角色</small><b data-i18n-html="ov_role_b">Product Owner<br>UX Researcher</b></div>
+      <div><small data-i18n="ov_user_l">使用者</small><b data-i18n-html="ov_user_b">票券供給方<br>票券需求方</b></div>
+      <div><small data-i18n="ov_sys_l">系統</small><b data-i18n="ov_sys_b">國內二手數位票券交易</b></div>
+      <div><small data-i18n="ov_scope_l">範圍</small><b data-i18n-html="ov_scope_b">實名制票券權限安全轉移<br>快速線上釋出票券<br>紙本轉數位化</b></div>
     </div>
   </section>
   <div class="hero-img"><img src="../assets/works/transfer/transfer-5.jpg" alt="TRANSFER 數位化交易平台" data-i18n-attr="alt:title"></div>
