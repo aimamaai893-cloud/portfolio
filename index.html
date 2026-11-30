@@ -342,7 +342,7 @@ dialog .b{padding:20px}
 </header>
 
 <section class="band"><div class="wrap">
-  <div class="stats"><div><b data-count="6" data-suffix="+">6+</b><span data-i18n="stat_years">年設計經驗</span></div><div><b data-scramble>B2B / B2C</b><span data-i18n="stat_products">產品設計</span></div><div><b data-count="3">3</b><span data-i18n="stat_ds">套設計系統</span></div><div><b data-count="14" data-suffix="+">14+</b><span data-i18n="stat_talks">演講、工作坊</span></div></div>
+  <div class="stats"><div><b data-count="6" data-suffix="+">6+</b><span data-i18n="stat_years">年設計經驗</span></div><div><b>B2B / B2C</b><span data-i18n="stat_products">產品設計</span></div><div><b data-count="3">3</b><span data-i18n="stat_ds">套設計系統</span></div><div><b data-count="14" data-suffix="+">14+</b><span data-i18n="stat_talks">演講、工作坊</span></div></div>
     <div class="btns"><a class="btn p" href="#work" data-i18n="btn_work">查看作品</a><a class="btn" href="resume.pdf" data-i18n="btn_resume" data-i18n-href="resume_link">下載履歷</a></div>
 </div></section>
 
@@ -403,9 +403,9 @@ const P=[
  {c:"後台管理系統",t:"Member Management 會員管理",i:"01_Saiyan_Member_Account_D_etail",l:["Account Detail 帳戶詳情","Blocklist 黑名單","Whitelist 白名單"],"te":"Member Management","le":["Account Detail", "Blocklist", "Whitelist"],"page":"works/saiyan-member.html"},
  {c:"後台管理系統",t:"Customer Service 客服系統",i:"02_Saiyan_Customer_Service",l:["Call report 通話與每月報表"],"te":"Customer Service","le":["Call Report — Calls & Monthly Reports"],"s":"客服作業時間 −60%","se":"CS work time −60%","page":"works/saiyan-customer-service.html"},
  {c:"後台管理系統",t:"Internal Transfer 內部轉帳",i:"08_Saiyan_Settlement",l:["行政內部對帳系統"],"te":"Internal Transfer","le":["Internal Reconciliation System"],"s":"金流服務商作業時間 −52%","se":"Payment provider work time −52%","page":"works/saiyan-settlement.html"},
- {c:"Design System",t:"Saiyan Design System",i:"Saiyan__Design_System",l:["客戶管理系統平台・Atomic Design 原子設計"],"te":"Saiyan Design System","le":["Customer Management System Platform · Atomic Design"],"page":"works/saiyan-design-system.html"},
- {c:"Design System",t:"MTBO Design System",i:"MTBO_Design_system",l:["金流服務商系統平台・Atomic Design 原子設計"],"te":"MTBO Design System","le":["Payment Service Provider System Platform · Atomic Design"],"page":"works/mtbo-design-system.html"},
- {c:"Design System",t:"Nami Design System",i:"Nami_Design_system",l:["國際支付系統平台・Atomic Design 原子設計"],"te":"Nami Design System","le":["International Payment System Platform · Atomic Design"],"page":"works/nami-design-system.html"},
+ {c:"Design System",t:"Saiyan Design System",i:"Saiyan__Design_System",l:["客戶管理系統平台・Atomic Design"],"te":"Saiyan Design System","le":["Customer Management System Platform · Atomic Design"],"page":"works/saiyan-design-system.html"},
+ {c:"Design System",t:"MTBO Design System",i:"MTBO_Design_system",l:["金流服務商系統平台・Atomic Design"],"te":"MTBO Design System","le":["Payment Service Provider System Platform · Atomic Design"],"page":"works/mtbo-design-system.html"},
+ {c:"Design System",t:"Nami Design System",i:"Nami_Design_system",l:["國際支付系統平台・Atomic Design"],"te":"Nami Design System","le":["International Payment System Platform · Atomic Design"],"page":"works/nami-design-system.html"},
  {c:"企業內部系統",t:"TWSC 新人入職訓練計畫",i:"TWSC_Onboarding_Welcome",l:["新人入職網站設計","12 週學習航線規劃","團隊文化與 Scrum 介紹","部門品牌識別"],"te":"TWSC New-Hire Onboarding Program","le":["New-hire onboarding website design", "12-week learning journey planning", "Team culture & Scrum introduction", "Department brand identity"],"page":"works/twsc-onboarding.html"},
 {c:"企業內部系統",t:"Tifun 企業活動報名系統",i:"Tifun_Event_Registration",l:["活動報名表單","報名資訊確認","交通接駁安排"],"te":"Tifun Corporate Event Registration","le":["Event registration form", "Registration confirmation", "Transport & shuttle arrangements"],"page":"works/tifun.html"},
  {"c": "網站與平台設計", "t": "TRANSFER 數位化交易平台", "img": "https://irp.cdn-website.com/4d17563d/dms3rep/multi/opt/89d572160006847.64002efdc28a7-1920w.jpg", "l": ["國內二手票券交易規劃"], "te": "TRANSFER Digital Trading Platform", "le": ["Domestic Second-hand Ticket Trading Planning"], "page": "works/transfer.html"},
@@ -546,7 +546,7 @@ window.__i18nRedraw=function(lang){draw();renderTalks();};
 })();
 </script>
 <script>
-/* 數據列：紫色數字進畫面時跑數字（0→目標，約 1.2 秒）；B2B / B2C 用字元亂跳由左至右定格。尊重 prefers-reduced-motion，只跑一次。 */
+/* 數據列：紫色數字進畫面時跑數字（0→目標，約 1.2 秒）；B2B / B2C 不動。尊重 prefers-reduced-motion，只跑一次。 */
 (function(){
   var stats=document.querySelector('.stats');
   if(!stats||!('IntersectionObserver' in window))return;
@@ -562,29 +562,12 @@ window.__i18nRedraw=function(lang){draw();renderTalks();};
     }
     requestAnimationFrame(tick);
   }
-  function scramble(el,final,dur){
-    var chars='B2C0123456789',t0=null;
-    function tick(t){
-      if(t0===null)t0=t;
-      var p=Math.min((t-t0)/dur,1),out='';
-      for(var i=0;i<final.length;i++){
-        var c=final[i];
-        out+=(c===' '||c==='/')?c:(p>(i+1)/final.length?c:chars[Math.floor(Math.random()*chars.length)]);
-      }
-      el.textContent=out;
-      if(p<1)requestAnimationFrame(tick);else el.textContent=final;
-    }
-    requestAnimationFrame(tick);
-  }
   var io=new IntersectionObserver(function(entries){
     if(done)return;
     if(entries.some(function(e){return e.isIntersecting;})){
       done=true;io.disconnect();
       stats.querySelectorAll('[data-count]').forEach(function(el){
         countUp(el,parseInt(el.getAttribute('data-count'),10)||0,el.getAttribute('data-suffix')||'',1200);
-      });
-      stats.querySelectorAll('[data-scramble]').forEach(function(el){
-        scramble(el,el.textContent,900);
       });
     }
   },{threshold:0.4});
