@@ -32,7 +32,6 @@
     "Design System": { zh: "Design System", en: "Design System" }
   };
   var TITLES = {
-    "saiyan-member": { zh: "Member Management 會員管理", en: "Member Management" },
     "saiyan-customer-service": { zh: "Customer Service 客服系統", en: "Customer Service" },
     "saiyan-settlement": { zh: "Internal Transfer 內部轉帳", en: "Internal Transfer" },
     "saiyan-design-system": { zh: "Saiyan Design System", en: "Saiyan Design System" },
