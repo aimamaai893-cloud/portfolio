@@ -131,11 +131,10 @@ dialog .b{padding:20px}
 .show-item video{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--line);background:#000}
 .show-item figcaption{margin-top:12px;font-size:15px;font-weight:700;text-align:center}
 .flow-arrow{align-self:center;display:flex;justify-content:center}
-.flow-arrow svg{display:block}
-.flow-arrow .flow-line{stroke-dasharray:6 6;animation:flowdash 1s linear infinite}
-@keyframes flowdash{to{stroke-dashoffset:-12}}
+.flow-arrow svg{display:block;animation:flownudge 1.2s ease-in-out infinite}
+@keyframes flownudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
 @media(max-width:760px){.show-grid{grid-template-columns:1fr}.flow-arrow{transform:rotate(90deg);margin:2px auto}}
-@media(prefers-reduced-motion:reduce){.flow-arrow .flow-line{animation:none}}
+@media(prefers-reduced-motion:reduce){.flow-arrow svg{animation:none}}
 .case>p+p{margin-top:12px}
 .ov{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin-top:8px;background:var(--soft);border-radius:20px;padding:28px}
 .ov>div+div{border-left:1px solid rgba(108,92,231,.18);padding-left:24px}
@@ -144,11 +143,8 @@ dialog .b{padding:20px}
 .ov div span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .outcome{margin-top:8px;background:var(--soft);border-radius:20px;padding:32px;text-align:left}
 .out-item b{display:block;font-size:17px;line-height:1.5}
-.out-item .pill{margin-bottom:10px}
 .out-item .stat{color:var(--accent);font-weight:700;font-size:24px}
 .out-item p{margin:8px 0 0;color:var(--mute);font-size:15px;text-align:left}
-.pill{display:inline-block;padding:4px 14px;border-radius:99px;color:#fff;font-size:15px;font-weight:700;vertical-align:middle}
-.pill-tm{background:#6c5ce7}
 @media(max-width:760px){.ov{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.ov>div:nth-child(odd){border-left:0;padding-left:0}}
 @media(max-width:760px){.gallery{grid-template-columns:1fr}}
@@ -234,10 +230,6 @@ dialog .b{padding:20px}
  "out_cap": {
   "zh": "金流服務商作業時間縮短 <span class=\"stat\">52%</span>",
   "en": "Payment provider work time reduced by <span class=\"stat\">52%</span>"
- },
- "out_pill": {
-  "zh": "金流服務商",
-  "en": "Payment Provider"
  },
  "out_p": {
   "zh": "簡化金流服務商手動建立與匯出流程，減少人工處理負擔；透過系統串接確保 Account team 與金流服務商的帳務資料正確連結，同時避免用戶銀行個資暴露於 Account team 存取的資料中。",
@@ -354,7 +346,7 @@ dialog .b{padding:20px}
         <video controls preload="metadata" poster="../assets/it-create-transfer-poster.jpg" src="../assets/it-create-transfer.mp4"></video>
         <figcaption>Saiyan - Create Internal Transfer</figcaption>
       </figure>
-      <div class="flow-arrow" aria-hidden="true"><svg width="56" height="24" viewBox="0 0 56 24" fill="none"><line class="flow-line" x1="2" y1="12" x2="46" y2="12" stroke="#6c5ce7" stroke-width="3" stroke-linecap="round"/><path d="M42 5 L52 12 L42 19" stroke="#6c5ce7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+      <div class="flow-arrow" aria-hidden="true"><svg width="56" height="25" viewBox="0 0 64 28" fill="none"><path d="M0 9 H36 V1 L64 14 L36 27 V19 H0 Z" fill="#1b1b24"/></svg></div>
       <figure class="show-item">
         <video controls preload="metadata" poster="../assets/it-update-sync-poster.jpg" src="../assets/it-update-sync.mp4"></video>
         <figcaption>MTBO - Update and Sync Cross-System Information</figcaption>
@@ -365,7 +357,6 @@ dialog .b{padding:20px}
     <div class="hd"><span>OUTCOME</span><h2 data-i18n-html="h_outcome">成果<span class="dot">.</span></h2></div>
     <div class="outcome">
       <div class="out-item">
-        <span class="pill pill-tm" data-i18n="out_pill">金流服務商</span>
         <b data-i18n-html="out_cap">金流服務商作業時間縮短 <span class="stat">52%</span></b>
         <p data-i18n="out_p">簡化金流服務商手動建立與匯出流程，減少人工處理負擔；透過系統串接確保 Account team 與金流服務商的帳務資料正確連結，同時避免用戶銀行個資暴露於 Account team 存取的資料中。</p>
       </div>
