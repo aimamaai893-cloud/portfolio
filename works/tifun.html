@@ -107,6 +107,11 @@ dialog .b{padding:20px}
 .work .intro{color:var(--mute);margin-top:18px;white-space:pre-line}
 .work .note{color:var(--mute);margin-top:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .hero-img{margin-top:36px;border-radius:20px;overflow:hidden}
+.case{margin-top:56px}
+.outcome{margin-top:8px;background:var(--soft);border-radius:20px;padding:32px;text-align:left}
+.out-item b{display:block;font-size:17px;line-height:1.5}
+.out-item .stat{color:var(--accent);font-weight:700;font-size:24px}
+.out-item p{margin:8px 0 0;color:var(--mute);font-size:15px;text-align:left}
 .hero-img img{width:100%;display:block}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
 .gallery figure{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
@@ -150,6 +155,18 @@ dialog .b{padding:20px}
  "intro": {
   "zh": "企業內部活動報名系統：員工可報名活動、登記交通接駁與飲食偏好，送出前可再次確認報名資訊。",
   "en": "An internal corporate event registration system: employees can sign up for events, book shuttle transport, and note dietary preferences — then review all registration details before submitting."
+ },
+ "h_outcome": {
+  "zh": "產品成效<span class=\"dot\">.</span>",
+  "en": "Product Impact<span class=\"dot\">.</span>"
+ },
+ "out_cap": {
+  "zh": "作業流程減少 <span class=\"stat\">43%</span>",
+  "en": "Workflow reduced by <span class=\"stat\">43%</span>"
+ },
+ "out_p": {
+  "zh": "300 位員工線上報名，資料自動彙整提供福委，將原本 7 個作業步驟精簡至 4 個。",
+  "en": "300 employees signed up online, and their information was automatically compiled for the welfare committee — cutting the original 7-step workflow down to 4 steps."
  }
 }</script>
 <script src="../assets/i18n.js"></script>
@@ -168,6 +185,15 @@ dialog .b{padding:20px}
   
   </div>
   <div class="hero-img"><img src="../assets/Tifun_Event_Registration.png" alt="Tifun 企業活動報名系統" data-i18n-attr="alt:title"></div>
+  <section class="case" id="outcome">
+    <div class="hd"><span>PRODUCT IMPACT</span><h2 data-i18n-html="h_outcome">產品成效<span class="dot">.</span></h2></div>
+    <div class="outcome">
+      <div class="out-item">
+        <b data-i18n-html="out_cap">作業流程減少 <span class="stat">43%</span></b>
+        <p data-i18n="out_p">300 位員工線上報名，資料自動彙整提供福委，將原本 7 個作業步驟精簡至 4 個。</p>
+      </div>
+    </div>
+  </section>
   <div class="pager"><a href="twsc-onboarding.html"><span data-i18n="prev" style="display:inline;font-size:inherit;color:inherit">← 上一個作品</span><span data-i18n-title="twsc-onboarding">TWSC 新人入職訓練計畫</span></a><a href="transfer.html" style="text-align:right"><span data-i18n="next" style="display:inline;font-size:inherit;color:inherit">下一個作品 →</span><span data-i18n-title="transfer">TRANSFER 數位化交易平台</span></a></div>
 </main>
 <footer><div class="wrap"><h2 data-i18n-html="foot_h">與我聯絡<span class="dot">.</span></h2><p data-i18n="foot_p">歡迎透過以下方式與我聯絡。</p><a class="btn" href="mailto:lalydesignwork2023@gmail.com">lalydesignwork2023@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/laly-chang-350393335" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://medium.com/@lalydesignwork2023" target="_blank" rel="noopener" data-i18n="foot_medium">Medium</a><small data-i18n="foot_copy">© 2026 Laly Chang · Laly.Lab 品牌實驗室</small></div></footer>
