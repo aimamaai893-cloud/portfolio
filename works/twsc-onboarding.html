@@ -138,6 +138,8 @@ dialog .b{padding:20px}
 .ia-kids:before{content:"";position:absolute;top:0;left:50%;width:2px;height:12px;background:var(--line)}
 .ia-kids li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.5}
 .ia-kids li b{display:block;font-size:14px}
+.ia-kids li a{display:block;color:inherit}
+.ia-kids li a:hover{color:var(--accent)}
 .ia-kids li span{color:var(--mute);font-size:13px}
 .ia-standalone{margin-top:32px;border:1.5px dashed var(--line);border-radius:20px;padding:20px}
 .ia-standalone .ia-page{background:#fff}
@@ -147,8 +149,11 @@ dialog .b{padding:20px}
 .mark{margin-top:56px}
 .mark h2{font-size:28px;line-height:1.25}
 .mark .lead{color:var(--mute);margin-top:10px}
-.mark-show{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:48px 24px;text-align:center}
-.mark-show img{width:min(320px,80%);height:auto;display:block;margin:0 auto}
+.mark-show{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:48px 24px 36px;text-align:center;cursor:pointer}
+.mark-stage{position:relative;width:min(320px,80%);aspect-ratio:1;margin:0 auto}
+.mark-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.92);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.mark-stage img.on{opacity:1;transform:scale(1)}
+.mark-cap{margin:20px 0 0;font-size:15px;font-weight:700;letter-spacing:.1em;color:var(--mute);min-height:24px}
 @media(max-width:760px){.gallery{grid-template-columns:1fr}
 .ia-cols{grid-template-columns:1fr}
 .ia-cols:before,.ia-col:before,.ia-stem{display:none}
@@ -198,10 +203,6 @@ dialog .b{padding:20px}
   "zh": "網站 IA 架構<span class=\"dot\">.</span>",
   "en": "Site IA<span class=\"dot\">.</span>"
  },
- "ia_lead": {
-  "zh": "整個入職網站只有四個主頁面，照導覽順序走就能快速上手：先在首頁了解這趟旅程，再認識團隊、跟著 12 週學習航線前進，最後了解船隊文化怎麼運作。點任何一個頁面可以直接開啟。",
-  "en": "The whole onboarding site has just four main pages — follow the nav order to get oriented fast: start on Home to see the journey ahead, meet the team, follow the 12-week learning route, then learn how fleet culture works. Click any page to open it."
- },
  "ia_root": {
   "zh": "TWSC 新人入職訓練計畫<small>入職指南網站 · 探索東藍</small>",
   "en": "TWSC New-Hire Onboarding Program<small>Onboarding guide · Explore the East Blue Fleet</small>"
@@ -242,6 +243,50 @@ dialog .b{padding:20px}
   "zh": "工作規範與航行默契",
   "en": "Working norms and how we sail together"
  },
+ "ia_k1a": {
+  "zh": "探索路線",
+  "en": "Journey Route"
+ },
+ "ia_k1b": {
+  "zh": "旅程須知",
+  "en": "Journey Notes"
+ },
+ "ia_k2a": {
+  "zh": "小組介紹",
+  "en": "Team Groups"
+ },
+ "ia_k2b": {
+  "zh": "船艙座位圖",
+  "en": "Seating Map"
+ },
+ "ia_k3a": {
+  "zh": "航線訓練時程",
+  "en": "Training Timeline"
+ },
+ "ia_k3b": {
+  "zh": "課程清單與產品對應",
+  "en": "Courses & Products"
+ },
+ "ia_k3c": {
+  "zh": "Jira 看板追蹤",
+  "en": "Jira Board Tracking"
+ },
+ "ia_k3d": {
+  "zh": "職級期待",
+  "en": "Level Expectations"
+ },
+ "ia_k4a": {
+  "zh": "Scrum 行程",
+  "en": "Scrum Schedule"
+ },
+ "ia_k4b": {
+  "zh": "Cross-team Collaboration",
+  "en": "Cross-team Collaboration"
+ },
+ "ia_k4c": {
+  "zh": "QBQ 閱讀任務",
+  "en": "QBQ Reading Tasks"
+ },
  "mark_h": {
   "zh": "標誌設計<span class=\"dot\">.</span>",
   "en": "Logo Design<span class=\"dot\">.</span>"
@@ -274,22 +319,40 @@ dialog .b{padding:20px}
   <!-- 之後放 GIF：網站展示動圖預留位置 -->
   <section class="ia" id="ia">
     <h2 data-i18n-html="ia_h">網站 IA 架構<span class="dot">.</span></h2>
-    <p class="lead" data-i18n="ia_lead">整個入職網站只有四個主頁面，照導覽順序走就能快速上手：先在首頁了解這趟旅程，再認識團隊、跟著 12 週學習航線前進，最後了解船隊文化怎麼運作。點任何一個頁面可以直接開啟。</p>
     <div class="ia-tree">
       <div class="ia-root"><a href="../twsc-onboarding/welcome.html" target="_blank" rel="noopener" data-i18n-html="ia_root">TWSC 新人入職訓練計畫<small>入職指南網站 · 探索東藍</small></a></div>
       <div class="ia-stem" aria-hidden="true"></div>
       <div class="ia-cols">
         <div class="ia-col">
           <a class="ia-page" href="../twsc-onboarding/welcome.html" target="_blank" rel="noopener"><span class="num" data-i18n="ia_num1">起點 · HOME</span><b data-i18n="ia_p1">首頁</b><small data-i18n="ia_d1">歡迎登船，新夥伴！</small></a>
+          <ul class="ia-kids">
+            <li><a href="../twsc-onboarding/welcome.html#journey" target="_blank" rel="noopener"><b data-i18n="ia_k1a">探索路線</b></a></li>
+            <li><a href="../twsc-onboarding/welcome.html#notes-heading" target="_blank" rel="noopener"><b data-i18n="ia_k1b">旅程須知</b></a></li>
+          </ul>
         </div>
         <div class="ia-col">
           <a class="ia-page" href="../twsc-onboarding/team.html" target="_blank" rel="noopener"><span class="num">01 · TEAM</span><b data-i18n="ia_p2">團隊成員</b><small data-i18n="ia_d2">認識每一位船員夥伴</small></a>
+          <ul class="ia-kids">
+            <li><a href="../twsc-onboarding/team.html#team-heading" target="_blank" rel="noopener"><b data-i18n="ia_k2a">小組介紹</b></a></li>
+            <li><a href="../twsc-onboarding/team.html#map-heading" target="_blank" rel="noopener"><b data-i18n="ia_k2b">船艙座位圖</b></a></li>
+          </ul>
         </div>
         <div class="ia-col">
           <a class="ia-page" href="../twsc-onboarding/learning.html" target="_blank" rel="noopener"><span class="num">02 · LEARNING</span><b data-i18n="ia_p3">學習航線</b><small data-i18n="ia_d3">12 週訓練時程與課程</small></a>
+          <ul class="ia-kids">
+            <li><a href="../twsc-onboarding/learning.html#timeline-heading" target="_blank" rel="noopener"><b data-i18n="ia_k3a">航線訓練時程</b></a></li>
+            <li><a href="../twsc-onboarding/learning.html#courses-heading" target="_blank" rel="noopener"><b data-i18n="ia_k3b">課程清單與產品對應</b></a></li>
+            <li><a href="../twsc-onboarding/learning.html#ska-heading" target="_blank" rel="noopener"><b data-i18n="ia_k3c">Jira 看板追蹤</b></a></li>
+            <li><a href="../twsc-onboarding/learning.html#levels-heading" target="_blank" rel="noopener"><b data-i18n="ia_k3d">職級期待</b></a></li>
+          </ul>
         </div>
         <div class="ia-col">
           <a class="ia-page" href="../twsc-onboarding/culture.html" target="_blank" rel="noopener"><span class="num">03 · CULTURE</span><b data-i18n="ia_p4">船隊文化</b><small data-i18n="ia_d4">工作規範與航行默契</small></a>
+          <ul class="ia-kids">
+            <li><a href="../twsc-onboarding/culture.html#scrum-heading" target="_blank" rel="noopener"><b data-i18n="ia_k4a">Scrum 行程</b></a></li>
+            <li><a href="../twsc-onboarding/culture.html#agreements-heading" target="_blank" rel="noopener"><b data-i18n="ia_k4b">Cross-team Collaboration</b></a></li>
+            <li><a href="../twsc-onboarding/culture.html#qbq-heading" target="_blank" rel="noopener"><b data-i18n="ia_k4c">QBQ 閱讀任務</b></a></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -297,10 +360,50 @@ dialog .b{padding:20px}
   <section class="mark" id="logo">
     <h2 data-i18n-html="mark_h">標誌設計<span class="dot">.</span></h2>
     <p class="lead" data-i18n="mark_lead">按照高雄部門海洋主視覺風格，並搭配各小組名稱代表 Seal、Otter、Molamola、Manta、Garden eel 組成</p>
-    <div class="mark-show"><img src="../assets/twsc-logo.svg" alt="TWSC 新人入職訓練計畫標誌" data-i18n-attr="alt:mark_alt"></div>
+    <div class="mark-show" id="markShow">
+      <div class="mark-stage" id="markStage">
+        <img src="../twsc-onboarding/assets/images/seal.svg" alt="Seal">
+        <img src="../twsc-onboarding/assets/images/otter.svg" alt="Otter">
+        <img src="../twsc-onboarding/assets/images/mola.svg" alt="Molamola">
+        <img src="../twsc-onboarding/assets/images/manta.svg" alt="Manta">
+        <img src="../twsc-onboarding/assets/images/eel.svg" alt="Garden eel">
+        <img class="on" src="../assets/twsc-logo.svg" alt="TWSC 新人入職訓練計畫標誌" data-i18n-attr="alt:mark_alt">
+      </div>
+      <p class="mark-cap" id="markCap">TWSC</p>
+    </div>
   </section>
   <div class="pager"><a href="nami-design-system.html"><span data-i18n="prev" style="display:inline;font-size:inherit;color:inherit">← 上一個作品</span><span data-i18n-title="nami-design-system">Nami Design System</span></a><a href="tifun.html" style="text-align:right"><span data-i18n="next" style="display:inline;font-size:inherit;color:inherit">下一個作品 →</span><span data-i18n-title="tifun">Tifun 企業活動報名系統</span></a></div>
 </main>
 <footer><div class="wrap"><h2 data-i18n-html="foot_h">與我聯絡<span class="dot">.</span></h2><p data-i18n="foot_p">歡迎透過以下方式與我聯絡。</p><a class="btn" href="mailto:lalydesignwork2023@gmail.com">lalydesignwork2023@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/laly-chang-350393335" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://medium.com/@lalydesignwork2023" target="_blank" rel="noopener" data-i18n="foot_medium">Medium</a><small data-i18n="foot_copy">© 2026 Laly Chang · Laly.Lab 品牌實驗室</small></div></footer>
+<script>
+(function(){
+  var show=document.getElementById('markShow');if(!show)return;
+  var stage=document.getElementById('markStage');
+  var imgs=stage.querySelectorAll('img');
+  var cap=document.getElementById('markCap');
+  var names=['Seal','Otter','Molamola','Manta','Garden eel','TWSC'];
+  var timers=[];var played=false;
+  function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+  function showStep(i){
+    imgs.forEach(function(im){im.classList.remove('on');});
+    imgs[i].classList.add('on');
+    cap.textContent=names[i];
+  }
+  function play(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){showStep(5);return;}
+    clearTimers();played=true;
+    for(var i=0;i<6;i++){
+      timers.push(setTimeout(showStep, i*1200, i));
+    }
+  }
+  show.addEventListener('click',play);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting&&!played){play();io.disconnect();}});
+    },{threshold:0.4});
+    io.observe(show);
+  }
+})();
+</script>
 </body>
 </html>
