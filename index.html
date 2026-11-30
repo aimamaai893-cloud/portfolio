@@ -342,7 +342,7 @@ dialog .b{padding:20px}
 </header>
 
 <section class="band"><div class="wrap">
-  <div class="stats"><div><b>6+</b><span data-i18n="stat_years">年設計經驗</span></div><div><b>B2B / B2C</b><span data-i18n="stat_products">產品設計</span></div><div><b>3</b><span data-i18n="stat_ds">套設計系統</span></div><div><b>14+</b><span data-i18n="stat_talks">演講、工作坊</span></div></div>
+  <div class="stats"><div><b data-count="6" data-suffix="+">6+</b><span data-i18n="stat_years">年設計經驗</span></div><div><b data-scramble>B2B / B2C</b><span data-i18n="stat_products">產品設計</span></div><div><b data-count="3">3</b><span data-i18n="stat_ds">套設計系統</span></div><div><b data-count="14" data-suffix="+">14+</b><span data-i18n="stat_talks">演講、工作坊</span></div></div>
     <div class="btns"><a class="btn p" href="#work" data-i18n="btn_work">查看作品</a><a class="btn" href="resume.pdf" data-i18n="btn_resume" data-i18n-href="resume_link">下載履歷</a></div>
 </div></section>
 
@@ -543,6 +543,52 @@ window.__i18nRedraw=function(lang){draw();renderTalks();};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(done,function(){fallback()})}
   else{fallback()}
  });
+})();
+</script>
+<script>
+/* 數據列：紫色數字進畫面時跑數字（0→目標，約 1.2 秒）；B2B / B2C 用字元亂跳由左至右定格。尊重 prefers-reduced-motion，只跑一次。 */
+(function(){
+  var stats=document.querySelector('.stats');
+  if(!stats||!('IntersectionObserver' in window))return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var done=false;
+  function countUp(el,target,suffix,dur){
+    var t0=null;
+    function tick(t){
+      if(t0===null)t0=t;
+      var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*e)+suffix;
+      if(p<1)requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  function scramble(el,final,dur){
+    var chars='B2C0123456789',t0=null;
+    function tick(t){
+      if(t0===null)t0=t;
+      var p=Math.min((t-t0)/dur,1),out='';
+      for(var i=0;i<final.length;i++){
+        var c=final[i];
+        out+=(c===' '||c==='/')?c:(p>(i+1)/final.length?c:chars[Math.floor(Math.random()*chars.length)]);
+      }
+      el.textContent=out;
+      if(p<1)requestAnimationFrame(tick);else el.textContent=final;
+    }
+    requestAnimationFrame(tick);
+  }
+  var io=new IntersectionObserver(function(entries){
+    if(done)return;
+    if(entries.some(function(e){return e.isIntersecting;})){
+      done=true;io.disconnect();
+      stats.querySelectorAll('[data-count]').forEach(function(el){
+        countUp(el,parseInt(el.getAttribute('data-count'),10)||0,el.getAttribute('data-suffix')||'',1200);
+      });
+      stats.querySelectorAll('[data-scramble]').forEach(function(el){
+        scramble(el,el.textContent,900);
+      });
+    }
+  },{threshold:0.4});
+  io.observe(stats);
 })();
 </script>
 </body>
