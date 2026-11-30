@@ -126,6 +126,11 @@ dialog .b{padding:20px}
 .pager a span{color:var(--mute);font-size:13px;display:block}
 .pager a span.pl{display:inline;color:inherit;font-size:inherit}
 .case{padding:56px 0 8px}
+.show-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+.show-item{margin:0}
+.show-item video{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--line);background:#000}
+.show-item figcaption{margin-top:12px;font-size:15px;font-weight:700;text-align:center}
+@media(max-width:760px){.show-grid{grid-template-columns:1fr}}
 .case>p+p{margin-top:12px}
 .ov{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin-top:8px;background:var(--soft);border-radius:20px;padding:28px}
 .ov>div+div{border-left:1px solid rgba(108,92,231,.18);padding-left:24px}
@@ -209,6 +214,10 @@ dialog .b{padding:20px}
  "h_flow": {
   "zh": "使用者流程<span class=\"dot\">.</span>",
   "en": "User Flow<span class=\"dot\">.</span>"
+ },
+ "h_showcase": {
+  "zh": "產品展示<span class=\"dot\">.</span>",
+  "en": "Product Showcase<span class=\"dot\">.</span>"
  },
  "h_outcome": {
   "zh": "成果<span class=\"dot\">.</span>",
@@ -324,6 +333,19 @@ dialog .b{padding:20px}
       <text x="1150" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#5748c9">Info &amp; Status synced with Saiyan</text>
       <text x="1000" y="812" text-anchor="middle" font-size="12" font-weight="700" fill="#5748c9">Info &amp; Status synced with Leo</text>
       </svg>
+    </div>
+  </section>
+  <section class="case" id="showcase">
+    <div class="hd"><span>PRODUCT SHOWCASE</span><h2 data-i18n-html="h_showcase">產品展示<span class="dot">.</span></h2></div>
+    <div class="show-grid">
+      <figure class="show-item">
+        <video controls preload="metadata" poster="../assets/it-create-transfer-poster.jpg" src="../assets/it-create-transfer.mp4"></video>
+        <figcaption>Saiyan - Create Internal Transfer</figcaption>
+      </figure>
+      <figure class="show-item">
+        <video controls preload="metadata" poster="../assets/it-update-sync-poster.jpg" src="../assets/it-update-sync.mp4"></video>
+        <figcaption>MTBO - Update and Sync Cross-System Information</figcaption>
+      </figure>
     </div>
   </section>
   <section class="case" id="outcome">
