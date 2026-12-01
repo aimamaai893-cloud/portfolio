@@ -125,6 +125,32 @@ dialog .b{padding:20px}
 .ov div span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 @media(max-width:760px){.ov{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.ov>div:nth-child(odd){border-left:0;padding-left:0}}
+
+.case h3{font-size:19px;margin:28px 0 10px}
+.case>p{color:var(--mute);font-size:15px;line-height:1.7;margin-bottom:14px}
+ul.gaps{margin:0 0 18px;padding-left:22px;font-size:15px;line-height:1.9}
+.tscroll{overflow-x:auto;margin-top:8px}
+.ctable{width:100%;min-width:640px;border-collapse:collapse;font-size:14px;line-height:1.6}
+.ctable th,.ctable td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.ctable th{background:var(--soft);font-size:13px;letter-spacing:.05em}
+.ctable td:first-child{font-weight:700;white-space:nowrap}
+.srcnote{color:var(--mute);font-size:13px;margin-top:10px}
+.target{background:var(--soft);border-radius:20px;padding:28px}
+.target p{font-size:15px;line-height:1.7}
+.target .tnote{color:var(--mute);font-size:14px;margin-top:10px}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+.lane{background:var(--soft);border-radius:20px;padding:24px 24px 12px}
+.lane h3{font-size:18px;margin:0 0 12px}
+.lane ol{padding-left:22px;font-size:15px;line-height:1.8}
+.lane li{margin-bottom:8px}
+.flownote{color:var(--mute);font-size:14px;margin-top:16px;line-height:1.7}
+.flownote b{color:var(--ink)}
+.accept{background:var(--soft);border-radius:20px;padding:32px}
+.accept b{font-size:19px;line-height:1.5}
+.accept p{color:var(--mute);font-size:15px;margin-top:10px;line-height:1.7}
+.gallery figure.fit img{object-fit:contain;background:#fff}
+@media(max-width:760px){.flow{grid-template-columns:1fr}}
+
 </style>
 <script>window.PAGE_I18N={
  "__title__": {
@@ -134,6 +160,286 @@ dialog .b{padding:20px}
  "__desc__": {
   "zh": "FB 直播留言自動成單｜Laly Chang，網站與平台設計",
   "en": "FB Livestream Comment-to-Order | Laly Chang, Web & Platform Design"
+ },
+ "h_bg": {
+  "zh": "背景與問題<span class=\"dot\">.</span>",
+  "en": "Background & Problem<span class=\"dot\">.</span>"
+ },
+ "bg_p1": {
+  "zh": "一場直播同時開 FB、IG、TikTok、蝦皮，留言和訂單散在四個後台，靠人工跨平台對單，又慢又容易漏單、超賣。蝦皮留言根本收不到，TikTok 只能靠非官方擷取、隨時會斷，庫存也不是雙向同步；留言、私訊、客服各管各的，沒有同一個顧客視圖。開一場直播，要開五、六個系統。",
+  "en": "One livestream runs on FB, IG, TikTok, and Shopee at the same time, with comments and orders scattered across four backends. Matching them across platforms is manual work — slow, easy to miss an order, easy to oversell. Shopee comments can't be collected at all; TikTok only works through unofficial scrapers that can break at any time; inventory doesn't sync both ways; comments, DMs, and customer service each live in their own place, with no single customer view. Running one livestream means opening five or six systems."
+ },
+ "bg_gaps_t": {
+  "zh": "市場缺口",
+  "en": "Market gaps"
+ },
+ "bg_g1": {
+  "zh": "蝦皮直播收單幾乎空白：前三大系統皆不支援。",
+  "en": "Shopee livestream order-taking is almost a blank: none of the top three systems supports it."
+ },
+ "bg_g2": {
+  "zh": "TikTok 沒有官方直播留言 API，全市場靠非官方管道。",
+  "en": "TikTok has no official live-comment API; the whole market relies on unofficial channels."
+ },
+ "bg_g3": {
+  "zh": "FB 社團收單在 Meta 關閉 Groups API 後退化。",
+  "en": "FB Groups order-taking degraded after Meta shut down the Groups API."
+ },
+ "bg_g4": {
+  "zh": "兩大龍頭 168money、OrderPally 皆無公開 AI 功能。",
+  "en": "The two biggest players, 168money and OrderPally, have no public AI features."
+ },
+ "bg_g5": {
+  "zh": "價格不透明：168money、Upmesh 的月費皆未公開。",
+  "en": "Opaque pricing: neither 168money nor Upmesh publishes monthly fees."
+ },
+ "tbl_h1": {
+  "zh": "競品",
+  "en": "Competitor"
+ },
+ "tbl_h2": {
+  "zh": "月費",
+  "en": "Monthly fee"
+ },
+ "tbl_h3": {
+  "zh": "AI 功能",
+  "en": "AI features"
+ },
+ "tbl_h4": {
+  "zh": "最大限制",
+  "en": "Biggest limitation"
+ },
+ "tbl_r1c1": {
+  "zh": "JamboLive 就醬播",
+  "en": "JamboLive"
+ },
+ "tbl_r1c2": {
+  "zh": "NT$0／2,500／4,500／6,000／9,800",
+  "en": "NT$0 / 2,500 / 4,500 / 6,000 / 9,800"
+ },
+ "tbl_r1c3": {
+  "zh": "AI 修圖、AI 訊息小幫手、AI 24/7 播寶客服（按需收費）",
+  "en": "AI photo editing, AI message assistant, AI 24/7 customer service (pay-per-use)"
+ },
+ "tbl_r1c4": {
+  "zh": "不支援蝦皮直播收單；企業方案另收 GMV 2%–5% 維護費",
+  "en": "No Shopee livestream order-taking; Enterprise plans add a 2%–5% GMV maintenance fee"
+ },
+ "tbl_r2c1": {
+  "zh": "168money",
+  "en": "168money"
+ },
+ "tbl_r2c2": {
+  "zh": "未公開（須洽詢）",
+  "en": "Not published (inquiry only)"
+ },
+ "tbl_r2c3": {
+  "zh": "無公開 AI 功能",
+  "en": "No public AI features"
+ },
+ "tbl_r2c4": {
+  "zh": "月費未公開，且無公開 AI 功能",
+  "en": "Monthly fee not published, and no public AI features"
+ },
+ "tbl_r3c1": {
+  "zh": "OrderPally",
+  "en": "OrderPally"
+ },
+ "tbl_r3c2": {
+  "zh": "NT$1,500／4,500／6,600",
+  "en": "NT$1,500 / 4,500 / 6,600"
+ },
+ "tbl_r3c3": {
+  "zh": "無（僅規則式留言分析）",
+  "en": "None (rule-based comment analysis only)"
+ },
+ "tbl_r3c4": {
+  "zh": "即時收單另收 1% 成交手續費",
+  "en": "Instant order-taking adds a 1% transaction fee"
+ },
+ "tbl_src": {
+  "zh": "公開資料，2026-11-12 查核。廠商自述數字未經第三方驗證。",
+  "en": "Public sources, checked 2026-11-12. Vendor-claimed figures are unverified by third parties."
+ },
+ "bg_scope_t": {
+  "zh": "為什麼有兩種「前三大」",
+  "en": "Why there are two “top threes”"
+ },
+ "bg_scope_p": {
+  "zh": "市場知名度與規模的前三大是 JamboLive、168money、OrderPally；但如果用「和多平台一站式構想重疊最多」來篩，會是 168money、SHOPLINE LIVE、BobaLive。先定義口徑再排名，才不會拿錯對手比較。",
+  "en": "By market awareness and scale, the top three are JamboLive, 168money, and OrderPally. But ranked by overlap with a multi-platform, all-in-one concept, they would be 168money, SHOPLINE LIVE, and BobaLive. Define the criteria before ranking, or you'll compare against the wrong competitors."
+ },
+ "bg_ai_p": {
+  "zh": "兩大龍頭皆無公開 AI 功能，全市場僅 JamboLive、SHOPLINE、愛+1 有實質 AI——這就是 KaChing「AI 直播電商營運助理」的切入點。",
+  "en": "The two biggest players have no public AI features; only JamboLive, SHOPLINE, and 愛+1 have real AI in this market — that gap is where KaChing's “AI livestream commerce assistant” comes in."
+ },
+ "h_target": {
+  "zh": "目標客群<span class=\"dot\">.</span>",
+  "en": "Target Customers<span class=\"dot\">.</span>"
+ },
+ "tg_p": {
+  "zh": "同時經營兩個以上直播平台、又有蝦皮店的中小 B2C 直播賣家，主要業種是服飾、美妝、食品、團購。",
+  "en": "Small and mid-sized B2C livestream sellers running two or more livestream platforms while also operating a Shopee store — mainly apparel, beauty, food, and group-buying sellers."
+ },
+ "tg_note": {
+  "zh": "目標定義，非訪談結果。15–20 位賣家訪談是下一步，訪談完成後再補真實 Persona。",
+  "en": "Target definition, not interview findings. Interviews with 15–20 sellers are the next step; real personas will be added once they are done."
+ },
+ "h_flow": {
+  "zh": "使用者流程<span class=\"dot\">.</span>",
+  "en": "User Flow<span class=\"dot\">.</span>"
+ },
+ "fl_b_t": {
+  "zh": "買家",
+  "en": "Buyer"
+ },
+ "fl_b1": {
+  "zh": "看直播",
+  "en": "Watch the livestream"
+ },
+ "fl_b2": {
+  "zh": "留言「關鍵字＋數量」，例如 A01+2",
+  "en": "Comment “keyword + quantity”, e.g. A01+2"
+ },
+ "fl_b3": {
+  "zh": "系統判斷是否得標",
+  "en": "The system checks whether the comment wins the item"
+ },
+ "fl_b4": {
+  "zh": "得標通知，附結帳連結",
+  "en": "Winning notification with a checkout link"
+ },
+ "fl_b5": {
+  "zh": "結帳頁：FB／IG 登入、確認得標清單、選物流、付款",
+  "en": "Checkout: sign in with FB/IG, confirm the won items, choose delivery, pay"
+ },
+ "fl_b6": {
+  "zh": "付款後自動開電子發票，可設定載具",
+  "en": "E-invoice issued automatically after payment, with carrier settings"
+ },
+ "fl_b7": {
+  "zh": "訂單查詢：未付款／已付款／已出貨／物流進度",
+  "en": "Order tracking: unpaid / paid / shipped / delivery progress"
+ },
+ "fl_b8": {
+  "zh": "出貨通知",
+  "en": "Shipping notification"
+ },
+ "fl_s_t": {
+  "zh": "賣家",
+  "en": "Seller"
+ },
+ "fl_s1": {
+  "zh": "帳號與設定：綁定 FB 粉專／IG 商業帳號，設定金流、物流、發票",
+  "en": "Account & settings: link the FB Page / IG business account, set up payment, logistics, and invoicing"
+ },
+ "fl_s2": {
+  "zh": "建商品與場次：名稱、價格、規格、喊單關鍵字、可售數量，設單人購買上限",
+  "en": "Create products & sessions: name, price, specs, order keyword, sellable quantity, per-buyer purchase limit"
+ },
+ "fl_s3": {
+  "zh": "直播中開賣／結單，即時看已售數量與剩餘庫存",
+  "en": "Go live: start/stop selling, watch sold and remaining stock in real time"
+ },
+ "fl_s4": {
+  "zh": "系統自動收單：官方 API 抓 +1 留言，解析關鍵字和數量，判斷得標",
+  "en": "Automatic order-taking: official APIs collect +1 comments, parse keyword and quantity, decide who wins"
+ },
+ "fl_s5": {
+  "zh": "訂單管理：列表篩選、付款自動對帳、取消／退款",
+  "en": "Order management: filter orders, auto-reconcile payments, cancel / refund"
+ },
+ "fl_s6": {
+  "zh": "出貨與發票：串接物流建託運單、列印出貨單、自動開立／作廢電子發票",
+  "en": "Shipping & invoicing: create shipments via logistics partners, print packing slips, auto-issue / void e-invoices"
+ },
+ "fl_s7": {
+  "zh": "買家管理：購買紀錄、黑名單擋常棄單的人",
+  "en": "Buyer management: purchase history, blocklist for repeat no-shows"
+ },
+ "fl_dec_t": {
+  "zh": "決策點",
+  "en": "Decision points"
+ },
+ "fl_dec_p": {
+  "zh": "重複喊單以最後一次為準；超過購買上限或庫存不足不得標；未付款逾期自動取消，釋出庫存。",
+  "en": "Repeated comments take the last one; comments over the purchase limit or beyond stock don't win; unpaid orders past the deadline are auto-cancelled and the stock is released."
+ },
+ "fl_ig_p": {
+  "zh": "IG 限制：IG 可能沒辦法私訊買家，這時退回 168 的做法——主頁放結帳連結，主播口頭引導買家點進去。",
+  "en": "IG limitation: IG may not allow messaging buyers, so the fallback is 168money's approach — put the checkout link on the profile and have the host direct buyers to it verbally."
+ },
+ "h_show": {
+  "zh": "產品展示<span class=\"dot\">.</span>",
+  "en": "Product Showcase<span class=\"dot\">.</span>"
+ },
+ "sh_p": {
+  "zh": "Landing page 有即時互動示範：觀眾留言 +1 就自動成立訂單，讓直播主直接體驗留言變訂單的過程。品牌視覺以貼紙風呈現。",
+  "en": "The landing page has a live interactive demo: a viewer comments +1 and an order is created automatically, so streamers can experience the comment-to-order flow firsthand. The brand visuals use a sticker-book style."
+ },
+ "h_acc": {
+  "zh": "第一階段驗收標準<span class=\"dot\">.</span>",
+  "en": "Phase 1 Acceptance Criteria<span class=\"dot\">.</span>"
+ },
+ "acc_p": {
+  "zh": "一個人能不能顧完一場多平台直播的收單與對單，不漏單、不超賣。做不到，後面的功能都不算數。",
+  "en": "Can one person run a whole multi-platform livestream's order-taking and reconciliation alone — no missed orders, no overselling? If not, none of the later features count."
+ },
+ "acc_note": {
+  "zh": "這是目標，不是成果。MVP 進行中，有真實直播數據後再補成效。",
+  "en": "This is the target, not a result. The MVP is in progress; real results will be added once a real livestream has run on it."
+ },
+ "h_road": {
+  "zh": "產品路線<span class=\"dot\">.</span>",
+  "en": "Product Roadmap<span class=\"dot\">.</span>"
+ },
+ "rd_1t": {
+  "zh": "MVP（第一階段）",
+  "en": "MVP (Phase 1)"
+ },
+ "rd_1s": {
+  "zh": "進行中",
+  "en": "In progress"
+ },
+ "rd_1p": {
+  "zh": "FB 粉專＋IG 直播收單。買家端 5 個模組、賣家端 6 個模組。",
+  "en": "FB Page + IG livestream order-taking. 5 buyer modules, 6 seller modules."
+ },
+ "rd_2t": {
+  "zh": "MVP 後追加",
+  "en": "After MVP"
+ },
+ "rd_2s": {
+  "zh": "規劃中",
+  "en": "Planned"
+ },
+ "rd_2p": {
+  "zh": "買家行為追蹤、棄單與 VIP 風險顯示、真實銷貨報表、直播戰情室、代客下單、併單、超賣／預購、單品免運、首購／滿額優惠／優惠券、掃碼出貨防重複。",
+  "en": "Buyer behavior tracking, no-show & VIP risk flags, real sales reports, livestream war room, order-on-behalf, combined orders, oversell / pre-order, free shipping per item, first-purchase / threshold discounts / coupons, scan-to-ship duplicate prevention."
+ },
+ "rd_3t": {
+  "zh": "後續 AI",
+  "en": "Later: AI"
+ },
+ "rd_3s": {
+  "zh": "規劃中",
+  "en": "Planned"
+ },
+ "rd_3p": {
+  "zh": "酸民留言面板、搗亂喊單風險分數、聽懂非標準留言、語音切商品、直播即時小抄、直播結束自動寫總結、AI 客服、FB＋IG 訊息統一收件匣、AI 修商品照。",
+  "en": "Hater-comment panel, disruptive-order risk scores, understanding non-standard comments, voice-controlled product switching, live cheat sheet, auto livestream summaries, AI customer service, unified FB + IG inbox, AI product-photo retouching."
+ },
+ "rd_4t": {
+  "zh": "後續商城",
+  "en": "Later: Store"
+ },
+ "rd_4s": {
+  "zh": "規劃中",
+  "en": "Planned"
+ },
+ "rd_4p": {
+  "zh": "直播預告＋選品建議、直播切片變商品頁、品牌商城 24 小時接單、直播＋商城庫存同步、VIP 分級與專屬價、跨直播主推薦、用講的／用圖片找商品、可疑賣家偵測。",
+  "en": "Livestream previews + product picks, livestream clips as product pages, 24-hour brand store, livestream + store inventory sync, VIP tiers with exclusive prices, cross-streamer recommendations, voice / image product search, suspicious-seller detection."
  },
  "h_overview": {
  "zh": "專案概覽<span class=\"dot\">.</span>",
@@ -213,7 +519,96 @@ dialog .b{padding:20px}
       <div><small data-i18n="ov_scope_l">範圍</small><b data-i18n="ov_scope_b">留言自動成單 · 訂單管理 · 直播工具</b></div>
     </div>
   </section>
+
+  <section class="case" id="background">
+    <div class="hd"><span>BACKGROUND</span><h2 data-i18n-html="h_bg">背景與問題<span class="dot">.</span></h2></div>
+    <p data-i18n="bg_p1">一場直播同時開 FB、IG、TikTok、蝦皮，留言和訂單散在四個後台，靠人工跨平台對單，又慢又容易漏單、超賣。蝦皮留言根本收不到，TikTok 只能靠非官方擷取、隨時會斷，庫存也不是雙向同步；留言、私訊、客服各管各的，沒有同一個顧客視圖。開一場直播，要開五、六個系統。</p>
+    <h3 data-i18n="bg_gaps_t">市場缺口</h3>
+    <ul class="gaps">
+      <li data-i18n="bg_g1">蝦皮直播收單幾乎空白：前三大系統皆不支援。</li>
+      <li data-i18n="bg_g2">TikTok 沒有官方直播留言 API，全市場靠非官方管道。</li>
+      <li data-i18n="bg_g3">FB 社團收單在 Meta 關閉 Groups API 後退化。</li>
+      <li data-i18n="bg_g4">兩大龍頭 168money、OrderPally 皆無公開 AI 功能。</li>
+      <li data-i18n="bg_g5">價格不透明：168money、Upmesh 的月費皆未公開。</li>
+    </ul>
+    <div class="tscroll"><table class="ctable">
+      <tr><th data-i18n="tbl_h1">競品</th><th data-i18n="tbl_h2">月費</th><th data-i18n="tbl_h3">AI 功能</th><th data-i18n="tbl_h4">最大限制</th></tr>
+      <tr><td data-i18n="tbl_r1c1">JamboLive 就醬播</td><td data-i18n="tbl_r1c2">NT$0／2,500／4,500／6,000／9,800</td><td data-i18n="tbl_r1c3">AI 修圖、AI 訊息小幫手、AI 24/7 播寶客服（按需收費）</td><td data-i18n="tbl_r1c4">不支援蝦皮直播收單；企業方案另收 GMV 2%–5% 維護費</td></tr>
+      <tr><td data-i18n="tbl_r2c1">168money</td><td data-i18n="tbl_r2c2">未公開（須洽詢）</td><td data-i18n="tbl_r2c3">無公開 AI 功能</td><td data-i18n="tbl_r2c4">月費未公開，且無公開 AI 功能</td></tr>
+      <tr><td data-i18n="tbl_r3c1">OrderPally</td><td data-i18n="tbl_r3c2">NT$1,500／4,500／6,600</td><td data-i18n="tbl_r3c3">無（僅規則式留言分析）</td><td data-i18n="tbl_r3c4">即時收單另收 1% 成交手續費</td></tr>
+    </table></div>
+    <p class="srcnote" data-i18n="tbl_src">公開資料，2026-11-12 查核。廠商自述數字未經第三方驗證。</p>
+    <h3 data-i18n="bg_scope_t">為什麼有兩種「前三大」</h3>
+    <p data-i18n="bg_scope_p">市場知名度與規模的前三大是 JamboLive、168money、OrderPally；但如果用「和多平台一站式構想重疊最多」來篩，會是 168money、SHOPLINE LIVE、BobaLive。先定義口徑再排名，才不會拿錯對手比較。</p>
+    <p data-i18n="bg_ai_p">兩大龍頭皆無公開 AI 功能，全市場僅 JamboLive、SHOPLINE、愛+1 有實質 AI——這就是 KaChing「AI 直播電商營運助理」的切入點。</p>
+  </section>
+  <section class="case" id="target">
+    <div class="hd"><span>TARGET CUSTOMERS</span><h2 data-i18n-html="h_target">目標客群<span class="dot">.</span></h2></div>
+    <div class="target">
+      <p data-i18n="tg_p">同時經營兩個以上直播平台、又有蝦皮店的中小 B2C 直播賣家，主要業種是服飾、美妝、食品、團購。</p>
+      <p class="tnote" data-i18n="tg_note">目標定義，非訪談結果。15–20 位賣家訪談是下一步，訪談完成後再補真實 Persona。</p>
+    </div>
+  </section>
+  <section class="case" id="flow">
+    <div class="hd"><span>USER FLOW</span><h2 data-i18n-html="h_flow">使用者流程<span class="dot">.</span></h2></div>
+    <div class="flow">
+      <div class="lane">
+        <h3 data-i18n="fl_b_t">買家</h3>
+        <ol>
+          <li data-i18n="fl_b1">看直播</li>
+          <li data-i18n="fl_b2">留言「關鍵字＋數量」，例如 A01+2</li>
+          <li data-i18n="fl_b3">系統判斷是否得標</li>
+          <li data-i18n="fl_b4">得標通知，附結帳連結</li>
+          <li data-i18n="fl_b5">結帳頁：FB／IG 登入、確認得標清單、選物流、付款</li>
+          <li data-i18n="fl_b6">付款後自動開電子發票，可設定載具</li>
+          <li data-i18n="fl_b7">訂單查詢：未付款／已付款／已出貨／物流進度</li>
+          <li data-i18n="fl_b8">出貨通知</li>
+        </ol>
+      </div>
+      <div class="lane">
+        <h3 data-i18n="fl_s_t">賣家</h3>
+        <ol>
+          <li data-i18n="fl_s1">帳號與設定：綁定 FB 粉專／IG 商業帳號，設定金流、物流、發票</li>
+          <li data-i18n="fl_s2">建商品與場次：名稱、價格、規格、喊單關鍵字、可售數量，設單人購買上限</li>
+          <li data-i18n="fl_s3">直播中開賣／結單，即時看已售數量與剩餘庫存</li>
+          <li data-i18n="fl_s4">系統自動收單：官方 API 抓 +1 留言，解析關鍵字和數量，判斷得標</li>
+          <li data-i18n="fl_s5">訂單管理：列表篩選、付款自動對帳、取消／退款</li>
+          <li data-i18n="fl_s6">出貨與發票：串接物流建託運單、列印出貨單、自動開立／作廢電子發票</li>
+          <li data-i18n="fl_s7">買家管理：購買紀錄、黑名單擋常棄單的人</li>
+        </ol>
+      </div>
+    </div>
+    <p class="flownote"><b data-i18n="fl_dec_t">決策點</b>：<span data-i18n="fl_dec_p">重複喊單以最後一次為準；超過購買上限或庫存不足不得標；未付款逾期自動取消，釋出庫存。</span></p>
+    <p class="flownote" data-i18n="fl_ig_p">IG 限制：IG 可能沒辦法私訊買家，這時退回 168 的做法——主頁放結帳連結，主播口頭引導買家點進去。</p>
+  </section>
+  <section class="case" id="showcase">
+    <div class="hd"><span>SHOWCASE</span><h2 data-i18n-html="h_show">產品展示<span class="dot">.</span></h2></div>
+    <p data-i18n="sh_p">Landing page 有即時互動示範：觀眾留言 +1 就自動成立訂單，讓直播主直接體驗留言變訂單的過程。品牌視覺以貼紙風呈現。</p>
   <div class="hero-img"><img src="../assets/KaChing_Landing.png" alt="FB 直播留言自動成單" data-i18n-attr="alt:title"></div>
+    <div class="gallery single">
+      <figure><img src="../assets/works/kaching/brand-hero.png" alt="KaChing 卡鏘品牌主視覺"></figure>
+    </div>
+    <div class="gallery">
+      <figure><img src="../assets/works/kaching/brand-ig.png" alt="KaChing 卡鏘 IG 貼文"></figure>
+      <figure class="fit"><img src="../assets/works/kaching/brand-logo.png" alt="KaChing 卡鏘品牌標誌"></figure>
+    </div>
+  </section>
+  <section class="case" id="acceptance">
+    <div class="hd"><span>ACCEPTANCE CRITERIA</span><h2 data-i18n-html="h_acc">第一階段驗收標準<span class="dot">.</span></h2></div>
+    <div class="accept">
+      <b data-i18n="acc_p">一個人能不能顧完一場多平台直播的收單與對單，不漏單、不超賣。做不到，後面的功能都不算數。</b>
+      <p data-i18n="acc_note">這是目標，不是成果。MVP 進行中，有真實直播數據後再補成效。</p>
+    </div>
+  </section>
+  <section class="case" id="roadmap">
+    <div class="hd"><span>ROADMAP</span><h2 data-i18n-html="h_road">產品路線<span class="dot">.</span></h2></div>
+    <div class="tl">
+      <div><small data-i18n="rd_1s">進行中</small><h3 data-i18n="rd_1t">MVP（第一階段）</h3><p data-i18n="rd_1p">FB 粉專＋IG 直播收單。買家端 5 個模組、賣家端 6 個模組。</p></div>
+      <div><small data-i18n="rd_2s">規劃中</small><h3 data-i18n="rd_2t">MVP 後追加</h3><p data-i18n="rd_2p">買家行為追蹤、棄單與 VIP 風險顯示、真實銷貨報表、直播戰情室、代客下單、併單、超賣／預購、單品免運、首購／滿額優惠／優惠券、掃碼出貨防重複。</p></div>
+      <div><small data-i18n="rd_3s">規劃中</small><h3 data-i18n="rd_3t">後續 AI</h3><p data-i18n="rd_3p">酸民留言面板、搗亂喊單風險分數、聽懂非標準留言、語音切商品、直播即時小抄、直播結束自動寫總結、AI 客服、FB＋IG 訊息統一收件匣、AI 修商品照。</p></div>
+      <div><small data-i18n="rd_4s">規劃中</small><h3 data-i18n="rd_4t">後續商城</h3><p data-i18n="rd_4p">直播預告＋選品建議、直播切片變商品頁、品牌商城 24 小時接單、直播＋商城庫存同步、VIP 分級與專屬價、跨直播主推薦、用講的／用圖片找商品、可疑賣家偵測。</p></div>
+    </div>
+  </section>
   <div class="pager"><a href="keziliao.html"><span data-i18n="prev" style="display:inline;font-size:inherit;color:inherit">← 上一個作品</span><span data-i18n-title="keziliao">安心呷魚｜高雄蚵仔寮海鮮選物網站</span></a><a href="heiwei-3d.html" style="text-align:right"><span data-i18n="next" style="display:inline;font-size:inherit;color:inherit">下一個作品 →</span><span data-i18n-title="heiwei-3d">3D美容展展場模擬</span></a></div>
 </main>
 <footer><div class="wrap"><h2 data-i18n-html="foot_h">與我聯絡<span class="dot">.</span></h2><p data-i18n="foot_p">歡迎透過以下方式與我聯絡。</p><a class="btn" href="mailto:lalydesignwork2023@gmail.com">lalydesignwork2023@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/laly-chang-350393335" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://medium.com/@lalydesignwork2023" target="_blank" rel="noopener" data-i18n="foot_medium">Medium</a><small data-i18n="foot_copy">© 2026 Laly Chang · Laly.Lab 品牌實驗室</small></div></footer>

@@ -169,6 +169,11 @@ dialog .b{padding:20px}
 .ov div span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 @media(max-width:760px){.ov{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.ov>div:nth-child(odd){border-left:0;padding-left:0}}
+
+.outcome{background:var(--soft);border-radius:20px;padding:32px}
+.out-item b{font-size:19px;line-height:1.6}
+.out-item b .stat{color:var(--accent);font-size:24px}
+
 </style>
 <script>window.PAGE_I18N={
  "__title__": {
@@ -178,6 +183,14 @@ dialog .b{padding:20px}
  "__desc__": {
   "zh": "企業內部新人入職訓練計畫｜Laly Chang，企業內部系統",
   "en": "Corporate New-Hire Onboarding Program | Laly Chang, Internal Systems"
+ },
+ "h_outcome": {
+  "zh": "產品成效<span class=\"dot\">.</span>",
+  "en": "Product Impact<span class=\"dot\">.</span>"
+ },
+ "out_cap": {
+  "zh": "協助<span class=\"stat\">7 位</span>新進員工快速掌握工作內容，完成入職訓練。",
+  "en": "Helped <span class=\"stat\">7</span> new hires quickly get up to speed on their work and complete onboarding training."
  },
  "h_overview": {
  "zh": "專案概覽<span class=\"dot\">.</span>",
@@ -411,6 +424,14 @@ dialog .b{padding:20px}
         <img class="on" src="../assets/twsc-logo.svg" alt="TWSC 新人入職訓練計畫標誌" data-i18n-attr="alt:mark_alt">
       </div>
       <p class="mark-cap" id="markCap">TWSC</p>
+    </div>
+  </section>
+  <section class="case" id="outcome">
+    <div class="hd"><span>PRODUCT IMPACT</span><h2 data-i18n-html="h_outcome">產品成效<span class="dot">.</span></h2></div>
+    <div class="outcome">
+      <div class="out-item">
+        <b data-i18n-html="out_cap">協助<span class="stat">7 位</span>新進員工快速掌握工作內容，完成入職訓練。</b>
+      </div>
     </div>
   </section>
   <div class="pager"><a href="nami-design-system.html"><span data-i18n="prev" style="display:inline;font-size:inherit;color:inherit">← 上一個作品</span><span data-i18n-title="nami-design-system">Nami Design System</span></a><a href="tifun.html" style="text-align:right"><span data-i18n="next" style="display:inline;font-size:inherit;color:inherit">下一個作品 →</span><span data-i18n-title="tifun">Tifun 企業活動報名系統</span></a></div>
