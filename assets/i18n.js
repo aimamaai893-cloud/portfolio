@@ -28,7 +28,7 @@
     "後台管理系統": { zh: "後台管理系統", en: "Back-office Systems" },
     "企業內部系統": { zh: "企業內部系統", en: "Internal Systems" },
     "網站與平台設計": { zh: "網站與平台設計", en: "Web & Platform Design" },
-    "3D 設計": { zh: "3D 設計", en: "3D Design" },
+    "產品3D設計": { zh: "產品3D設計", en: "Product 3D Design" },
     "Design System": { zh: "Design System", en: "Design System" }
   };
   var TITLES = {
@@ -42,7 +42,7 @@
     "transfer": { zh: "TRANSFER 數位化交易平台", en: "TRANSFER Digital Trading Platform" },
     "multidim": { zh: "多維度國家空間資訊服務平臺", en: "Multidimensional National Spatial Information Platform" },
     "joinit": { zh: "Join It ! 線上票券與行銷平台", en: "Join It! Online Ticketing & Marketing Platform" },
-    "keziliao": { zh: "安心呷魚｜高雄蚵仔寮海鮮選物網站", en: "Anxin Chi Yu (Keziliao) | Kaohsiung Keziliao Seafood Selection" },
+    "keziliao": { zh: "高雄蚵仔寮海鮮選物網站", en: "Kaohsiung Keziliao Seafood Selection" },
     "kaching": { zh: "FB 直播留言自動成單", en: "FB Livestream Comment-to-Order" },
     "heiwei-3d": { zh: "3D美容展展場模擬", en: "3D Beauty Expo Booth Simulation" },
     "titansoft-3d": { zh: "企業 3D 客製化公仔｜Titansoft", en: "Custom 3D Corporate Mascot | Titansoft" },
