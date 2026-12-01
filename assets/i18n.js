@@ -37,7 +37,7 @@
     "saiyan-design-system": { zh: "Saiyan Design System", en: "Saiyan Design System" },
     "mtbo-design-system": { zh: "MTBO Design System", en: "MTBO Design System" },
     "nami-design-system": { zh: "Nami Design System", en: "Nami Design System" },
-    "twsc-onboarding": { zh: "TWSC 新人入職訓練計畫", en: "TWSC New-Hire Onboarding Program" },
+    "twsc-onboarding": { zh: "企業內部新人入職訓練計畫", en: "Corporate New-Hire Onboarding Program" },
     "tifun": { zh: "Tifun 企業活動報名系統", en: "Tifun Corporate Event Registration" },
     "transfer": { zh: "TRANSFER 數位化交易平台", en: "TRANSFER Digital Trading Platform" },
     "multidim": { zh: "多維度國家空間資訊服務平臺", en: "Multidimensional National Spatial Information Platform" },
@@ -45,8 +45,8 @@
     "keziliao": { zh: "高雄蚵仔寮海鮮選物網站", en: "Kaohsiung Keziliao Seafood Selection" },
     "kaching": { zh: "FB 直播留言自動成單", en: "FB Livestream Comment-to-Order" },
     "heiwei-3d": { zh: "3D美容展展場模擬", en: "3D Beauty Expo Booth Simulation" },
-    "titansoft-3d": { zh: "企業 3D 客製化公仔｜Titansoft", en: "Custom 3D Corporate Mascot | Titansoft" },
-    "lowpoly-3d": { zh: "低面數 3D 模型｜農業部鳳山熱帶園區試驗所", en: "Low-Poly 3D Models | Fengshan Tropical Horticultural Experiment Branch" },
+    "titansoft-3d": { zh: "企業3D客製化公仔", en: "Custom 3D Corporate Mascot" },
+    "lowpoly-3d": { zh: "景觀沉浸式3D低面數模型", en: "Immersive Landscape 3D Low-Poly Model" },
     "cleaner-3d": { zh: "The Cleaner 護攤娛樂海灘涼鞋", en: "The Cleaner Beach Sandals" },
     "gaincome": { zh: "GainCome 診健康", en: "GainCome Dental Health" }
   };
