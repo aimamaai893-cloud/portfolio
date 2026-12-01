@@ -113,9 +113,9 @@ dialog .b{padding:20px}
 .ov b{font-size:15px;line-height:1.6}
 .res-list{margin:12px 0 0 20px}
 .res-list li{margin-bottom:8px}
-.res-note{margin-top:20px;color:var(--mute)}
 .sub{font-size:20px;margin:40px 0 16px}
-.scn{margin-top:28px;border:1px solid var(--line);border-radius:20px;padding:24px 28px}
+.scn{margin-top:28px;border:1px solid var(--line);border-radius:20px;padding:24px 28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.scn-anim{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:16px;background:#f7f8fa;display:block}
 .scn h3{font-size:20px;margin-bottom:16px}
 .scn-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .scn h4{font-size:13px;letter-spacing:.12em;color:var(--mute);margin-bottom:8px}
@@ -136,7 +136,7 @@ dialog .b{padding:20px}
 .road-card ul li{margin-bottom:4px}
 .road-card .gate{margin-top:12px;font-size:14px;font-weight:700;color:var(--accent)}
 html[lang="en"] .hd>span{display:none}
-@media(max-width:760px){.ov{grid-template-columns:1fr 1fr}.ov>div:nth-child(odd){border-left:0;padding-left:0}.scn-grid{grid-template-columns:1fr}.ai-grid{grid-template-columns:1fr}.road-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.ov{grid-template-columns:1fr 1fr}.ov>div:nth-child(odd){border-left:0;padding-left:0}.scn-grid{grid-template-columns:1fr}.scn{grid-template-columns:1fr}.ai-grid{grid-template-columns:1fr}.road-grid{grid-template-columns:1fr}}
 
 .hero-img{margin-top:36px;border-radius:20px;overflow:hidden}
 .hero-img img{width:100%;display:block}
@@ -192,16 +192,16 @@ html[lang="en"] .hd>span{display:none}
   "en": "Users"
  },
  "ov_user_b": {
-  "zh": "獨立牙醫診所：院長、醫師、櫃檯、助理",
-  "en": "Independent dental clinic team: owner, dentists, front desk, assistants"
+  "zh": "獨立牙醫診所使用HIS系統的用戶",
+  "en": "Users of HIS systems at independent dental clinics"
  },
  "ov_sys_l": {
   "zh": "系統",
   "en": "System"
  },
  "ov_sys_b": {
-  "zh": "GainCome Cloud HIS 智慧診所管理系統",
-  "en": "GainCome Cloud HIS Smart Clinic Management System"
+  "zh": "Cloud HIS 智慧診所管理系統",
+  "en": "Cloud HIS Smart Clinic Management System"
  },
  "ov_scope_l": {
   "zh": "範圍",
@@ -216,16 +216,16 @@ html[lang="en"] .hd>span{display:none}
   "en": "Background & Problem<span class=\"dot\">.</span>"
  },
  "bg_p": {
-  "zh": "診所每天靠 HIS、Excel、紙本和付費加購模組撐著。系統只處理了約一成的工作，剩下的全是人工——月底再把紙上的紀錄一筆一筆打進系統。送貨單得兩個人核對；矯正的錢收了兩年，療程沒做完才發現。",
-  "en": "Clinics run every day on an HIS plus Excel, paper and paid add-ons. The system handles about 10% of the work; the rest is done by hand — and typed in at month end. Delivery notes take two people to check; orthodontic payments were collected for two years before anyone noticed the treatment was never finished."
+  "zh": "診所日常仰賴 HIS、Excel 與紙本作業，標準系統僅涵蓋約一成工作，其餘仍需人工處理。從月底補登紀錄、雙人核對送貨單，到矯正療程收費與進度不同步，皆增加作業負擔與管理風險。",
+  "en": "Daily work at the clinic relies on HIS, Excel, and paper. The standard system covers only about 10% of the work; the rest is manual. From month-end record re-entry and two-person delivery-slip checks to orthodontic fees falling out of sync with treatment progress, it all adds workload and management risk."
  },
  "stat1_b": {
   "zh": "1.5+ 小時",
   "en": "1.5+ hours"
  },
  "stat1_s": {
-  "zh": "每月人工重建班表",
-  "en": "rebuilding rosters by hand every month"
+  "zh": "每月 Excel 人工班表耗時",
+  "en": "time spent rebuilding the Excel roster by hand each month"
  },
  "stat2_b": {
   "zh": "~90%",
@@ -259,10 +259,6 @@ html[lang="en"] .hd>span{display:none}
   "zh": "<li>庫存進出與醫師拆帳——條碼、分裝、診所計價規則</li><li>手術材料單——醫師挑選、助理簽收，畫面不顯示價格</li><li>未完成療程與未收餘款——依期間與療程類型篩選，異常主動標示</li><li>技工單——目前走 LINE 與 email，沒有系統涵蓋</li><li>照片與掃描檔——自動歸檔到病人名下</li>",
   "en": "<li>Stock in and out, and the dentist pay split — barcodes, split packs, per-clinic costing rules</li><li>Surgery material slips — picked by the dentist, signed for by the assistant; prices hidden on screen</li><li>Unfinished treatments and unpaid balances — filtered by period and treatment type, with abnormal cases flagged automatically</li><li>Lab work orders — run on LINE and email today; no system covers it</li><li>Photos and scans — filed to the patient automatically</li>"
  },
- "res_note": {
-  "zh": "轉換條件：需要熟悉健保的人到場協助；試用期間和現有系統並行；預算約多 NT$10K（期間不確定）；要在她自己的資料與條碼上 demo。樣本目前只有這一間診所（n = 1）。",
-  "en": "To switch, she wants an NHI-savvy person on site, a trial that runs in parallel with the current system, a budget of about NT$10K more (period unclear), and a demo on her own data and barcodes. So far this is one clinic (n = 1)."
- },
  "h_scen": {
   "zh": "三個情境",
   "en": "Three Scenarios"
@@ -291,6 +287,10 @@ html[lang="en"] .hd>span{display:none}
   "zh": "月底不用再打字；拆帳不再漏材料；批號可追溯到病人。",
   "en": "No month-end typing. No missed materials in pay. Lot traceable per patient."
  },
+ "scn1_anim_t": {
+  "zh": "植牙情境動畫",
+  "en": "Implant scenario animation"
+ },
  "scn2_t": {
   "zh": "情境二 · 排班與薪資（Phase 1）",
   "en": "Scenario 2 · Next month's roster and this month's pay (Phase 1)"
@@ -307,6 +307,10 @@ html[lang="en"] .hd>span{display:none}
   "zh": "排班時間 −50%（試點目標）；每月不用重建 Excel；出勤直接流入薪資。",
   "en": "−50% roster time (pilot target). No monthly Excel rebuild. Attendance flows into payroll."
  },
+ "scn2_anim_t": {
+  "zh": "排班情境動畫",
+  "en": "Scheduling scenario animation"
+ },
  "scn3_t": {
   "zh": "情境三 · 矯正分期（MVP）",
   "en": "Scenario 3 · An orthodontic plan, paid in instalments (MVP)"
@@ -322,6 +326,10 @@ html[lang="en"] .hd>span{display:none}
  "scn3_o": {
   "zh": "預收款每天都對得上；退款綁定計畫；醫師拆帳正確帶入。",
   "en": "Prepayments match every day. Refunds tied to the plan. Dentist split fed correctly."
+ },
+ "scn3_anim_t": {
+  "zh": "矯正分期情境動畫",
+  "en": "Orthodontic instalments scenario animation"
  },
  "h_ai": {
   "zh": "AI 助理<span class=\"dot\">.</span>",
@@ -461,16 +469,16 @@ html[lang="en"] .hd>span{display:none}
     <div class="hd"><span>OVERVIEW</span><h2 data-i18n-html="h_overview">專案概覽<span class="dot">.</span></h2></div>
     <div class="ov">
       <div><small data-i18n="ov_role_l">我的角色</small><b data-i18n-html="ov_role_b">Product Owner<br>Product Designer</b></div>
-      <div><small data-i18n="ov_user_l">使用者</small><b data-i18n="ov_user_b">獨立牙醫診所：院長、醫師、櫃檯、助理</b></div>
-      <div><small data-i18n="ov_sys_l">系統</small><b data-i18n="ov_sys_b">GainCome Cloud HIS 智慧診所管理系統</b></div>
+      <div><small data-i18n="ov_user_l">使用者</small><b data-i18n="ov_user_b">獨立牙醫診所使用HIS系統的用戶</b></div>
+      <div><small data-i18n="ov_sys_l">系統</small><b data-i18n="ov_sys_b">Cloud HIS 智慧診所管理系統</b></div>
       <div><small data-i18n="ov_scope_l">範圍</small><b data-i18n="ov_scope_b">掛號看診、庫存、醫師拆帳、排班與薪資、自費分期、AI 助理</b></div>
     </div>
   </section>
   <section class="case" id="background">
     <div class="hd"><span>BACKGROUND</span><h2 data-i18n-html="h_bg">背景與問題<span class="dot">.</span></h2></div>
-    <p data-i18n="bg_p">診所每天靠 HIS、Excel、紙本和付費加購模組撐著。系統只處理了約一成的工作，剩下的全是人工——月底再把紙上的紀錄一筆一筆打進系統。送貨單得兩個人核對；矯正的錢收了兩年，療程沒做完才發現。</p>
+    <p data-i18n="bg_p">診所日常仰賴 HIS、Excel 與紙本作業，標準系統僅涵蓋約一成工作，其餘仍需人工處理。從月底補登紀錄、雙人核對送貨單，到矯正療程收費與進度不同步，皆增加作業負擔與管理風險。</p>
     <div class="stats" style="margin-top:28px">
-      <div><b data-i18n="stat1_b">1.5+ 小時</b><span data-i18n="stat1_s">每月人工重建班表</span></div>
+      <div><b data-i18n="stat1_b">1.5+ 小時</b><span data-i18n="stat1_s">每月 Excel 人工班表耗時</span></div>
       <div><b data-i18n="stat2_b">~90%</b><span data-i18n="stat2_s">庫存紀錄仍在紙上</span></div>
       <div><b data-i18n="stat3_b">~90%</b><span data-i18n="stat3_s">採購單人工處理</span></div>
     </div>
@@ -478,31 +486,39 @@ html[lang="en"] .hd>span{display:none}
     <p data-i18n="res_lead">2026 年 11 月 27 日，訪談一間使用樂晴的獨立牙醫診所，受訪者負責行政、帳務與管理。目標客群是已開業多年、2 位以上醫師、有植牙與矯正等自費項目的獨立健保診所——全台共 7,128 間牙醫診所。</p>
     <p style="margin-top:20px" data-i18n="res_list_t">她最想修好的五件事，依序是：</p>
     <ol class="res-list" data-i18n-html="res_list"><li>庫存進出與醫師拆帳——條碼、分裝、診所計價規則</li><li>手術材料單——醫師挑選、助理簽收，畫面不顯示價格</li><li>未完成療程與未收餘款——依期間與療程類型篩選，異常主動標示</li><li>技工單——目前走 LINE 與 email，沒有系統涵蓋</li><li>照片與掃描檔——自動歸檔到病人名下</li></ol>
-    <p class="res-note" data-i18n="res_note">轉換條件：需要熟悉健保的人到場協助；試用期間和現有系統並行；預算約多 NT$10K（期間不確定）；要在她自己的資料與條碼上 demo。樣本目前只有這一間診所（n = 1）。</p>
     <h3 class="sub" data-i18n="h_scen">三個情境</h3>
     <div class="scn">
+      <div class="scn-text">
       <h3 data-i18n="scn1_t">情境一 · 植牙：從診療椅到薪資單（Phase 1）</h3>
       <div class="scn-grid">
         <div><h4 data-i18n="scn_cur">現況</h4><ul data-i18n-html="scn1_c"><li>材料寫在紙上</li><li>月底才打進系統</li><li>2–4 位醫師同一療程，拆帳手算</li></ul></div>
         <div><h4 data-i18n="scn_with">使用 GainCome 後</h4><ul data-i18n-html="scn1_w"><li>療程代碼帶出材料</li><li>助理掃描植體批號</li><li>庫存與拆帳當次更新</li></ul></div>
       </div>
       <p class="out" data-i18n="scn1_o">月底不用再打字；拆帳不再漏材料；批號可追溯到病人。</p>
+      </div>
+      <iframe class="scn-anim" src="../gaincome-anim/implant-anim.html?embed=1" title="植牙情境動畫" data-i18n-attr="title:scn1_anim_t" frameborder="0" scrolling="no"></iframe>
     </div>
     <div class="scn">
+      <div class="scn-text">
       <h3 data-i18n="scn2_t">情境二 · 排班與薪資（Phase 1）</h3>
       <div class="scn-grid">
         <div><h4 data-i18n="scn_cur">現況</h4><ul data-i18n-html="scn2_c"><li>班表在 Excel 重建</li><li>請假、換班用聊天軟體傳</li><li>薪資從各檔案拼湊，每月約 1.5 小時以上</li></ul></div>
         <div><h4 data-i18n="scn_with">使用 GainCome 後</h4><ul data-i18n-html="scn2_w"><li>醫師與員工同一張班表</li><li>請假在系統內申請</li><li>打卡對上排班</li></ul></div>
       </div>
       <p class="out" data-i18n="scn2_o">排班時間 −50%（試點目標）；每月不用重建 Excel；出勤直接流入薪資。</p>
+      </div>
+      <iframe class="scn-anim" src="../gaincome-anim/schedule-anim.html?embed=1" title="排班情境動畫" data-i18n-attr="title:scn2_anim_t" frameborder="0" scrolling="no"></iframe>
     </div>
     <div class="scn">
+      <div class="scn-text">
       <h3 data-i18n="scn3_t">情境三 · 矯正分期（MVP）</h3>
       <div class="scn-grid">
         <div><h4 data-i18n="scn_cur">現況</h4><ul data-i18n-html="scn3_c"><li>同意書紙本簽署</li><li>預收款在 HIS 外追蹤</li><li>退款手算，總數常對不上</li></ul></div>
         <div><h4 data-i18n="scn_with">使用 GainCome 後</h4><ul data-i18n-html="scn3_w"><li>平板簽署計畫</li><li>分期一次排定</li><li>每筆付款綁定計畫，每日結帳顯示預收與已實現</li></ul></div>
       </div>
       <p class="out" data-i18n="scn3_o">預收款每天都對得上；退款綁定計畫；醫師拆帳正確帶入。</p>
+      </div>
+      <iframe class="scn-anim" src="../gaincome-anim/selfpay-anim.html?embed=1" title="矯正分期情境動畫" data-i18n-attr="title:scn3_anim_t" frameborder="0" scrolling="no"></iframe>
     </div>
   </section>
   <section class="case" id="ai">
