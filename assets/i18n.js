@@ -43,7 +43,7 @@
     "multidim": { zh: "多維度國家空間資訊服務平臺", en: "Multidimensional National Spatial Information Platform" },
     "joinit": { zh: "Join It ! 線上票券與行銷平台", en: "Join It! Online Ticketing & Marketing Platform" },
     "keziliao": { zh: "高雄蚵仔寮海鮮選物網站", en: "Kaohsiung Keziliao Seafood Selection" },
-    "kaching": { zh: "FB 直播留言自動成單", en: "FB Livestream Comment-to-Order" },
+    "kaching": { zh: "AI 直播電商營運助理", en: "AI Livestream E-commerce Operations Assistant" },
     "heiwei-3d": { zh: "3D美容展展場模擬", en: "3D Beauty Expo Booth Simulation" },
     "titansoft-3d": { zh: "企業3D客製化公仔", en: "Custom 3D Corporate Mascot" },
     "lowpoly-3d": { zh: "景觀沉浸式3D低面數模型", en: "Immersive Landscape 3D Low-Poly Model" },
