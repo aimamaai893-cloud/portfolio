@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GainCome · 植牙情境動畫</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --white:#fff; --titlebar:#f4f5f7; --line:#e1e4ea;
+    --ink:#0b0d12; --grey:#6b717d; --green:#1f8a4c; --green-dk:#14532d;
+    --panel:#f4f5f7; --panel-gr:#eef5ef; --track:#e1e4ea;
+    --btn-lt:#cfe0d2;
+    --red:#ec6a5e; --yellow:#f4bf4f; --dot-gr:#61c554; --purple:#6c5ce7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:18px; padding:24px; overflow:hidden;
+  }
+  .viewport{display:flex; align-items:center; justify-content:center; min-height:0; flex:1; width:100%}
+  .scaler{position:relative; flex:none}
+  .stage{position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0}
+
+  /* ---------- window ---------- */
+  .window{
+    position:absolute; left:90px; top:60px; width:1740px; height:960px;
+    background:var(--white); border:2px solid var(--line); border-radius:28px;
+    box-shadow:0 24px 70px rgba(11,13,18,.08); overflow:hidden;
+  }
+  .titlebar{
+    height:92px; background:var(--titlebar); border-bottom:2px solid var(--line);
+    display:flex; align-items:center; gap:15px; padding:0 50px;
+  }
+  .dot{width:22px; height:22px; border-radius:50%}
+  .dot.r{background:var(--red)} .dot.y{background:var(--yellow)} .dot.g{background:var(--dot-gr)}
+  .titlebar h1{font-size:40px; font-weight:700; margin-left:27px; letter-spacing:-.5px}
+  .content{position:relative; height:calc(100% - 92px)}
+
+  .lbl{font-size:30px; font-weight:700; letter-spacing:2px; color:var(--grey)}
+
+  /* ---------- treatment card ---------- */
+  .treat-lbl{position:absolute; left:60px; top:36px}
+  .treat-card{
+    position:absolute; left:60px; top:98px; width:730px; height:150px;
+    border:2px solid var(--line); border-radius:20px; background:var(--white);
+    display:flex; align-items:center; gap:26px; padding:0 34px; opacity:0;
+  }
+  .treat-card .avatar{width:84px; height:84px; border-radius:50%; background:var(--ink);
+    display:flex; align-items:center; justify-content:center; color:#fff; flex:none}
+  .treat-card .avatar svg{width:52px; height:52px}
+  .treat-card h2{font-size:36px; font-weight:700}
+  .treat-card p{font-size:24px; color:var(--grey); margin-top:6px}
+  .pill{margin-left:auto; flex:none; font-size:24px; font-weight:700; color:var(--green);
+    background:var(--panel-gr); border:2px solid var(--green); border-radius:99px; padding:8px 22px}
+
+  /* ---------- materials ---------- */
+  .mat-lbl{position:absolute; left:60px; top:288px}
+  .mrow{position:absolute; left:60px; width:730px; height:60px;
+    display:flex; align-items:center; gap:24px; opacity:0}
+  .mcheck{
+    width:52px; height:52px; border-radius:50%; border:3px solid var(--track);
+    background:#fff; color:#fff; font-size:28px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; flex:none;
+  }
+  .mcheck span{opacity:0}
+  .mname{font-size:32px; font-weight:600; width:200px; flex:none}
+  .track{flex:1; height:20px; border-radius:10px; background:var(--track); overflow:hidden}
+  .fill{height:100%; width:100%; background:var(--green-dk); border-radius:10px;
+    transform:scaleX(0); transform-origin:left center}
+
+  /* ---------- scan card ---------- */
+  .scan-card{
+    position:absolute; left:890px; top:98px; width:800px; height:150px;
+    border:2px solid var(--line); border-radius:20px; background:var(--white);
+    padding:24px 34px; opacity:0;
+  }
+  .scan-card .lbl{font-size:28px}
+  .barcode{
+    position:relative; margin-top:18px; height:56px; border-radius:8px; overflow:hidden;
+    background:repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 9px,
+      var(--ink) 9px 11px, transparent 11px 18px, var(--ink) 18px 23px, transparent 23px 27px,
+      var(--ink) 27px 29px, transparent 29px 36px);
+  }
+  .scanline{
+    position:absolute; left:0; right:0; top:0; height:5px; background:var(--green);
+    box-shadow:0 0 14px 4px rgba(31,138,76,.45); opacity:0;
+  }
+  .scan-ok{
+    position:absolute; right:34px; top:24px; width:44px; height:44px; border-radius:50%;
+    background:var(--green); color:#fff; font-size:26px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; opacity:0;
+  }
+
+  /* ---------- inventory / split ---------- */
+  .inv-lbl{position:absolute; left:890px; top:288px}
+  .inv-row{
+    position:absolute; left:890px; top:348px; width:800px; height:60px;
+    display:flex; align-items:center; gap:24px; border-radius:16px; padding:0 20px; opacity:0;
+  }
+  .inv-row .mname{width:auto}
+  .inv-count{margin-left:auto; position:relative; width:120px; height:56px; flex:none}
+  .inv-count span{
+    position:absolute; right:0; top:0; font-size:48px; font-weight:700; line-height:56px;
+  }
+  .inv-count .n11{opacity:0}
+  .inv-unit{font-size:26px; color:var(--grey); flex:none}
+  .split-lbl{position:absolute; left:890px; top:448px}
+  .split-panel{
+    position:absolute; left:890px; top:488px; width:800px; height:120px;
+    border:2px solid var(--line); border-radius:20px; background:var(--panel);
+    display:flex; align-items:center; gap:24px; padding:0 34px; opacity:0;
+  }
+  .split-panel .mname{width:220px}
+  .split-ok{
+    width:52px; height:52px; border-radius:50%; background:var(--green); color:#fff;
+    font-size:28px; font-weight:700; display:flex; align-items:center; justify-content:center;
+    opacity:0; flex:none;
+  }
+
+  /* ---------- button ---------- */
+  .paybtn{
+    position:absolute; left:890px; top:728px; width:800px; height:72px;
+    border:0; border-radius:16px; background:var(--btn-lt); color:var(--green);
+    font-size:36px; font-weight:700; font-family:inherit; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:16px; opacity:0;
+  }
+  .paybtn .ck{
+    width:38px; height:38px; border-radius:50%; background:#fff; color:var(--green);
+    font-size:22px; line-height:38px; text-align:center; opacity:0; flex:none;
+  }
+
+  /* ---------- controls ---------- */
+  .controls{display:flex; align-items:center; gap:16px; color:var(--grey); font-size:15px; flex:none}
+  .controls button{
+    border:1px solid var(--line); background:#fff; color:var(--ink);
+    font-size:15px; font-weight:600; font-family:inherit;
+    padding:8px 18px; border-radius:99px; cursor:pointer;
+  }
+  .controls button:hover{border-color:var(--green); color:var(--green)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="person" viewBox="0 0 24 24">
+    <circle cx="12" cy="7.5" r="3.4" fill="currentColor"/>
+    <path d="M12 12.6c-4 0-6.8 2.4-6.8 5.4v1h13.6v-1c0-3-2.8-5.4-6.8-5.4z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="viewport"><div class="scaler" id="scaler"><div class="stage" id="stage">
+  <div class="window" id="window">
+    <div class="titlebar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <h1>Implant</h1>
+    </div>
+    <div class="content">
+      <div class="lbl treat-lbl">TREATMENT</div>
+      <div class="treat-card" id="treatcard">
+        <span class="avatar"><svg><use href="#person"/></svg></span>
+        <span><h2>Implant treatment</h2><p>Treatment card</p></span>
+        <span class="pill">In progress</span>
+      </div>
+      <div class="lbl mat-lbl">MATERIALS</div>
+      <div id="matrows"></div>
+      <div class="scan-card" id="scancard">
+        <div class="lbl">SCAN BATCH</div>
+        <div class="barcode" id="barcode"><div class="scanline" id="scanline"></div></div>
+        <span class="scan-ok" id="scanok">✓</span>
+      </div>
+      <div class="lbl inv-lbl">INVENTORY</div>
+      <div class="inv-row" id="invrow">
+        <span class="mname">Bone powder</span>
+        <span class="inv-count"><span class="n12" id="n12">12</span><span class="n11" id="n11">11</span></span>
+        <span class="inv-unit">units left</span>
+      </div>
+      <div class="lbl split-lbl">DOCTOR SPLIT</div>
+      <div class="split-panel" id="splitpanel">
+        <span class="mname">Doctor split</span>
+        <span class="track"><span class="fill" id="splitfill" style="display:block"></span></span>
+        <span class="split-ok" id="splitok">✓</span>
+      </div>
+      <button class="paybtn" id="paybtn" type="button"><span class="ck" id="payck">✓</span><span>Done today</span></button>
+    </div>
+  </div>
+</div></div></div>
+
+<div class="controls">
+  <button id="replay" type="button">↻ 重新播放</button>
+  <span>GainCome · 植牙情境動畫 · 11 秒循環</span>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var CYCLE = 11000;
+  var MATERIALS = ["Bone powder", "Implant fixture", "Crown"];
+
+  /* ---------- build the material rows ---------- */
+  var matrows = document.getElementById("matrows");
+  var mchecks = [], mmarks = [], mfills = [];
+  MATERIALS.forEach(function(name, i){
+    var row = document.createElement("div");
+    row.className = "mrow";
+    row.style.top = (348 + i * 100) + "px";
+    var ck = document.createElement("span");
+    ck.className = "mcheck";
+    ck.innerHTML = "<span>✓</span>";
+    var nm = document.createElement("span");
+    nm.className = "mname";
+    nm.textContent = name;
+    var tr = document.createElement("span");
+    tr.className = "track";
+    var fl = document.createElement("span");
+    fl.className = "fill";
+    fl.style.display = "block";
+    tr.appendChild(fl);
+    row.appendChild(ck); row.appendChild(nm); row.appendChild(tr);
+    matrows.appendChild(row);
+    mchecks.push(ck); mmarks.push(ck.querySelector("span")); mfills.push(fl);
+  });
+
+  /* ---------- animation ---------- */
+  var win = document.getElementById("window");
+  var treatcard = document.getElementById("treatcard");
+  var scancard = document.getElementById("scancard");
+  var scanline = document.getElementById("scanline");
+  var scanok = document.getElementById("scanok");
+  var invrow = document.getElementById("invrow");
+  var n12 = document.getElementById("n12");
+  var n11 = document.getElementById("n11");
+  var splitpanel = document.getElementById("splitpanel");
+  var splitfill = document.getElementById("splitfill");
+  var splitok = document.getElementById("splitok");
+  var paybtn = document.getElementById("paybtn");
+  var payck = document.getElementById("payck");
+  var anims = [];
+  var timer = null;
+
+  function A(target, keyframes, opts){
+    var a = target.animate(keyframes, opts);
+    anims.push(a);
+    return a;
+  }
+  function play(){
+    anims.forEach(function(a){ try { a.cancel(); } catch(e){} });
+    anims = [];
+    if (timer) clearTimeout(timer);
+    // window fade in 0-1s, fade out 10.5-11s (linear: ease would warp the timeline)
+    A(win, [{opacity: 0}, {opacity: 1, offset: 0.09}, {opacity: 1, offset: 0.95}, {opacity: 0}],
+      {duration: CYCLE, easing: "linear", fill: "both"});
+    // cards fade in 1.0-1.5s
+    [treatcard, scancard, invrow, splitpanel].forEach(function(el, i){
+      A(el, [{opacity: 0}, {opacity: 1}],
+        {duration: 500, delay: 1000 + i * 150, easing: "ease-out", fill: "both"});
+    });
+    // material rows fade in 1.2-2.0s
+    document.querySelectorAll(".mrow").forEach(function(row, i){
+      A(row, [{opacity: 0}, {opacity: 1}],
+        {duration: 400, delay: 1200 + i * 150, easing: "ease-out", fill: "both"});
+    });
+    // scan line sweeps 2.2-3.5s, then fades
+    A(scanline, [{opacity: 1, transform: "translateY(0)"}, {opacity: 1, transform: "translateY(51px)"}],
+      {duration: 1300, delay: 2200, easing: "linear", fill: "both"});
+    A(scanline, [{opacity: 1}, {opacity: 0}],
+      {duration: 300, delay: 3500, easing: "ease", fill: "both"});
+    A(scanok, [{opacity: 0, transform: "scale(.6)"}, {opacity: 1, transform: "scale(1)"}],
+      {duration: 250, delay: 3500, easing: "cubic-bezier(.34,1.56,.64,1)", fill: "both"});
+    // materials get checked + bars fill, one by one 3.5 / 4.2 / 4.9s
+    mchecks.forEach(function(ck, i){
+      var t = 3500 + i * 700;
+      A(ck, [{backgroundColor: "#ffffff", borderColor: "#e1e4ea"},
+             {backgroundColor: "#1f8a4c", borderColor: "#1f8a4c"}],
+        {duration: 300, delay: t, easing: "ease", fill: "both"});
+      A(mmarks[i], [{opacity: 0}, {opacity: 1}],
+        {duration: 200, delay: t + 100, easing: "ease", fill: "both"});
+      A(mfills[i], [{transform: "scaleX(0)"}, {transform: "scaleX(1)"}],
+        {duration: 600, delay: t, easing: "ease-out", fill: "both"});
+    });
+    // inventory 12 -> 11 at 5.5-5.9s, row highlights
+    A(n12, [{opacity: 1, transform: "translateY(0)"}, {opacity: 0, transform: "translateY(-10px)"}],
+      {duration: 400, delay: 5500, easing: "ease", fill: "both"});
+    A(n11, [{opacity: 0, transform: "translateY(10px)"}, {opacity: 1, transform: "translateY(0)"}],
+      {duration: 400, delay: 5500, easing: "ease", fill: "both"});
+    A(invrow, [{backgroundColor: "rgba(31,138,76,0)"}, {backgroundColor: "rgba(31,138,76,0.08)"}],
+      {duration: 500, delay: 5500, easing: "ease", fill: "both"});
+    // doctor split bar fills 6.5-7.4s, "Updated" check pops
+    A(splitfill, [{transform: "scaleX(0)"}, {transform: "scaleX(0.75)"}],
+      {duration: 900, delay: 6500, easing: "ease-out", fill: "both"});
+    A(splitok, [{opacity: 0, transform: "scale(.6)"}, {opacity: 1, transform: "scale(1)"}],
+      {duration: 250, delay: 7400, easing: "cubic-bezier(.34,1.56,.64,1)", fill: "both"});
+    // button fades in light 7.5-8s, turns dark 8.5-9s
+    A(paybtn, [{opacity: 0}, {opacity: 1}],
+      {duration: 500, delay: 7500, easing: "ease-out", fill: "both"});
+    A(paybtn, [{backgroundColor: "#cfe0d2", color: "#1f8a4c"},
+               {backgroundColor: "#1f8a4c", color: "#ffffff"}],
+      {duration: 500, delay: 8500, easing: "ease", fill: "both"});
+    A(payck, [{opacity: 0}, {opacity: 1}],
+      {duration: 400, delay: 8500, easing: "ease", fill: "both"});
+    timer = setTimeout(play, CYCLE);
+  }
+
+  /* ---------- scale to fit ---------- */
+  var scaler = document.getElementById("scaler");
+  var stage = document.getElementById("stage");
+  function fit(){
+    var availW = document.querySelector(".viewport").clientWidth;
+    var availH = document.querySelector(".viewport").clientHeight;
+    var s = Math.min(availW / 1920, availH / 1080);
+    scaler.style.width = (1920 * s) + "px";
+    scaler.style.height = (1080 * s) + "px";
+    stage.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+
+  /* ---------- controls ---------- */
+  document.getElementById("replay").addEventListener("click", play);
+  win.addEventListener("click", play);
+
+  /* ---------- go ---------- */
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    // final state, no motion
+    [treatcard, scancard, invrow, splitpanel].forEach(function(el){ el.style.opacity = 1; });
+    document.querySelectorAll(".mrow").forEach(function(row){ row.style.opacity = 1; });
+    mchecks.forEach(function(ck, i){
+      ck.style.backgroundColor = "#1f8a4c"; ck.style.borderColor = "#1f8a4c";
+      mmarks[i].style.opacity = 1; mfills[i].style.transform = "scaleX(1)";
+    });
+    scanok.style.opacity = 1;
+    n12.style.opacity = 0; n11.style.opacity = 1;
+    invrow.style.backgroundColor = "rgba(31,138,76,0.08)";
+    splitfill.style.transform = "scaleX(0.75)"; splitok.style.opacity = 1;
+    paybtn.style.opacity = 1; paybtn.style.backgroundColor = "#1f8a4c"; paybtn.style.color = "#fff";
+    payck.style.opacity = 1;
+  } else {
+    play();
+  }
+})();
+</script>
+</body>
+</html>

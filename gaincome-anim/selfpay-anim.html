@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GainCome · 自費情境動畫</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --white:#fff; --titlebar:#f4f5f7; --line:#e1e4ea;
+    --ink:#0b0d12; --grey:#6b717d; --green:#1f8a4c; --green-dk:#14532d;
+    --panel:#f4f5f7; --panel-gr:#eef5ef; --track:#e1e4ea;
+    --btn-lt:#cfe0d2;
+    --red:#ec6a5e; --yellow:#f4bf4f; --dot-gr:#61c554; --purple:#6c5ce7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:18px; padding:24px; overflow:hidden;
+  }
+  .viewport{display:flex; align-items:center; justify-content:center; min-height:0; flex:1; width:100%}
+  .scaler{position:relative; flex:none}
+  .stage{position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0}
+
+  /* ---------- window ---------- */
+  .window{
+    position:absolute; left:90px; top:60px; width:1740px; height:960px;
+    background:var(--white); border:2px solid var(--line); border-radius:28px;
+    box-shadow:0 24px 70px rgba(11,13,18,.08); overflow:hidden;
+  }
+  .titlebar{
+    height:92px; background:var(--titlebar); border-bottom:2px solid var(--line);
+    display:flex; align-items:center; gap:15px; padding:0 50px;
+  }
+  .dot{width:22px; height:22px; border-radius:50%}
+  .dot.r{background:var(--red)} .dot.y{background:var(--yellow)} .dot.g{background:var(--dot-gr)}
+  .titlebar h1{font-size:40px; font-weight:700; margin-left:27px; letter-spacing:-.5px}
+  .content{position:relative; height:calc(100% - 92px)}
+
+  .lbl{font-size:30px; font-weight:700; letter-spacing:2px; color:var(--grey)}
+
+  /* ---------- installments ---------- */
+  .inst-lbl{position:absolute; left:60px; top:36px}
+  .irow{position:absolute; left:60px; width:730px; height:80px;
+    display:flex; align-items:center; gap:24px; opacity:0}
+  .icheck{
+    width:52px; height:52px; border-radius:50%; border:3px solid var(--track);
+    background:#fff; color:#fff; font-size:28px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; flex:none;
+  }
+  .icheck span{opacity:0}
+  .iname{font-size:32px; font-weight:600; width:200px; flex:none}
+  .track{flex:1; height:20px; border-radius:10px; background:var(--track); overflow:hidden}
+  .fill{height:100%; width:100%; background:var(--green-dk); border-radius:10px;
+    transform:scaleX(0); transform-origin:left center}
+
+  /* ---------- daily report ---------- */
+  .rep-lbl{position:absolute; left:890px; top:36px}
+  .rep-panel{
+    position:absolute; left:890px; top:98px; width:800px; height:450px;
+    border:2px solid var(--line); border-radius:20px; background:var(--panel);
+    padding:36px 40px; opacity:0;
+  }
+  .rep-row{display:flex; align-items:center; gap:24px; margin-top:44px}
+  .rep-row:first-of-type{margin-top:26px}
+  .rep-row .iname{width:150px}
+  .rep-row .track{height:24px; border-radius:12px}
+  .rep-div{height:2px; background:var(--line); margin:52px 0 0}
+  .rep-sum{
+    margin-top:44px; font-size:30px; font-weight:700; color:var(--green);
+    display:flex; align-items:center; gap:14px; opacity:0;
+  }
+  .rep-sum .ok{
+    width:40px; height:40px; border-radius:50%; background:var(--green); color:#fff;
+    font-size:22px; line-height:40px; text-align:center; flex:none;
+  }
+
+  /* ---------- button ---------- */
+  .paybtn{
+    position:absolute; left:890px; top:728px; width:800px; height:72px;
+    border:0; border-radius:16px; background:var(--btn-lt); color:var(--green);
+    font-size:36px; font-weight:700; font-family:inherit; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:16px; opacity:0;
+  }
+  .paybtn .ck{
+    width:38px; height:38px; border-radius:50%; background:#fff; color:var(--green);
+    font-size:22px; line-height:38px; text-align:center; opacity:0; flex:none;
+  }
+
+  /* ---------- controls ---------- */
+  .controls{display:flex; align-items:center; gap:16px; color:var(--grey); font-size:15px; flex:none}
+  .controls button{
+    border:1px solid var(--line); background:#fff; color:var(--ink);
+    font-size:15px; font-weight:600; font-family:inherit;
+    padding:8px 18px; border-radius:99px; cursor:pointer;
+  }
+  .controls button:hover{border-color:var(--green); color:var(--green)}
+</style>
+</head>
+<body>
+<div class="viewport"><div class="scaler" id="scaler"><div class="stage" id="stage">
+  <div class="window" id="window">
+    <div class="titlebar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <h1>Self-pay</h1>
+    </div>
+    <div class="content">
+      <div class="lbl inst-lbl">INSTALLMENTS</div>
+      <div id="instrows"></div>
+      <div class="lbl rep-lbl">DAILY REPORT</div>
+      <div class="rep-panel" id="reppanel">
+        <div class="rep-row"><span class="iname">Used</span><span class="track"><span class="fill" id="usedfill" style="display:block"></span></span></div>
+        <div class="rep-row"><span class="iname">Unused</span><span class="track"><span class="fill" id="unusedfill" style="display:block"></span></span></div>
+        <div class="rep-div"></div>
+        <div class="rep-sum" id="repsum"><span class="ok">✓</span><span>4 of 4 payments recorded</span></div>
+      </div>
+      <button class="paybtn" id="paybtn" type="button"><span class="ck" id="payck">✓</span><span>Report ready</span></button>
+    </div>
+  </div>
+</div></div></div>
+
+<div class="controls">
+  <button id="replay" type="button">↻ 重新播放</button>
+  <span>GainCome · 自費情境動畫 · 11 秒循環</span>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var CYCLE = 11000;
+
+  /* ---------- build the installment rows ---------- */
+  var instrows = document.getElementById("instrows");
+  var ichecks = [], imarks = [], ifills = [];
+  for (var i = 0; i < 4; i++){
+    var row = document.createElement("div");
+    row.className = "irow";
+    row.style.top = (108 + i * 120) + "px";
+    var ck = document.createElement("span");
+    ck.className = "icheck";
+    ck.innerHTML = "<span>✓</span>";
+    var nm = document.createElement("span");
+    nm.className = "iname";
+    nm.textContent = "Payment " + (i + 1);
+    var tr = document.createElement("span");
+    tr.className = "track";
+    var fl = document.createElement("span");
+    fl.className = "fill";
+    fl.style.display = "block";
+    tr.appendChild(fl);
+    row.appendChild(ck); row.appendChild(nm); row.appendChild(tr);
+    instrows.appendChild(row);
+    ichecks.push(ck); imarks.push(ck.querySelector("span")); ifills.push(fl);
+  }
+
+  /* ---------- animation ---------- */
+  var win = document.getElementById("window");
+  var reppanel = document.getElementById("reppanel");
+  var usedfill = document.getElementById("usedfill");
+  var unusedfill = document.getElementById("unusedfill");
+  var repsum = document.getElementById("repsum");
+  var paybtn = document.getElementById("paybtn");
+  var payck = document.getElementById("payck");
+  var anims = [];
+  var timer = null;
+
+  function A(target, keyframes, opts){
+    var a = target.animate(keyframes, opts);
+    anims.push(a);
+    return a;
+  }
+  function play(){
+    anims.forEach(function(a){ try { a.cancel(); } catch(e){} });
+    anims = [];
+    if (timer) clearTimeout(timer);
+    // window fade in 0-1s, fade out 10.5-11s (linear: ease would warp the timeline)
+    A(win, [{opacity: 0}, {opacity: 1, offset: 0.09}, {opacity: 1, offset: 0.95}, {opacity: 0}],
+      {duration: CYCLE, easing: "linear", fill: "both"});
+    // installment rows fade in 1.0-2.0s, report panel 1.2-1.7s
+    document.querySelectorAll(".irow").forEach(function(row, i){
+      A(row, [{opacity: 0}, {opacity: 1}],
+        {duration: 400, delay: 1000 + i * 200, easing: "ease-out", fill: "both"});
+    });
+    A(reppanel, [{opacity: 0}, {opacity: 1}],
+      {duration: 500, delay: 1200, easing: "ease-out", fill: "both"});
+    // payments get paid one by one: 2.2 / 3.1 / 4.0 / 4.9s
+    ichecks.forEach(function(ck, i){
+      var t = 2200 + i * 900;
+      A(ck, [{backgroundColor: "#ffffff", borderColor: "#e1e4ea"},
+             {backgroundColor: "#1f8a4c", borderColor: "#1f8a4c"}],
+        {duration: 300, delay: t, easing: "ease", fill: "both"});
+      A(imarks[i], [{opacity: 0}, {opacity: 1}],
+        {duration: 200, delay: t + 100, easing: "ease", fill: "both"});
+      A(ifills[i], [{transform: "scaleX(0)"}, {transform: "scaleX(1)"}],
+        {duration: 600, delay: t, easing: "ease-out", fill: "both"});
+    });
+    // daily report bars fill 5.2-6.7s
+    A(usedfill, [{transform: "scaleX(0)"}, {transform: "scaleX(0.6)"}],
+      {duration: 1100, delay: 5200, easing: "ease-out", fill: "both"});
+    A(unusedfill, [{transform: "scaleX(0)"}, {transform: "scaleX(0.4)"}],
+      {duration: 1100, delay: 5600, easing: "ease-out", fill: "both"});
+    A(repsum, [{opacity: 0}, {opacity: 1}],
+      {duration: 500, delay: 6700, easing: "ease-out", fill: "both"});
+    // button fades in light 7.5-8s, turns dark 8.5-9s
+    A(paybtn, [{opacity: 0}, {opacity: 1}],
+      {duration: 500, delay: 7500, easing: "ease-out", fill: "both"});
+    A(paybtn, [{backgroundColor: "#cfe0d2", color: "#1f8a4c"},
+               {backgroundColor: "#1f8a4c", color: "#ffffff"}],
+      {duration: 500, delay: 8500, easing: "ease", fill: "both"});
+    A(payck, [{opacity: 0}, {opacity: 1}],
+      {duration: 400, delay: 8500, easing: "ease", fill: "both"});
+    timer = setTimeout(play, CYCLE);
+  }
+
+  /* ---------- scale to fit ---------- */
+  var scaler = document.getElementById("scaler");
+  var stage = document.getElementById("stage");
+  function fit(){
+    var availW = document.querySelector(".viewport").clientWidth;
+    var availH = document.querySelector(".viewport").clientHeight;
+    var s = Math.min(availW / 1920, availH / 1080);
+    scaler.style.width = (1920 * s) + "px";
+    scaler.style.height = (1080 * s) + "px";
+    stage.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+
+  /* ---------- controls ---------- */
+  document.getElementById("replay").addEventListener("click", play);
+  win.addEventListener("click", play);
+
+  /* ---------- go ---------- */
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    // final state, no motion
+    document.querySelectorAll(".irow").forEach(function(row){ row.style.opacity = 1; });
+    reppanel.style.opacity = 1;
+    ichecks.forEach(function(ck, i){
+      ck.style.backgroundColor = "#1f8a4c"; ck.style.borderColor = "#1f8a4c";
+      imarks[i].style.opacity = 1; ifills[i].style.transform = "scaleX(1)";
+    });
+    usedfill.style.transform = "scaleX(0.6)";
+    unusedfill.style.transform = "scaleX(0.4)";
+    repsum.style.opacity = 1;
+    paybtn.style.opacity = 1; paybtn.style.backgroundColor = "#1f8a4c"; paybtn.style.color = "#fff";
+    payck.style.opacity = 1;
+  } else {
+    play();
+  }
+})();
+</script>
+</body>
+</html>
