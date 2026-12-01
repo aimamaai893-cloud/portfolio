@@ -122,12 +122,17 @@ dialog .b{padding:20px}
 .scn ul{margin:0 0 0 20px}
 .scn ul li{margin-bottom:6px}
 .scn .out{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-weight:700}
-.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
-.ai-card{border:1px solid var(--line);border-radius:20px;padding:24px}
-.ai-card h3{font-size:18px;margin-bottom:4px}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+.ai-card{border:1px solid var(--line);border-radius:20px;padding:24px;background:#fff}
+.ai-card.dash{border-style:dashed}
+.ai-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ai-ic{width:48px;height:48px;border-radius:50%;background:#e8f5e9;color:#14532d;display:flex;align-items:center;justify-content:center;flex:none}
+#ai{background:#f7f8fa;border-radius:24px;padding:40px;margin-top:48px}
+#ai .hd span{color:#1f8a4c}
+.ai-card h3{font-size:18px;margin:0}
 .ai-card small{display:block;color:var(--accent);font-weight:700;font-size:13px;margin-bottom:10px}
 .ai-card p{margin:0;color:var(--mute)}
-.ai-note{margin-top:20px;font-weight:700}
+.ai-note{margin-top:20px;background:#14532d;color:#fff;font-weight:700;border-radius:16px;padding:20px 24px}
 .road-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:8px}
 .road-card{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--soft)}
 .road-card h3{font-size:18px}
@@ -331,53 +336,49 @@ html[lang="en"] .hd>span{display:none}
   "zh": "矯正分期情境動畫",
   "en": "Orthodontic instalments scenario animation"
  },
- "h_ai": {
-  "zh": "AI 助理<span class=\"dot\">.</span>",
-  "en": "AI Assistant<span class=\"dot\">.</span>"
+ "ai_eb": {
+  "zh": "後續提供 · 預計 2027 年第 2–3 季",
+  "en": "Coming later · Expected Q2–Q3 2027"
  },
- "ai_lead": {
-  "zh": "AI 是給經營診所的人用的。",
-  "en": "AI for the people who run the clinic."
+ "h_ai": {
+  "zh": "AI 功能：正式上線後陸續加入",
+  "en": "AI features: rolling out after launch"
  },
  "ai1_t": {
-  "zh": "申報檢查",
-  "en": "Claim check"
- },
- "ai1_who": {
-  "zh": "櫃檯 · 月結申報前",
-  "en": "Front desk · before the monthly claim"
+  "zh": "申報前檢核說明",
+  "en": "Pre-submission check, explained"
  },
  "ai1_d": {
-  "zh": "這個月申報準備好了嗎？等你簽核，送出前先檢查過。",
-  "en": "Is this month's claim ready? Waiting for your sign-off. Checked before it's sent."
+  "zh": "送出前標出可能被核刪的項目，並說明依據哪一條規則",
+  "en": "Flags items likely to be cut before you submit, and cites the rule behind each one"
  },
  "ai2_t": {
-  "zh": "健保規則查詢",
-  "en": "Code and rule lookup"
- },
- "ai2_who": {
-  "zh": "櫃檯、助理 · 看診中",
-  "en": "Front desk, assistants · during a visit"
+  "zh": "代碼與規則查詢",
+  "en": "Code & rule lookup"
  },
  "ai2_d": {
-  "zh": "這兩個代碼可以同一診次申報嗎？每個答案都附規則來源。",
-  "en": "Can these two codes go together? Every answer shows its rule."
+  "zh": "看診時問「這兩個代碼能不能一起報」，答案附上規則出處",
+  "en": "Ask mid-visit, “Can these two codes be billed together?” Every answer cites its source"
  },
  "ai3_t": {
-  "zh": "營運助理",
+  "zh": "營運資訊助理",
   "en": "Operations assistant"
  },
- "ai3_who": {
-  "zh": "櫃檯、主管 · 隨時",
-  "en": "Front desk, manager · any time"
- },
  "ai3_d": {
-  "zh": "星期四誰可以代班？答案來自你自己的班表。",
-  "en": "Who can cover Thursday? Answers come from your own roster."
+  "zh": "問「週四誰能代班」，從診所自己的資料回答",
+  "en": "Ask “Who can cover Thursday?” Answered from your clinic’s own data"
+ },
+ "ai4_t": {
+  "zh": "自動排班助理",
+  "en": "Auto-scheduling assistant"
+ },
+ "ai4_d": {
+  "zh": "考量醫師數、個別手術時程、助理職等及請假等條件，由 AI 評估並自動排班（兼職也納入助理）",
+  "en": "Weighs dentist count, individual surgery schedules, assistant grades and leave, then assesses and schedules automatically (part-timers included)"
  },
  "ai_note": {
-  "zh": "AI 建議，人員確認。沒有人簽核，就不會送出任何申報。",
-  "en": "AI suggests; staff and dentists confirm. Nothing is claimed without a person's sign-off."
+  "zh": "※AI 只提供建議，送出前一律由人確認，1–2 月試行期間不含 AI 功能。",
+  "en": "※ AI only advises — a person always confirms before anything is sent. AI features are not included during the Jan–Feb trial."
  },
  "h_road": {
   "zh": "產品路線<span class=\"dot\">.</span>",
@@ -522,14 +523,14 @@ html[lang="en"] .hd>span{display:none}
     </div>
   </section>
   <section class="case" id="ai">
-    <div class="hd"><span>AI IN DAILY WORK</span><h2 data-i18n-html="h_ai">AI 助理<span class="dot">.</span></h2></div>
-    <p data-i18n="ai_lead">AI 是給經營診所的人用的。</p>
+    <div class="hd"><span data-i18n="ai_eb">後續提供 · 預計 2027 年第 2–3 季</span><h2 data-i18n="h_ai">AI 功能：正式上線後陸續加入</h2></div>
     <div class="ai-grid">
-      <div class="ai-card"><h3 data-i18n="ai1_t">申報檢查</h3><small data-i18n="ai1_who">櫃檯 · 月結申報前</small><p data-i18n="ai1_d">這個月申報準備好了嗎？等你簽核，送出前先檢查過。</p></div>
-      <div class="ai-card"><h3 data-i18n="ai2_t">健保規則查詢</h3><small data-i18n="ai2_who">櫃檯、助理 · 看診中</small><p data-i18n="ai2_d">這兩個代碼可以同一診次申報嗎？每個答案都附規則來源。</p></div>
-      <div class="ai-card"><h3 data-i18n="ai3_t">營運助理</h3><small data-i18n="ai3_who">櫃檯、主管 · 隨時</small><p data-i18n="ai3_d">星期四誰可以代班？答案來自你自己的班表。</p></div>
+      <div class="ai-card"><div class="ai-head"><span class="ai-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></span><h3 data-i18n="ai1_t">申報前檢核說明</h3></div><p data-i18n="ai1_d">送出前標出可能被核刪的項目，並說明依據哪一條規則</p></div>
+      <div class="ai-card"><div class="ai-head"><span class="ai-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="m13.5 16.5 2 2"/></svg></span><h3 data-i18n="ai2_t">代碼與規則查詢</h3></div><p data-i18n="ai2_d">看診時問「這兩個代碼能不能一起報」，答案附上規則出處</p></div>
+      <div class="ai-card"><div class="ai-head"><span class="ai-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1" fill="currentColor" stroke="none"/><path d="M9 17h6"/></svg></span><h3 data-i18n="ai3_t">營運資訊助理</h3></div><p data-i18n="ai3_d">問「週四誰能代班」，從診所自己的資料回答</p></div>
+      <div class="ai-card dash"><div class="ai-head"><span class="ai-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="16" r="3.2"/><path d="M12 14.4V16l1.2.8"/></svg></span><h3 data-i18n="ai4_t">自動排班助理</h3></div><p data-i18n="ai4_d">考量醫師數、個別手術時程、助理職等及請假等條件，由 AI 評估並自動排班（兼職也納入助理）</p></div>
     </div>
-    <p class="ai-note" data-i18n="ai_note">AI 建議，人員確認。沒有人簽核，就不會送出任何申報。</p>
+    <p class="ai-note" data-i18n="ai_note">※AI 只提供建議，送出前一律由人確認，1–2 月試行期間不含 AI 功能。</p>
   </section>
   <section class="case" id="roadmap">
     <div class="hd"><span>ROADMAP</span><h2 data-i18n-html="h_road">產品路線<span class="dot">.</span></h2></div>
