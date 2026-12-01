@@ -73,8 +73,8 @@
   "en": "Ongoing"
  },
  "exp1_h": {
-  "zh": "講師與社群｜成大產學等大專院校及專業社群",
-  "en": "Lecturer & Community | NCKU Industry-Academia Programs and Professional Communities"
+  "zh": "擔任講師與社群分享者｜成大產學等大專院校及專業社群",
+  "en": "Lecturer & Community Speaker | NCKU Industry-Academia Programs and Professional Communities"
  },
  "exp1_p": {
   "zh": "授課與舉辦設計工作坊。",
@@ -396,7 +396,7 @@ dialog .b{padding:20px}
 <section id="exp" class="alt"><div class="wrap">
   <div class="hd"><h2 data-i18n-html="exp_h">工作經歷<span class="dot">.</span></h2><span>EXPERIENCE</span></div>
   <div class="tl">
-    <div><small data-i18n="exp1_s">持續進行</small><h3 data-i18n="exp1_h">講師與社群｜成大產學等大專院校及專業社群</h3><p data-i18n="exp1_p">授課與舉辦設計工作坊。</p></div>
+    <div><small data-i18n="exp1_s">持續進行</small><h3 data-i18n="exp1_h">擔任講師與社群分享者｜成大產學等大專院校及專業社群</h3><p data-i18n="exp1_p">授課與舉辦設計工作坊。</p></div>
     <div><small data-i18n="exp2_s">2024 – 現在</small><h3 data-i18n="exp2_h">Product Designer / Product Owner｜外商軟體開發團隊</h3><p data-i18n="exp2_p">同時負責產品規劃與設計 - 範圍涵蓋客服系統、行政後台與跨產品設計系統，並以實習 PO 身分負責企業內部管理系統，並運用 AI 自動化工作流優化設計與協作流程。</p></div>
     <div><small>2023 – 2024</small><h3 data-i18n="exp3_h">UI/UX 品牌設計師｜保養品牌公司</h3><p data-i18n="exp3_p">負責品牌視覺與電商網站整體規劃。</p></div>
     <div><small>2020 – 2023</small><h3 data-i18n="exp4_h">UI/UX 設計師｜管顧公司網路技術部門</h3><p data-i18n="exp4_p">負責電商網站與 GIS 數位產品的體驗設計，服務 B2B 客戶。</p></div>
@@ -459,14 +459,17 @@ const P=[
  {"c": "後台管理系統", "c2": "網站與平台設計", "t": "GainCome 診健康", "i": "GainCome_Dental", "l": ["Cloud HIS 智慧診所管理系統"], "te": "GainCome Dental Health", "le": ["Cloud HIS Smart Clinic Management System"], "page": "works/gaincome.html"}
 ];
 const cats=["全部","後台管理系統","企業內部系統","網站與平台設計","產品3D設計","Design System"];let cur="全部";
-/* 全部：固定交錯順序（非隨機），讓各分類穿插出現；各分類頁仍維持原順序 */
+/* 全部：固定交錯順序（非隨機），讓各分類穿插出現；分類頁預設 P 順序，CAT_ORDER 覆寫的兩個分類除外 */
 const ALL_ORDER=[0,16,4,8,7,1,11,12,5,2,6,13,3,9,10,15,14];
+/* 分類頁順序覆寫（P index）：企業內部系統 Tifun 在前；網站與平台設計 蚵仔寮最後 */
+const CAT_ORDER={"企業內部系統":[6,5],"網站與平台設計":[7,8,9,11,16,10]};
 const $=id=>document.getElementById(id);
 function langNow(){return window.I18N?window.I18N.getLang():"zh"}
 function draw(){
  var L=langNow();
  $("tabs").innerHTML=cats.map(c=>`<button class="${c==cur?"on":""}" data-c="${c}">${window.I18N.CATS[c][L]}</button>`).join("");
- const list=cur=="全部"?ALL_ORDER.map(n=>[P[n],n]):P.map((p,n)=>[p,n]);
+ const order=cur=="全部"?ALL_ORDER:(CAT_ORDER[cur]||P.map((p,n)=>n));
+ const list=order.map(n=>[P[n],n]);
  $("grid").innerHTML=list.filter(([p])=>cur=="全部"||p.c==cur||p.c2==cur).map(([p,n])=>{const t=L==="en"?(p.te||p.t):p.t;const l=L==="en"?(p.le||p.l):p.l;const st=L==="en"?(p.se||p.s):p.s;const badge=st?'<span class="stat-badge">'+st+'</span>':'';const inner=`${badge}<img loading="lazy" referrerpolicy="no-referrer" src="${p.img||"assets/"+p.i+".png"}" alt="${t}"><div><span class="tag">${window.I18N.CATS[p.c][L]}</span><h3>${t}</h3><p>${l.slice(0,2).join("・")}</p></div>`;return p.page?`<a class="card" href="${p.page}">${inner}</a>`:`<button class="card" data-n="${n}">${inner}</button>`}).join("");
  if(!$("grid").children.length)$("grid").innerHTML='<p style="color:var(--mute)">'+window.I18N.SHARED.empty[L]+'</p>';
 }
