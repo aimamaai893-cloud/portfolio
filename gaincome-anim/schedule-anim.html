@@ -111,6 +111,8 @@
     padding:8px 18px; border-radius:99px; cursor:pointer;
   }
   .controls button:hover{border-color:var(--green); color:var(--green)}
+  body.embed{padding:0;gap:0}
+  body.embed .controls{display:none}
 </style>
 </head>
 <body>
@@ -151,6 +153,8 @@
 <script>
 (function(){
   "use strict";
+  var EMBED = new URLSearchParams(location.search).has("embed");
+  if (EMBED) document.body.classList.add("embed");
   var CYCLE = 11000;
   var GRID_X = 210, GRID_Y = 98, CELL_W = 182, CELL_H = 130, GX = 18, GY = 24;
   var AVATARS = ["#0b0d12", "#1f8a4c", "#4a505c", "#6c5ce7"];

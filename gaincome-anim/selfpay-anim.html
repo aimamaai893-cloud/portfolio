@@ -97,6 +97,8 @@
     padding:8px 18px; border-radius:99px; cursor:pointer;
   }
   .controls button:hover{border-color:var(--green); color:var(--green)}
+  body.embed{padding:0;gap:0}
+  body.embed .controls{display:none}
 </style>
 </head>
 <body>
@@ -129,6 +131,8 @@
 <script>
 (function(){
   "use strict";
+  var EMBED = new URLSearchParams(location.search).has("embed");
+  if (EMBED) document.body.classList.add("embed");
   var CYCLE = 11000;
 
   /* ---------- build the installment rows ---------- */
