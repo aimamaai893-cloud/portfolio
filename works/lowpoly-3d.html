@@ -117,6 +117,14 @@ dialog .b{padding:20px}
 .pager a:hover{border-color:var(--accent);color:var(--accent)}
 .pager a span{color:var(--mute);font-size:13px;display:block}
 @media(max-width:760px){.gallery{grid-template-columns:1fr}}
+.case{padding:56px 0 8px}
+.ov{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin-top:8px;background:var(--soft);border-radius:20px;padding:28px}
+.ov>div+div{border-left:1px solid rgba(108,92,231,.18);padding-left:24px}
+.ov div small{display:block;color:var(--mute);font-size:12px;letter-spacing:.12em;font-weight:700;margin-bottom:4px}
+.ov div b{font-size:15px}
+.ov div span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+@media(max-width:760px){.ov{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.ov>div:nth-child(odd){border-left:0;padding-left:0}}
 </style>
 <script>window.PAGE_I18N={
  "__title__": {
@@ -126,6 +134,42 @@ dialog .b{padding:20px}
  "__desc__": {
   "zh": "景觀沉浸式3D低面數模型｜Laly Chang，產品3D設計",
   "en": "Immersive Landscape 3D Low-Poly Model | Laly Chang, Product 3D Design"
+ },
+ "h_overview": {
+ "zh": "專案概覽<span class=\"dot\">.</span>",
+ "en": "Project Overview<span class=\"dot\">.</span>"
+ },
+ "ov_role_l": {
+ "zh": "我的角色",
+ "en": "My Role"
+ },
+ "ov_role_b": {
+ "zh": "3D 設計師",
+ "en": "3D Designer"
+ },
+ "ov_user_l": {
+ "zh": "使用者",
+ "en": "Users"
+ },
+ "ov_user_b": {
+ "zh": "園區參觀者",
+ "en": "Park visitors"
+ },
+ "ov_sys_l": {
+ "zh": "系統",
+ "en": "Systems"
+ },
+ "ov_sys_b": {
+ "zh": "景觀沉浸式 3D 低面數模型",
+ "en": "Immersive Landscape 3D Low-Poly Model"
+ },
+ "ov_scope_l": {
+ "zh": "範圍",
+ "en": "Scope"
+ },
+ "ov_scope_b": {
+ "zh": "景觀 3D 建模 · 低面數場景 · 沉浸式瀏覽",
+ "en": "Landscape 3D modeling · Low-poly scenes · Immersive browsing"
  },
  "tag": {
   "zh": "產品3D設計",
@@ -159,6 +203,15 @@ dialog .b{padding:20px}
 運用低面數模型可乘載，將鳳山熱帶園區試驗所的景觀設計立體化，化成可沉浸的 3D 場景，讓每個角落都能被看見。</p>
   
   </div>
+  <section class="case" id="overview">
+    <div class="hd"><span>OVERVIEW</span><h2 data-i18n-html="h_overview">專案概覽<span class="dot">.</span></h2></div>
+    <div class="ov">
+      <div><small data-i18n="ov_role_l">我的角色</small><b data-i18n="ov_role_b">3D 設計師</b></div>
+      <div><small data-i18n="ov_user_l">使用者</small><b data-i18n="ov_user_b">園區參觀者</b></div>
+      <div><small data-i18n="ov_sys_l">系統</small><b data-i18n="ov_sys_b">景觀沉浸式 3D 低面數模型</b></div>
+      <div><small data-i18n="ov_scope_l">範圍</small><b data-i18n="ov_scope_b">景觀 3D 建模 · 低面數場景 · 沉浸式瀏覽</b></div>
+    </div>
+  </section>
   <div class="hero-img"><img src="../assets/works/lowpoly/lowpoly-0.jpg" alt="景觀沉浸式3D低面數模型" data-i18n-attr="alt:title"></div>
   <div class="pager"><a href="titansoft-3d.html"><span data-i18n="prev" style="display:inline;font-size:inherit;color:inherit">← 上一個作品</span><span data-i18n-title="titansoft-3d">企業 3D 客製化公仔｜Titansoft</span></a><a href="cleaner-3d.html" style="text-align:right"><span data-i18n="next" style="display:inline;font-size:inherit;color:inherit">下一個作品 →</span><span data-i18n-title="cleaner-3d">The Cleaner 護攤娛樂海灘涼鞋</span></a></div>
 </main>

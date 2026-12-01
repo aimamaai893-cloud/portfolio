@@ -134,6 +134,13 @@ dialog .b{padding:20px}
 .swgroup h3{font-size:17px;margin-bottom:12px}
 @media(max-width:760px){.arch .lv{flex-direction:column;gap:8px}.arch .lv b{flex:none}}
 @media(max-width:760px){.gallery{grid-template-columns:1fr}}
+.ov{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin-top:8px;background:var(--soft);border-radius:20px;padding:28px}
+.ov>div+div{border-left:1px solid rgba(108,92,231,.18);padding-left:24px}
+.ov div small{display:block;color:var(--mute);font-size:12px;letter-spacing:.12em;font-weight:700;margin-bottom:4px}
+.ov div b{font-size:15px}
+.ov div span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+@media(max-width:760px){.ov{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.ov>div:nth-child(odd){border-left:0;padding-left:0}}
 </style>
 <script>document.documentElement.classList.add("i18n-pending")</script>
 <script>window.PAGE_I18N={
@@ -144,6 +151,38 @@ dialog .b{padding:20px}
   "__desc__": {
     "zh": "Saiyan Design System｜Laly Chang，Design System",
     "en": "Saiyan Design System | Laly Chang, Design System"
+  },
+  "h_overview": {
+  "zh": "專案概覽<span class=\"dot\">.</span>",
+  "en": "Project Overview<span class=\"dot\">.</span>"
+  },
+  "ov_role_l": {
+  "zh": "我的角色",
+  "en": "My Role"
+  },
+  "ov_user_l": {
+  "zh": "使用者",
+  "en": "Users"
+  },
+  "ov_user_b": {
+  "zh": "Saiyan 產品設計師 · 開發團隊",
+  "en": "Saiyan product designers & developers"
+  },
+  "ov_sys_l": {
+  "zh": "系統",
+  "en": "Systems"
+  },
+  "ov_sys_b": {
+  "zh": "Saiyan 客戶管理系統平台",
+  "en": "Saiyan Customer Management System Platform"
+  },
+  "ov_scope_l": {
+  "zh": "範圍",
+  "en": "Scope"
+  },
+  "ov_scope_b": {
+  "zh": "設計規範 39 頁 · Atoms · Molecules · Organisms · Templates",
+  "en": "39 spec pages · Atoms · Molecules · Organisms · Templates"
   },
   "tag": {
     "zh": "Design System",
@@ -380,6 +419,15 @@ dialog .b{padding:20px}
   
   
   </div>
+  <section class="ds" id="overview">
+    <div class="hd"><span>OVERVIEW</span><h2 data-i18n-html="h_overview">專案概覽<span class="dot">.</span></h2></div>
+    <div class="ov">
+      <div><small data-i18n="ov_role_l">我的角色</small><b>Product Designer</b></div>
+      <div><small data-i18n="ov_user_l">使用者</small><b data-i18n="ov_user_b">Saiyan 產品設計師 · 開發團隊</b></div>
+      <div><small data-i18n="ov_sys_l">系統</small><b data-i18n="ov_sys_b">Saiyan 客戶管理系統平台</b></div>
+      <div><small data-i18n="ov_scope_l">範圍</small><b data-i18n="ov_scope_b">設計規範 39 頁 · Atoms · Molecules · Organisms · Templates</b></div>
+    </div>
+  </section>
   <div class="hero-img"><img src="../assets/Saiyan__Design_System.png" alt="Saiyan Design System"></div>
 
   <section class="ds" id="architecture">

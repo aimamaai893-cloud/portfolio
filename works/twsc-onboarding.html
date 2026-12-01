@@ -161,6 +161,14 @@ dialog .b{padding:20px}
 .mark h2{font-size:24px}
 .mark-show{padding:32px 16px}
 }
+.case{padding:56px 0 8px}
+.ov{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin-top:8px;background:var(--soft);border-radius:20px;padding:28px}
+.ov>div+div{border-left:1px solid rgba(108,92,231,.18);padding-left:24px}
+.ov div small{display:block;color:var(--mute);font-size:12px;letter-spacing:.12em;font-weight:700;margin-bottom:4px}
+.ov div b{font-size:15px}
+.ov div span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+@media(max-width:760px){.ov{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.ov>div:nth-child(odd){border-left:0;padding-left:0}}
 </style>
 <script>window.PAGE_I18N={
  "__title__": {
@@ -170,6 +178,38 @@ dialog .b{padding:20px}
  "__desc__": {
   "zh": "企業內部新人入職訓練計畫｜Laly Chang，企業內部系統",
   "en": "Corporate New-Hire Onboarding Program | Laly Chang, Internal Systems"
+ },
+ "h_overview": {
+ "zh": "專案概覽<span class=\"dot\">.</span>",
+ "en": "Project Overview<span class=\"dot\">.</span>"
+ },
+ "ov_role_l": {
+ "zh": "我的角色",
+ "en": "My Role"
+ },
+ "ov_user_l": {
+ "zh": "使用者",
+ "en": "Users"
+ },
+ "ov_user_b": {
+ "zh": "TWSC 新進同仁",
+ "en": "New TWSC hires"
+ },
+ "ov_sys_l": {
+ "zh": "系統",
+ "en": "Systems"
+ },
+ "ov_sys_b": {
+ "zh": "TWSC 新人入職訓練網站",
+ "en": "TWSC New-Hire Onboarding Website"
+ },
+ "ov_scope_l": {
+ "zh": "範圍",
+ "en": "Scope"
+ },
+ "ov_scope_b": {
+ "zh": "12 週學習航線規劃 · 團隊文化與 Scrum 介紹",
+ "en": "12-week learning journey planning · Team culture & Scrum introduction"
  },
  "tag": {
   "zh": "企業內部系統",
@@ -309,6 +349,15 @@ dialog .b{padding:20px}
   
   </div>
   <!-- 之後放 GIF：網站展示動圖預留位置 -->
+  <section class="case" id="overview">
+    <div class="hd"><span>OVERVIEW</span><h2 data-i18n-html="h_overview">專案概覽<span class="dot">.</span></h2></div>
+    <div class="ov">
+      <div><small data-i18n="ov_role_l">我的角色</small><b>Product Designer</b></div>
+      <div><small data-i18n="ov_user_l">使用者</small><b data-i18n="ov_user_b">TWSC 新進同仁</b></div>
+      <div><small data-i18n="ov_sys_l">系統</small><b data-i18n="ov_sys_b">TWSC 新人入職訓練網站</b></div>
+      <div><small data-i18n="ov_scope_l">範圍</small><b data-i18n="ov_scope_b">12 週學習航線規劃 · 團隊文化與 Scrum 介紹</b></div>
+    </div>
+  </section>
   <section class="ia" id="ia">
     <h2 data-i18n-html="ia_h">網站 IA 架構<span class="dot">.</span></h2>
     <div class="ia-tree">

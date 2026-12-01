@@ -121,6 +121,14 @@ html[lang="en"] .hd>span{display:none}
 .pager a:hover{border-color:var(--accent);color:var(--accent)}
 .pager a span{color:var(--mute);font-size:13px;display:block}
 @media(max-width:760px){.gallery{grid-template-columns:1fr}}
+.case{padding:56px 0 8px}
+.ov{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin-top:8px;background:var(--soft);border-radius:20px;padding:28px}
+.ov>div+div{border-left:1px solid rgba(108,92,231,.18);padding-left:24px}
+.ov div small{display:block;color:var(--mute);font-size:12px;letter-spacing:.12em;font-weight:700;margin-bottom:4px}
+.ov div b{font-size:15px}
+.ov div span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+@media(max-width:760px){.ov{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.ov>div:nth-child(odd){border-left:0;padding-left:0}}
 </style>
 <script>window.PAGE_I18N={
  "__title__": {
@@ -130,6 +138,38 @@ html[lang="en"] .hd>span{display:none}
  "__desc__": {
   "zh": "高雄蚵仔寮海鮮選物網站｜Laly Chang，網站與平台設計",
   "en": "Kaohsiung Keziliao Seafood Selection | Laly Chang, Web & Platform Design"
+ },
+ "h_overview": {
+ "zh": "專案概覽<span class=\"dot\">.</span>",
+ "en": "Project Overview<span class=\"dot\">.</span>"
+ },
+ "ov_role_l": {
+ "zh": "我的角色",
+ "en": "My Role"
+ },
+ "ov_user_l": {
+ "zh": "使用者",
+ "en": "Users"
+ },
+ "ov_user_b": {
+ "zh": "海鮮消費者",
+ "en": "Seafood shoppers"
+ },
+ "ov_sys_l": {
+ "zh": "系統",
+ "en": "Systems"
+ },
+ "ov_sys_b": {
+ "zh": "高雄蚵仔寮海鮮選物網站",
+ "en": "Kaohsiung Keziliao Seafood Selection"
+ },
+ "ov_scope_l": {
+ "zh": "範圍",
+ "en": "Scope"
+ },
+ "ov_scope_b": {
+ "zh": "海鮮選物 · 電商網站架設",
+ "en": "Seafood curation · E-commerce website setup"
  },
  "tag": {
   "zh": "網站與平台設計",
@@ -166,6 +206,15 @@ html[lang="en"] .hd>span{display:none}
   
   
   </div>
+  <section class="case" id="overview">
+    <div class="hd"><span>OVERVIEW</span><h2 data-i18n-html="h_overview">專案概覽<span class="dot">.</span></h2></div>
+    <div class="ov">
+      <div><small data-i18n="ov_role_l">我的角色</small><b>Product Owner</b></div>
+      <div><small data-i18n="ov_user_l">使用者</small><b data-i18n="ov_user_b">海鮮消費者</b></div>
+      <div><small data-i18n="ov_sys_l">系統</small><b data-i18n="ov_sys_b">高雄蚵仔寮海鮮選物網站</b></div>
+      <div><small data-i18n="ov_scope_l">範圍</small><b data-i18n="ov_scope_b">海鮮選物 · 電商網站架設</b></div>
+    </div>
+  </section>
   <div class="hero-img"><img src="../assets/Keziliao_Seafood.png" alt="高雄蚵仔寮海鮮選物網站" data-i18n-attr="alt:title"></div>
   <div class="gallery"><figure><img loading="lazy" src="../assets/works/keziliao/moodboard.jpg" alt="安心呷魚網站定調 mood board"></figure><figure><img loading="lazy" src="../assets/works/keziliao/guideline.jpg" alt="安心呷魚 UI Guideline 與 Wireframe"></figure></div>
   <section class="ia-sec">

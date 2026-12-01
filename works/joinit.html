@@ -117,6 +117,14 @@ dialog .b{padding:20px}
 .pager a:hover{border-color:var(--accent);color:var(--accent)}
 .pager a span{color:var(--mute);font-size:13px;display:block}
 @media(max-width:760px){.gallery{grid-template-columns:1fr}}
+.case{padding:56px 0 8px}
+.ov{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin-top:8px;background:var(--soft);border-radius:20px;padding:28px}
+.ov>div+div{border-left:1px solid rgba(108,92,231,.18);padding-left:24px}
+.ov div small{display:block;color:var(--mute);font-size:12px;letter-spacing:.12em;font-weight:700;margin-bottom:4px}
+.ov div b{font-size:15px}
+.ov div span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+@media(max-width:760px){.ov{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.ov>div:nth-child(odd){border-left:0;padding-left:0}}
 </style>
 <script>window.PAGE_I18N={
  "__title__": {
@@ -126,6 +134,42 @@ dialog .b{padding:20px}
  "__desc__": {
   "zh": "Join It ! 線上票券與行銷平台｜Laly Chang，網站與平台設計",
   "en": "Join It! Online Ticketing & Marketing Platform | Laly Chang, Web & Platform Design"
+ },
+ "h_overview": {
+ "zh": "專案概覽<span class=\"dot\">.</span>",
+ "en": "Project Overview<span class=\"dot\">.</span>"
+ },
+ "ov_role_l": {
+ "zh": "我的角色",
+ "en": "My Role"
+ },
+ "ov_role_b": {
+ "zh": "UI/UX 設計師",
+ "en": "UI/UX Designer"
+ },
+ "ov_user_l": {
+ "zh": "使用者",
+ "en": "Users"
+ },
+ "ov_user_b": {
+ "zh": "購票消費者",
+ "en": "Ticket buyers"
+ },
+ "ov_sys_l": {
+ "zh": "系統",
+ "en": "Systems"
+ },
+ "ov_sys_b": {
+ "zh": "Join It 線上票券與行銷平台",
+ "en": "Join It Online Ticketing & Marketing Platform"
+ },
+ "ov_scope_l": {
+ "zh": "範圍",
+ "en": "Scope"
+ },
+ "ov_scope_b": {
+ "zh": "線上票券 · 行銷活動 · 平台網站設計",
+ "en": "Online ticketing · Marketing campaigns · Platform website design"
  },
  "tag": {
   "zh": "網站與平台設計",
@@ -154,6 +198,15 @@ dialog .b{padding:20px}
   
   
   </div>
+  <section class="case" id="overview">
+    <div class="hd"><span>OVERVIEW</span><h2 data-i18n-html="h_overview">專案概覽<span class="dot">.</span></h2></div>
+    <div class="ov">
+      <div><small data-i18n="ov_role_l">我的角色</small><b data-i18n="ov_role_b">UI/UX 設計師</b></div>
+      <div><small data-i18n="ov_user_l">使用者</small><b data-i18n="ov_user_b">購票消費者</b></div>
+      <div><small data-i18n="ov_sys_l">系統</small><b data-i18n="ov_sys_b">Join It 線上票券與行銷平台</b></div>
+      <div><small data-i18n="ov_scope_l">範圍</small><b data-i18n="ov_scope_b">線上票券 · 行銷活動 · 平台網站設計</b></div>
+    </div>
+  </section>
   <div class="hero-img"><img src="../assets/works/joinit/joinit-1.jpg" alt="Join It ! 線上票券與行銷平台" data-i18n-attr="alt:title"></div>
   <div class="gallery single"><figure><img loading="lazy" src="../assets/works/joinit/joinit-3.jpg" alt="Join It ! 線上票券與行銷平台 作品圖"></figure></div>
   <div class="pager"><a href="multidim.html"><span data-i18n="prev" style="display:inline;font-size:inherit;color:inherit">← 上一個作品</span><span data-i18n-title="multidim">多維度國家空間資訊服務平臺</span></a><a href="keziliao.html" style="text-align:right"><span data-i18n="next" style="display:inline;font-size:inherit;color:inherit">下一個作品 →</span><span data-i18n-title="keziliao">安心呷魚｜高雄蚵仔寮海鮮選物網站</span></a></div>
