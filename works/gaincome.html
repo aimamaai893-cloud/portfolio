@@ -116,8 +116,8 @@ dialog .b{padding:20px}
 .sub.vline{border-left:4px solid var(--accent);padding-left:14px}
 .scn{margin-top:28px;border:1px solid var(--line);border-radius:20px;padding:24px 28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 .scn-anim{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:16px;background:#f7f8fa;display:block}
-.demo-scale{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#f7f8fa;width:1200px;max-width:calc(100vw - 32px);position:relative;left:50%;transform:translateX(-50%)}
-.demo-frame{width:100%;height:810px;border:0;background:#f7f8fa;display:block;transform-origin:top left}
+.demo-scale{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#f7f8fa;width:1360px;max-width:calc(100vw - 32px);position:relative;left:50%;transform:translateX(-50%)}
+.demo-frame{width:100%;height:1140px;border:0;background:#f7f8fa;display:block;transform-origin:top left}
 #demo .hd{margin-bottom:16px}
 #demo .hd span{color:#1f8a4c}
 .demo-lead{color:var(--mute);margin-bottom:24px}
@@ -775,7 +775,7 @@ html[lang="en"] .hd>span{display:none}
     <div class="hd"><span data-i18n="demo_eb">模擬操作</span><h2 data-i18n="demo_h">產品展示</h2></div>
     <p class="demo-lead" data-i18n="demo_p">給服務已開業、擁有兩位以上醫師的牙醫診所。GainCome 診健康整合看診、庫存、拆帳、薪資及自費分期，打造一站式 Cloud HIS，只需輸入一次療程，即可自動連動庫存、醫師拆帳與薪資。</p>
     <div class="demo-scale" id="demoScale"><iframe class="demo-frame" src="../gaincome-demo/gaincome-demo.html?embed=1" title="模擬操作：新增植牙療程" data-i18n-attr="title:demo_t" frameborder="0" scrolling="yes"></iframe></div>
-    <script>(function(){var w=document.getElementById('demoScale');if(!w)return;var f=w.querySelector('.demo-frame');if(!f)return;function fit(){var cw=w.clientWidth;if(!cw)return;var s=Math.min(cw/1200,1);f.style.width='1200px';f.style.height='810px';f.style.transform='scale('+s+')';w.style.height=(810*s)+'px';}fit();window.addEventListener('resize',fit);})();</script>
+    <script>(function(){var w=document.getElementById('demoScale');if(!w)return;var f=w.querySelector('.demo-frame');if(!f)return;function fit(){var cw=w.clientWidth;if(!cw)return;var s=Math.min(cw/1360,1);f.style.width='1360px';f.style.height='1140px';f.style.transform='scale('+s+')';w.style.height=(1140*s)+'px';}fit();window.addEventListener('resize',fit);})();</script>
     <p class="demo-note" data-i18n="demo_note">畫面為示意，數字皆為測試資料。</p>
   </section>
   <section class="case" id="ai">
