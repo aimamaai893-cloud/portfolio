@@ -253,6 +253,8 @@ tr:last-child td{border-bottom:0}
 .rost .who{text-align:left;font-weight:700;min-width:62px;white-space:nowrap;padding-right:8px}
 .rost .sun{background:var(--sunk);color:var(--muted)}
 .rost .lv{background:#FDF1E6;color:#B45309;font-weight:700;box-shadow:inset 0 0 0 1.5px #E8A25C}
+.rost .vio{background:#FFE9E7;color:#C0392B;font-weight:700;box-shadow:inset 0 0 0 1.5px #E57373}
+.law-bad{color:#C0392B;font-weight:700}
 @media(max-width:860px){
   .emr-ws{grid-template-columns:1fr}
 }
@@ -610,6 +612,57 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
   </div>
 </div>
 
+<div class="modal-backdrop" id="modalS2a" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalS2aTitle">
+    <h2 id="modalS2aTitle">排月班表</h2>
+    <p class="msub">排好下個月班表，班表就是算薪資的依據。系統即時檢查勞基法，違規的格子直接標出來。</p>
+    <form id="rosterForm">
+      <div class="field">
+        <label for="fRosterTpl">班表範本 <span class="req">*</span></label>
+        <select id="fRosterTpl"><option>複製上月（11 月）</option><option>12 月班表範本</option><option>空白班表</option></select>
+      </div>
+      <div class="field">
+        <label for="fShift">班別 <span class="req">*</span></label>
+        <select id="fShift"><option>早班 08:00–12:00</option><option>午班 13:00–17:00</option><option>晚班 18:00–21:00</option><option>早午班 08:00–17:00</option><option>午晚班 13:00–21:00</option></select>
+        <p class="fine" style="text-align:left;margin-top:8px">班別：早、午、晚，可排早午或午晚。範本帶入後，點格子可再調整。</p>
+      </div>
+      <div class="field">
+        <label>勞基法即時檢查 <span class="req">*</span></label>
+        <button id="checkLawBtn" class="btn primary" type="button">檢查勞基法</button>
+        <div class="scan-ok" id="lawOk" style="text-align:left">✓ 工時：12 月總工時 176 小時，未超上限<br><span class="law-bad">⚠ 休息間隔：1 處 — 林○志 12/5（12/4 晚班接早班）</span><br><span class="law-bad">⚠ 七休一：1 處 — 陳柏宇 12/7（連續出勤 7 天）</span></div>
+      </div>
+      <div class="mini-bill">
+        <div class="row"><span>班表</span><span class="amt">2026 年 12 月 · 複製上月</span></div>
+        <div class="row"><span>勞基法檢查</span><span class="amt">2 處異常已標紅</span></div>
+        <div class="row total"><span>結果</span><span class="amt">班表排定，異常待管理者調整</span></div>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelRosterBtn" class="btn ghost" type="button">取消</button>
+        <button id="confirmRosterBtn" class="btn primary" type="submit" disabled>確認班表</button>
+      </div>
+      <p class="fine">先檢查勞基法，才能確認班表。</p>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalS2c" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalS2cTitle">
+    <h2 id="modalS2cTitle">薪資月結</h2>
+    <p class="msub">依實際出勤算薪資：底薪、津貼、加班費，扣掉勞健保。員工 50、醫師 9A，二代健保，醫師接上 I1 拆帳。</p>
+    <form id="payrollForm">
+      <div class="field">
+        <label>12 月薪資試算</label>
+        <div id="payrollCalc"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelPayrollBtn" class="btn ghost" type="button">取消</button>
+        <button id="confirmPayrollBtn" class="btn primary" type="submit">確認月結</button>
+      </div>
+      <p class="fine">確認後，薪資明細定案，12 月薪資同步。</p>
+    </form>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="modal2" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal2Title">
     <h2 id="modal2Title">請假申請</h2>
@@ -625,7 +678,24 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       </div>
       <div class="field">
         <label for="fType">假別 <span class="req">*</span></label>
-        <select id="fType"><option>特休 1 天</option><option>病假 1 天</option><option>事假 1 天</option></select>
+        <select id="fType"><option>特休 1 天</option><option>病假 1 天</option><option>事假 1 天</option><option>代班</option><option>換班</option></select>
+      </div>
+      <div class="field">
+        <label>代班人選（已篩選）</label>
+        <div class="mini-bill">
+          <div class="row"><span>許雅婷（醫師）</span><span class="amt">已排除 · 職務不同</span></div>
+          <div class="row"><span>林○志（櫃檯）</span><span class="amt">已排除 · 職務不同</span></div>
+          <div class="row total"><span>同職務代班</span><span class="amt">牙助僅許佳玲一人，無人可代</span></div>
+        </div>
+        <p class="fine" style="text-align:left;margin-top:8px">代班人選先排同職務、不會違反休息規則的人；無人可代時，班表由管理者調整。</p>
+      </div>
+      <div class="field">
+        <label>出勤與特休</label>
+        <div class="mini-bill">
+          <div class="row"><span>12/2 打卡</span><span class="amt">09:12 · 遲到 12 分鐘</span></div>
+          <div class="row"><span>特休額度</span><span class="amt">剩 3 天 → 本次扣 1 天 → 剩 2 天</span></div>
+          <div class="row total"><span>本次請假</span><span class="amt">12/3 特休 1 天</span></div>
+        </div>
       </div>
       <div class="field">
         <label>班表衝突檢查 <span class="req">*</span></label>
@@ -713,9 +783,9 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     1: { name:'一、植牙', btn:'前往看診畫面', doneLabel:'已完成 ✓', modal:'modalS1a', primary:'C2',
       note:'<b>模擬操作：</b>跟著走一次植牙療程 — 看診開耗材單 → 領料簽名 → 月結拆帳，數字會自己跟著走。畫面為示意，數字皆為測試資料。',
       h1:'<b>步驟 1 / 3</b>：在看診畫面開耗材單', h2:'<b>步驟 1 / 3</b>：在看診畫面開耗材單', done:false },
-    2: { name:'二、排班與薪資', btn:'+ 請假申請', doneLabel:'已送出 ✓', modal:'modal2', primary:'E4',
-      note:'<b>模擬操作：</b>點「請假申請」，跟著走一次排班請假 — 請假在系統內申請，班表、出勤、薪資一次連動。畫面為示意，數字皆為測試資料。',
-      h1:'<b>步驟 1 / 3</b>：點「請假申請」', h2:'<b>步驟 2 / 3</b>：檢查班表有沒有衝突', done:false },
+    2: { name:'二、排班與薪資', btn:'前往排月班表', doneLabel:'已完成 ✓', modal:'modal2', primary:'E4',
+      note:'<b>模擬操作：</b>班表就是算薪資的依據 — 排月班表 → 請假、代班與出勤異常 → 薪資月結，數字會自己跟著走。畫面為示意，數字皆為測試資料。',
+      h1:'<b>步驟 1 / 3</b>：排下個月班表，勞基法即時檢查', h2:'<b>步驟 1 / 3</b>：排下個月班表，勞基法即時檢查', done:false },
     3: { name:'三、矯正分期', btn:'+ 建立分期計畫', doneLabel:'已建立 ✓', modal:'modal3', primary:'C3',
       note:'<b>模擬操作：</b>點「建立分期計畫」，跟著走一次矯正分期 — 分期一次排定，每筆付款綁定計畫，預收款每天對得上。畫面為示意，數字皆為測試資料。',
       h1:'<b>步驟 1 / 3</b>：點「建立分期計畫」', h2:'<b>步驟 2 / 3</b>：平板簽署同意書', done:false },
@@ -767,11 +837,12 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     document.body.classList.toggle('s1-locked', cur === 1 && !SCN[1].done);
   }
   function renderScnStep(){
-    var st = S1_STEPS[s1Step];
-    var on = (cur === 1 && !SCN[1].done && curPage === st.page);
+    var st = null, on = false;
+    if (cur === 1 && !SCN[1].done) { st = S1_STEPS[s1Step]; on = (curPage === st.page); }
+    else if (cur === 2 && !SCN[2].done) { st = S2_STEPS[s2Step]; on = (curPage === st.page); }
     $('pvTry').style.display = on ? 'none' : '';
     syncPvPulse();
-    if (!on) return;
+    if (!on || !st) return;
     setHint(st.hint);
   }
   function setS1Step(n){
@@ -789,11 +860,65 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     renderScnStep();
     updateS1Lock();
   }
+  // ---- scenario 2: guided 3-step flow (E4 roster -> E4 leave/anomalies -> I2 payroll) ----
+  var s2Step = 1;
+  var rosterDone = false;
+  var lawChecked = false;
+  var s2LeaveBal = 3; // 許佳玲特休剩餘天數（測試資料）
+  var S2_STEPS = {
+    1: {page:'E4', go:'前往排月班表', act:'排月班表',
+        hint:'<b>步驟 1 / 3</b>：排下個月班表，勞基法即時檢查',
+        title:'排月班表', desc:'管理者用範本或「複製上月」排好下個月班表，選班別（早、午、晚）。系統即時檢查勞基法，違規的格子直接標出來。'},
+    2: {page:'E4', go:'前往請假與出勤', act:'請假、代班與出勤異常',
+        hint:'<b>步驟 2 / 3</b>：請假、代班與出勤異常',
+        title:'請假、代班與出勤異常', desc:'員工申請請假、代班或換班，管理者簽核；打卡和班表比對，異常直接標出來，特休一併扣掉。'},
+    3: {page:'I2', go:'前往薪資月結', act:'薪資月結',
+        hint:'<b>步驟 3 / 3</b>：薪資月結',
+        title:'薪資月結', desc:'依實際出勤算底薪、津貼、加班費，扣掉勞健保；員工 50、醫師 9A，二代健保，醫師接上 I1 拆帳。'},
+  };
+  function setS2Step(n){
+    s2Step = n;
+    var st = S2_STEPS[n];
+    SCN[2].h1 = st.hint;
+    SCN[2].h2 = st.hint;
+    SCN[2].btn = st.go;
+    markScnPage(st.page);
+    if (cur === 2 && !SCN[2].done) {
+      newBtn.textContent = st.go;
+      newBtn.classList.add('pulse');
+      setHint(st.hint);
+    }
+    renderScnStep();
+  }
+  // 薪資試算（測試資料）：醫師 9A 接 I1 拆帳，員工 50 底薪+津貼+加班扣勞健保
+  function payrollCalc(){
+    var split = parseInt(String(pvSt().split).replace(/,/g,''), 10) || 286200;
+    var rows = [
+      {nm:'陳柏宇', role:'醫師', type:'9A', gross: split, labor: 0, nhi2: Math.round(split * 0.0211), note:'I1 拆帳流入'},
+      {nm:'許雅婷', role:'醫師', type:'9A', gross: 198500, labor: 0, nhi2: Math.round(198500 * 0.0211), note:'拆帳'},
+      {nm:'許佳玲', role:'牙助', type:'50', gross: 39200, base: 36000, allow: 2000, ot: 1200, labor: 1422, nhi2: 0, note:'底薪 36,000 + 津貼 2,000 + 加班 1,200'},
+      {nm:'林○志', role:'櫃檯', type:'50', gross: 36300, base: 34000, allow: 1500, ot: 800, labor: 1343, nhi2: 0, note:'底薪 34,000 + 津貼 1,500 + 加班 800'}
+    ];
+    rows.forEach(function(r){ r.net = r.gross - r.labor - r.nhi2; });
+    return rows;
+  }
+  function renderPayrollCalc(){
+    var rows = payrollCalc();
+    var tot = rows.reduce(function(a,r){ return {gross:a.gross+r.gross, labor:a.labor+r.labor, nhi2:a.nhi2+r.nhi2, net:a.net+r.net}; }, {gross:0, labor:0, nhi2:0, net:0});
+    $('payrollCalc').innerHTML =
+      '<div class="mini-bill">' +
+      rows.map(function(r){
+        return '<div class="row"><span>' + r.nm + ' · ' + (r.type === '9A' ? '執行業務所得 9A' : '薪資所得 50') + '</span><span class="amt">' + fmt(r.net) + '</span></div>';
+      }).join('') +
+      '<div class="row total"><span>實領合計</span><span class="amt">' + fmt(tot.net) + '</span></div></div>' +
+      '<p class="fine" style="text-align:left;margin-top:8px">醫師接 I1 拆帳（陳柏宇 ' + fmt(rows[0].gross) + ' · 9A，二代健保 2.11%）；員工依實際出勤算底薪、津貼、加班費，扣勞健保（50）。明細見 I2 薪資月結。</p>';
+  }
   tabs.forEach(function(t){
     t.addEventListener('click', function(){
       var n = +t.getAttribute('data-scn');
       setScenario(n);
       if (n === 1 && !SCN[1].done) { showPage(S1_STEPS[s1Step].page); }
+      else if (n === 2 && !SCN[2].done) { showPage(S2_STEPS[s2Step].page); }
       else { showOverview(); }
     });
   });
@@ -959,6 +1084,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       '</tbody></table><p class="pv-note">醫師專屬的設定優先於全院設定；健保與自費分開算。</p>';
   }
   // E4 員工排班與出勤 — her SV.roster 月班表 + 請假簽核表
+  // E4 員工排班與出勤 — her SV.roster 月班表 + 請假簽核表
   function pvE4(){
     var s = pvSt();
     var staff = [
@@ -967,6 +1093,11 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       {nm:'許佳玲', role:'牙助', pat:{1:'早午',2:'早午',3:'早午',4:'早午',5:'早午',6:'早'}},
       {nm:'林○志', role:'櫃檯', pat:{1:'早午',2:'午晚',3:'早午',4:'午晚',5:'早午',6:'早'}}
     ];
+    // 勞基法檢查預先標出的違規格子（測試資料）：陳柏宇 12/6 週日值班、12/7 連 7 天；林○志 12/4 晚接 12/5 早
+    var viol = {
+      '陳柏宇': {6: {v:'早', why:'週日值班', vio:false}, 7: {v:'早', why:'七休一：連續出勤 7 天（12/1–12/7）', vio:true}},
+      '林○志': {5: {v:'早午', why:'休息間隔不足：12/4 晚班接 12/5 早班', vio:true}}
+    };
     function wd(d){ return (2 + d - 1) % 7; } // 2026-12-01 is Tue (2)
     var head = '';
     for (var d = 1; d <= 31; d++) {
@@ -977,6 +1108,8 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       var cells = '';
       for (var d2 = 1; d2 <= 31; d2++) {
         var w2 = wd(d2);
+        var vv = (viol[st.nm] && viol[st.nm][d2]) || null;
+        if (vv) { cells += '<td class="' + (vv.vio ? 'vio' : '') + '" title="' + escHtml(vv.why) + '">' + vv.v + '</td>'; continue; }
         if (w2 === 0) { cells += '<td class="sun">—</td>'; continue; }
         var v = st.pat[w2] || '早午';
         var isLeave = (st.nm === '許佳玲' && d2 === 3 && s.leave);
@@ -984,16 +1117,35 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       }
       return '<tr><td class="who">' + st.nm + ' <small class="none">' + st.role + '</small></td>' + cells + '</tr>';
     }).join('');
-    var btn = (!SCN[2].done)
-      ? '<button id="pvLeaveBtn" class="btn primary" type="button">+ 請假申請</button>'
-      : '<button class="btn ghost" type="button" disabled>已送出 ✓</button>';
+    // 情境二的動作按鈕：步驟 1 排月班表 / 步驟 2 請假申請 / 步驟 3 前往薪資月結
+    var topBtn = '';
+    if (SCN[2].done) {
+      topBtn = '<button class="btn ghost" type="button" disabled>排班與薪資已完成 ✓</button>';
+    } else if (s2Step === 1) {
+      topBtn = '<button id="pvRosterBtn" class="btn primary" type="button">排月班表</button>';
+    } else if (s2Step === 2) {
+      topBtn = '<button id="pvLeaveBtn" class="btn primary" type="button">+ 請假申請</button>';
+    } else {
+      topBtn = '<button id="pvGoPayrollBtn" class="btn primary" type="button">前往薪資月結 →</button>';
+    }
+    var rosterNote = rosterDone
+      ? '<p class="pv-note">✓ 12 月班表已排定（範本：複製上月）— 勞基法檢查 2 處異常已標紅，待管理者調整。</p>'
+      : '<p class="pv-note">醫師與員工同一張班表，請假、換班都在系統內。點格子切換班別（早 → 午 → 晚 → 早午 → 午晚 → 休），週日診休。</p>';
     var lvRow = s.leave
       ? '<tr><td class="mono">12/3</td><td><b>許佳玲</b> <small class="none">牙助</small></td><td>特休</td><td>整天</td><td><span class="pill">已核准</span></td></tr>'
       : '<tr><td class="mono">12/3</td><td><b>許佳玲</b> <small class="none">牙助</small></td><td>特休</td><td>整天</td><td><span class="pill" style="background:#FDF1E6;color:#B45309">待簽核</span></td></tr>';
-    return '<div style="margin-bottom:12px">' + btn + '</div>' +
+    var anom = '<h3 class="pv-h">出勤異常 · 打卡與班表比對</h3>' +
+      '<table><thead><tr><th>日期</th><th>員工</th><th>異常</th><th>說明</th><th>狀態</th></tr></thead><tbody>' +
+      '<tr><td class="mono">12/2</td><td><b>許佳玲</b></td><td><span class="pill" style="background:#FFF2E6;color:#B45309">遲到</span></td><td>打卡 09:12，班表 09:00，遲到 12 分鐘</td><td>已標註</td></tr>' +
+      '<tr><td class="mono">12/4</td><td><b>林○志</b></td><td><span class="pill" style="background:#FFE9E7;color:#C0392B">漏打卡</span></td><td>下班未打卡，待補登</td><td>待處理</td></tr>' +
+      '<tr><td class="mono">12 月</td><td><b>陳柏宇</b></td><td><span class="pill" style="background:#FFF2E6;color:#B45309">加班近上限</span></td><td>加班 38 小時，上限 46 小時</td><td>已提醒</td></tr>' +
+      '</tbody></table>' +
+      '<p class="pv-note">特休額度：許佳玲剩 ' + s2LeaveBal + ' 天' + (s.leave ? '（本次特休已扣 1 天）' : '（本次特休尚未扣）') + '。出勤異常會帶進薪資月結。</p>';
+    return '<div style="margin-bottom:12px">' + topBtn + '</div>' +
       '<h3 class="pv-h">2026 年 12 月班表</h3><div class="pv-scroll"><table class="rost"><thead><tr><th class="who">員工</th>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
-      '<p class="pv-note">醫師與員工同一張班表，請假、換班都在系統內。點格子切換班別（早 → 午 → 晚 → 早午 → 午晚 → 休），週日診休。</p>' +
-      '<h3 class="pv-h">請假、代班、換班 · ' + escHtml(s.leaveCount) + '</h3><table><thead><tr><th>日期</th><th>申請人</th><th>類型</th><th>時段</th><th>狀態</th></tr></thead><tbody>' + lvRow + '</tbody></table>';
+      '<p class="pv-note">紅色格子 = 勞基法檢查異常：陳柏宇 12/7 七休一（連續出勤 7 天，含 12/6 週日值班）、林○志 12/5 休息間隔不足（12/4 晚班接早班）。' + (rosterDone ? '' : '點「排月班表」可看檢查結果。') + '</p>' +
+      rosterNote +
+      '<h3 class="pv-h">請假、代班、換班 · ' + escHtml(s.leaveCount) + '</h3><table><thead><tr><th>日期</th><th>申請人</th><th>類型</th><th>時段</th><th>狀態</th></tr></thead><tbody>' + lvRow + '</tbody></table>' + anom;
   }
   // C3 治療計畫與同意書 — her vList/vDetail 療程計畫 + vQuote 報價單
   function pvC3(){
@@ -1061,16 +1213,36 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       '</tbody></table><p class="pv-note">一個品項可以有多個批號，各有效期和數量；點一列看批號明細和進出紀錄。</p>';
   }
   // I2 薪資 — her vSalary 員工薪資月結 (sync status)
+  // I2 薪資 — her vSalary 員工薪資月結 (sync status)
   function pvI2(){
     var s = pvSt();
     function tag(done){ return done ? '<span class="pill">已同步</span>' : '<span class="pill" style="background:#FDF1E6;color:#B45309">待同步</span>'; }
     var chenDone = SCN[1].done;
-    return '<table><thead><tr><th>員工</th><th>角色</th><th>12 月薪資狀態</th><th>備註</th></tr></thead><tbody>' +
-      '<tr><td><b>陳柏宇</b></td><td>醫師</td><td>' + tag(chenDone) + '</td><td>11 月拆帳 ' + escHtml(s.split) + (chenDone ? '（已流入）' : '（尚未送出）') + '</td></tr>' +
+    var payDone = SCN[2].done;
+    var payBtn = (!payDone && s2Step === 3)
+      ? '<button id="pvPayrollBtn" class="btn primary" type="button">薪資月結</button>'
+      : (payDone ? '<button class="btn ghost" type="button" disabled>12 月薪資已月結 ✓</button>' : '');
+    var detail = '';
+    if (payDone) {
+      var rows = payrollCalc().map(function(r){
+        return '<tr><td><b>' + r.nm + '</b> <small class="none">' + r.role + '</small></td>' +
+          '<td><span class="pill">' + (r.type === '9A' ? '執行業務所得 9A' : '薪資所得 50') + '</span></td>' +
+          '<td class="mono" style="text-align:right">' + fmt(r.gross) + '</td>' +
+          '<td class="mono" style="text-align:right">' + (r.labor ? fmt(r.labor) : '—') + '</td>' +
+          '<td class="mono" style="text-align:right">' + (r.nhi2 ? fmt(r.nhi2) : '—') + '</td>' +
+          '<td class="mono" style="text-align:right"><b>' + fmt(r.net) + '</b></td></tr>';
+      }).join('');
+      detail = '<h3 class="pv-h">12 月薪資月結明細</h3>' +
+        '<div class="pv-scroll"><table><thead><tr><th>員工</th><th>所得類別</th><th style="text-align:right">應發</th><th style="text-align:right">勞健保</th><th style="text-align:right">二代健保</th><th style="text-align:right">實領</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<p class="pv-note">醫師接 I1 拆帳（執行業務所得 9A，二代健保 2.11%）；員工依實際出勤算底薪、津貼、加班費，扣勞健保（薪資所得 50）。陳柏宇拆帳 ' + escHtml(s.split) + (chenDone ? '（S1 已送出）' : '（S1 尚未送出，用送出前數字）') + '。</p>';
+    }
+    return (payBtn ? '<div style="margin-bottom:12px">' + payBtn + '</div>' : '') +
+      '<table><thead><tr><th>員工</th><th>角色</th><th>12 月薪資狀態</th><th>備註</th></tr></thead><tbody>' +
+      '<tr><td><b>陳柏宇</b></td><td>醫師</td><td>' + tag(chenDone || payDone) + '</td><td>11 月拆帳 ' + escHtml(s.split) + (payDone ? '（已月結 · 9A）' : (chenDone ? '（已流入）' : '（尚未送出）')) + '</td></tr>' +
       '<tr><td><b>許雅婷</b></td><td>醫師</td><td><span class="pill">已同步</span></td><td>—</td></tr>' +
       '<tr><td><b>許佳玲</b></td><td>牙助</td><td>' + tag(s.payTag === '已同步') + '</td><td>打卡對上排班</td></tr>' +
       '<tr><td><b>林○志</b></td><td>櫃檯</td><td><span class="pill">已同步</span></td><td>—</td></tr>' +
-      '</tbody></table><p class="pv-note">出勤對上排班，直接流入薪資；醫師拆帳送出後流入 12 月薪資。</p>';
+      '</tbody></table><p class="pv-note">出勤對上排班，直接流入薪資；醫師拆帳送出後流入 12 月薪資。</p>' + detail;
   }
   var PV = {C2: pvC2, F5: pvF5, I1: pvI1, E4: pvE4, C3: pvC3, D1: pvD1, F1: pvF1, I2: pvI2};
   // open a scenario modal from an in-page button (same pulse rules as the top button)
@@ -1080,6 +1252,8 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     if (mid === 'modalS1a') $('confirmSlipBtn').classList.add('pulse');
     else if (mid === 'modalS1b') { if (slipSigned) $('confirmPickBtn').classList.add('pulse'); else $('signBtn1').classList.add('pulse'); }
     else if (mid === 'modalS1c') $('confirmSplitBtn').classList.add('pulse');
+    else if (mid === 'modalS2a') { if (lawChecked) $('confirmRosterBtn').classList.add('pulse'); else $('checkLawBtn').classList.add('pulse'); }
+    else if (mid === 'modalS2c') { $('confirmPayrollBtn').classList.add('pulse'); }
     else if (mid === 'modal2') { if (checked) $('confirmBtn2').classList.add('pulse'); else $('checkBtn').classList.add('pulse'); }
     else if (mid === 'modal3') { if (signed) $('confirmBtn3').classList.add('pulse'); else $('signBtn').classList.add('pulse'); }
   }
@@ -1104,10 +1278,29 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
         openPvModal('modalS1c');
       });
     } else if (code === 'E4') {
+      b = $('pvRosterBtn');
+      if (b) b.addEventListener('click', function(){
+        if (cur !== 2 || SCN[2].done || s2Step !== 1) return;
+        openPvModal('modalS2a');
+        setHint(SCN[2].h2);
+      });
       b = $('pvLeaveBtn');
       if (b) b.addEventListener('click', function(){
-        if (cur !== 2 || SCN[2].done) return;
+        if (cur !== 2 || SCN[2].done || s2Step !== 2) return;
         openPvModal('modal2');
+        setHint(SCN[2].h2);
+      });
+      b = $('pvGoPayrollBtn');
+      if (b) b.addEventListener('click', function(){
+        if (cur !== 2 || SCN[2].done || s2Step !== 3) return;
+        showPage('I2');
+      });
+    } else if (code === 'I2') {
+      b = $('pvPayrollBtn');
+      if (b) b.addEventListener('click', function(){
+        if (cur !== 2 || SCN[2].done || s2Step !== 3) return;
+        openPvModal('modalS2c');
+        renderPayrollCalc();
         setHint(SCN[2].h2);
       });
     } else if (code === 'C3') {
@@ -1121,15 +1314,17 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
   }
   // pulse the in-page action button of the current step/page (if any)
   function syncPvPulse(){
-    ['pvSlipBtn','pvPickBtn','pvSplitBtn','pvLeaveBtn','pvPlanBtn'].forEach(function(id){
+    ['pvSlipBtn','pvPickBtn','pvSplitBtn','pvRosterBtn','pvLeaveBtn','pvGoPayrollBtn','pvPayrollBtn','pvPlanBtn'].forEach(function(id){
       var b = $(id); if (b) b.classList.remove('pulse');
     });
     if (cur === 1 && !SCN[1].done) {
       if (curPage === 'C2' && s1Step === 1) { var b1 = $('pvSlipBtn'); if (b1) b1.classList.add('pulse'); }
       else if (curPage === 'F5' && s1Step === 2) { var b2 = $('pvPickBtn'); if (b2) b2.classList.add('pulse'); }
       else if (curPage === 'I1' && s1Step === 3) { var b3 = $('pvSplitBtn'); if (b3) b3.classList.add('pulse'); }
-    } else if (cur === 2 && !SCN[2].done && curPage === 'E4') {
-      var b4 = $('pvLeaveBtn'); if (b4) b4.classList.add('pulse');
+    } else if (cur === 2 && !SCN[2].done) {
+      if (curPage === 'E4' && s2Step === 1) { var b4a = $('pvRosterBtn'); if (b4a) b4a.classList.add('pulse'); }
+      else if (curPage === 'E4' && s2Step === 2) { var b4b = $('pvLeaveBtn'); if (b4b) b4b.classList.add('pulse'); }
+      else if (curPage === 'I2' && s2Step === 3) { var b4c = $('pvPayrollBtn'); if (b4c) b4c.classList.add('pulse'); }
     } else if (cur === 3 && !SCN[3].done && curPage === 'C3') {
       var b5 = $('pvPlanBtn'); if (b5) b5.classList.add('pulse');
     }
@@ -1157,6 +1352,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       b.addEventListener('click', function(){
         setScenario(n);
         if (n === 1 && !SCN[1].done) { showPage(S1_STEPS[s1Step].page); }
+        else if (n === 2 && !SCN[2].done) { showPage(S2_STEPS[s2Step].page); }
         else { showOverview(); }
         window.scrollTo({top:0, behavior:'smooth'});
       });
@@ -1257,6 +1453,12 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       showPage(S1_STEPS[s1Step].page);
       return;
     }
+    if (cur === 2) {
+      // S2: the flow lives on the IA pages — go to the current step page
+      newBtn.classList.remove('pulse');
+      showPage(S2_STEPS[s2Step].page);
+      return;
+    }
     openModal(sc.modal);
     newBtn.classList.remove('pulse');
     setHint(sc.h2);
@@ -1332,8 +1534,30 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     completeScenario(1, '✓ 一、植牙完成！', '看診開單、領料簽名、月結拆帳都走完了。');
   });
 
-  // ---- scenario 2: scheduling / leave ----
+  // ---- scenario 2: scheduling & payroll (E4 roster -> E4 leave/anomalies -> I2 payroll) ----
   var checked = false;
+  // step 1: 排月班表 (E4)
+  $('cancelRosterBtn').addEventListener('click', function(){ closeModal('modalS2a'); });
+  $('checkLawBtn').addEventListener('click', function(){
+    if (lawChecked) return;
+    lawChecked = true;
+    $('lawOk').classList.add('show');
+    $('confirmRosterBtn').disabled = false;
+    $('checkLawBtn').classList.remove('pulse');
+    $('confirmRosterBtn').classList.add('pulse');
+    setHint('<b>步驟 1 / 3</b>：點「確認班表」');
+  });
+  $('rosterForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!lawChecked || SCN[2].done || s2Step !== 1) return;
+    closeModal('modalS2a');
+    $('confirmRosterBtn').classList.remove('pulse');
+    rosterDone = true;
+    addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>12 月班表已排定<small>範本：複製上月 · 勞基法檢查 2 處異常已標紅</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:44</span></div>');
+    setS2Step(2);
+    refreshPvBody();
+  });
+  // step 2: 請假、代班與出勤異常 (E4)
   $('cancelBtn2').addEventListener('click', function(){ closeModal('modal2'); });
   $('checkBtn').addEventListener('click', function(){
     if (checked) return;
@@ -1342,32 +1566,44 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     $('confirmBtn2').disabled = false;
     $('checkBtn').classList.remove('pulse');
     $('confirmBtn2').classList.add('pulse');
-    setHint('<b>步驟 3 / 3</b>：點「確認送出」');
+    setHint('<b>步驟 2 / 3</b>：點「確認送出」');
   });
   $('leaveForm').addEventListener('submit', function(e){
     e.preventDefault();
-    if (!checked || SCN[2].done) return;
+    if (!checked || SCN[2].done || s2Step !== 2) return;
     closeModal('modal2');
     $('confirmBtn2').classList.remove('pulse');
-    newBtn.disabled = true;
-    newBtn.textContent = '已送出 ✓';
-    newBtn.classList.remove('pulse');
     var cell = $('leaveCell');
     cell.classList.add('leave');
     cell.textContent = '請假';
     $('leaveCount').textContent = '待處理請假 0';
+    s2LeaveBal = 2;
+    addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>許佳玲 12/3 特休已核准，班表已更新<small>班表、出勤、薪資一次連動 · 特休剩 2 天</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:45</span></div>' +
+      '<div class="feed-card"><div class="ic">✓</div><div><p>出勤異常已標註<small>許佳玲 12/2 遲到、林○志 12/4 漏打卡、陳柏宇加班近上限</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:45</span></div>');
+    setS2Step(3);
+    showPage('I2');
+  });
+  // step 3: 薪資月結 (I2)
+  $('cancelPayrollBtn').addEventListener('click', function(){ closeModal('modalS2c'); });
+  $('payrollForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (SCN[2].done || s2Step !== 3) return;
+    closeModal('modalS2c');
+    $('confirmPayrollBtn').classList.remove('pulse');
+    newBtn.disabled = true;
+    newBtn.textContent = SCN[2].doneLabel;
+    newBtn.classList.remove('pulse');
     var tag = $('payTag');
     tag.textContent = '已同步';
     tag.classList.remove('sync');
-    $('payMeta').textContent = '許佳玲 12/3 特休已同步到 12 月薪資。';
-    addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>許佳玲 12/3 特休已核准，班表已更新<small>班表、出勤、薪資一次連動</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:45</span></div>' +
-      '<div class="feed-card"><div class="ic">✓</div><div><p>出勤已流入薪資，12 月薪資已更新<small>不用每月拼檔案</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:45</span></div>');
-    document.getElementById('leaveCell').scrollIntoView({behavior:'smooth', block:'center'});
-    completeScenario(2, '✓ 二、排班與薪資完成！', '班表、出勤、薪資都連動了。');
-    if (curPage === 'E4') refreshPvBody();
+    $('payMeta').textContent = '12 月薪資已月結，許佳玲特休、陳柏宇拆帳都已同步。';
+    addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>12 月薪資已月結<small>員工 50、醫師 9A，二代健保已算，陳柏宇拆帳已接上</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:52</span></div>' +
+      '<div class="feed-card"><div class="ic">✓</div><div><p>班表就是算薪資的依據<small>排班、請假、出勤、薪資都連動了</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:52</span></div>');
+    completeScenario(2, '✓ 二、排班與薪資完成！', '班表、請假、出勤、薪資都連動了。');
+    if (curPage === 'I2') refreshPvBody();
   });
 
-  // ---- scenario 3: ortho instalments ----
+  // ---- scenario 3: ortho instalments ----  // ---- scenario 3: ortho instalments ----
   var signed = false;
   $('cancelBtn3').addEventListener('click', function(){ closeModal('modal3'); });
   $('signBtn').addEventListener('click', function(){
@@ -1405,8 +1641,11 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     $('signBox1').classList.remove('show');
     $('confirmPickBtn').disabled = true;
     checked = false; signed = false;
+    lawChecked = false; rosterDone = false; s2LeaveBal = 3;
     $('checkOk').classList.remove('show');
     $('confirmBtn2').disabled = true;
+    $('lawOk').classList.remove('show');
+    $('confirmRosterBtn').disabled = true;
     $('signOk').classList.remove('show');
     $('confirmBtn3').disabled = true;
     $('newBill').hidden = true;
@@ -1427,6 +1666,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     banner.hidden = true;
     SCN[1].done = SCN[2].done = SCN[3].done = false;
     setS1Step(1);
+    setS2Step(1);
     setScenario(1);
     showPage('C2');
     window.scrollTo({top:0, behavior:'smooth'});
