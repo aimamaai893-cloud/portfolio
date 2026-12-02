@@ -54,6 +54,8 @@ body.embed .foot{display:none}
 .done-banner p{font-size:16px;font-weight:700}
 .done-banner small{display:block;font-weight:400;font-size:14px;opacity:.92;margin-top:2px}
 .done-banner .btn{background:#fff;color:var(--l800);border-color:#fff}
+/* scenario complete: dim + disable the page below the banner */
+body.scn-done #ovView,body.scn-done #pageView{opacity:.45;pointer-events:none}
 /* schedule grid */
 .sched{display:grid;grid-template-columns:74px repeat(5,1fr);gap:6px;margin-top:12px;font-size:13px}
 .sched .hd{color:var(--muted);text-align:center;padding:4px 0;font-weight:500}
@@ -247,13 +249,26 @@ tr:last-child td{border-bottom:0}
 .emr-mini dd{margin-top:2px}
 .emr-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;align-items:center}
 .emr-foot .sp{flex:1}
-/* roster month grid (E4 員工排班) */
-.rost th,.rost td{padding:4px 2px;text-align:center;min-width:24px}
+/* roster month grid (E4 員工排班) — color-coded shift swatches */
+.rost{border-collapse:separate;border-spacing:3px 5px}
+.rost th,.rost td{padding:4px 2px;text-align:center;min-width:28px;height:30px}
 .rost th{font-size:12px}
-.rost .who{text-align:left;font-weight:700;min-width:62px;white-space:nowrap;padding-right:8px}
-.rost .sun{background:var(--sunk);color:var(--muted)}
+.rost td{position:relative;border-radius:8px;font-size:12px;font-weight:600}
+.rost .who{text-align:left;font-weight:700;min-width:76px;white-space:nowrap;padding-right:10px}
+.sh-m{background:#CFE8F5;color:#1D5C8A}
+.sh-n{background:#FCE8A6;color:#7A5200}
+.sh-e{background:#DDD3F2;color:#4B2E83}
+.sh-mn{background:linear-gradient(90deg,#CFE8F5 50%,#FCE8A6 50%)}
+.sh-ne{background:linear-gradient(90deg,#FCE8A6 50%,#DDD3F2 50%)}
+.rost .sun{background:#ECEEF0;color:#8A94A6}
 .rost .lv{background:#FDF1E6;color:#B45309;font-weight:700;box-shadow:inset 0 0 0 1.5px #E8A25C}
-.rost .vio{background:#FFE9E7;color:#C0392B;font-weight:700;box-shadow:inset 0 0 0 1.5px #E57373}
+.rost .vio{box-shadow:inset 0 0 0 2px #E57373}
+.rost .mk{position:absolute;top:1px;right:3px;font-style:normal;font-size:11px;font-weight:800;color:#C0392B;line-height:1}
+.rost-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 2px;font-size:13px;color:var(--muted)}
+.rost-legend .sw{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-4px;margin-right:6px}
+.rost-legend .sw.sun{background:#ECEEF0}
+.rost-legend .sw.vio{background:#FFE9E7;box-shadow:inset 0 0 0 2px #E57373}
+.rost-legend .sw.lv{background:#FDF1E6;box-shadow:inset 0 0 0 1.5px #E8A25C}
 .law-bad{color:#C0392B;font-weight:700}
 @media(max-width:860px){
   .emr-ws{grid-template-columns:1fr}
@@ -802,6 +817,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       t.classList.toggle('done', SCN[m].done);
     });
     banner.hidden = true;
+    document.body.classList.remove('scn-done');
     note.innerHTML = sc.note;
     if (sc.done) {
       newBtn.disabled = true;
@@ -959,6 +975,8 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     setHint(sc.done ? '<b>已完成</b>：這個情境跑過了 — 點「重新操作」可以再玩一次' : sc.h1);
   }
   function showOverview(){
+    banner.hidden = true;
+    document.body.classList.remove('scn-done');
     $('pageView').hidden = true;
     $('ovView').hidden = false;
     curPage = 'ov';
@@ -1104,16 +1122,23 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       var w = wd(d);
       head += '<th class="' + (w === 0 ? 'sun' : '') + '">' + d + '<br><small>' + '日一二三四五六'[w] + '</small></th>';
     }
+    // 班別 → 色塊：單班一個顏色＋一個字；雙班左右兩色；休＝灰
+    var SH = {'早':['sh-m','早'],'午':['sh-n','午'],'晚':['sh-e','晚'],'早午':['sh-mn',''],'午晚':['sh-ne','']};
+    function shiftCell(v, title){
+      var m = SH[v] || ['sh-mn',''];
+      return '<td class="' + m[0] + '" title="' + escHtml(title || v) + '">' + m[1] + '</td>';
+    }
     var body = staff.map(function(st){
       var cells = '';
       for (var d2 = 1; d2 <= 31; d2++) {
         var w2 = wd(d2);
         var vv = (viol[st.nm] && viol[st.nm][d2]) || null;
-        if (vv) { cells += '<td class="' + (vv.vio ? 'vio' : '') + '" title="' + escHtml(vv.why) + '">' + vv.v + '</td>'; continue; }
-        if (w2 === 0) { cells += '<td class="sun">—</td>'; continue; }
+        if (vv) { var vm = SH[vv.v] || ['sh-mn','']; cells += '<td class="' + vm[0] + (vv.vio ? ' vio' : '') + '" title="' + escHtml(vv.why) + '">' + vm[1] + (vv.vio ? '<i class="mk">!</i>' : '') + '</td>'; continue; }
+        if (w2 === 0) { cells += '<td class="sun" title="週日診休">—</td>'; continue; }
         var v = st.pat[w2] || '早午';
         var isLeave = (st.nm === '許佳玲' && d2 === 3 && s.leave);
-        cells += '<td class="' + (isLeave ? 'lv' : '') + '">' + (isLeave ? '請假' : v) + '</td>';
+        if (isLeave) { cells += '<td class="lv" title="請假（特休）">假</td>'; continue; }
+        cells += shiftCell(v);
       }
       return '<tr><td class="who">' + st.nm + ' <small class="none">' + st.role + '</small></td>' + cells + '</tr>';
     }).join('');
@@ -1130,7 +1155,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     }
     var rosterNote = rosterDone
       ? '<p class="pv-note">✓ 12 月班表已排定（範本：複製上月）— 勞基法檢查 2 處異常已標紅，待管理者調整。</p>'
-      : '<p class="pv-note">醫師與員工同一張班表，請假、換班都在系統內。點格子切換班別（早 → 午 → 晚 → 早午 → 午晚 → 休），週日診休。</p>';
+      : '<p class="pv-note">醫師與員工同一張班表，請假、換班都在系統內。顏色代表班別，詳見上方圖例；週日診休。</p>';
     var lvRow = s.leave
       ? '<tr><td class="mono">12/3</td><td><b>許佳玲</b> <small class="none">牙助</small></td><td>特休</td><td>整天</td><td><span class="pill">已核准</span></td></tr>'
       : '<tr><td class="mono">12/3</td><td><b>許佳玲</b> <small class="none">牙助</small></td><td>特休</td><td>整天</td><td><span class="pill" style="background:#FDF1E6;color:#B45309">待簽核</span></td></tr>';
@@ -1142,7 +1167,9 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       '</tbody></table>' +
       '<p class="pv-note">特休額度：許佳玲剩 ' + s2LeaveBal + ' 天' + (s.leave ? '（本次特休已扣 1 天）' : '（本次特休尚未扣）') + '。出勤異常會帶進薪資月結。</p>';
     return '<div style="margin-bottom:12px">' + topBtn + '</div>' +
-      '<h3 class="pv-h">2026 年 12 月班表</h3><div class="pv-scroll"><table class="rost"><thead><tr><th class="who">員工</th>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
+      '<h3 class="pv-h">2026 年 12 月班表</h3>' +
+      '<div class="rost-legend"><span><i class="sw sh-m"></i>早</span><span><i class="sw sh-n"></i>午</span><span><i class="sw sh-e"></i>晚</span><span><i class="sw sh-mn"></i>早午</span><span><i class="sw sh-ne"></i>午晚</span><span><i class="sw sun"></i>休（週日）</span><span><i class="sw vio"></i>勞基法異常</span><span><i class="sw lv"></i>請假</span></div>' +
+      '<div class="pv-scroll"><table class="rost"><thead><tr><th class="who">員工</th>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
       '<p class="pv-note">紅色格子 = 勞基法檢查異常：陳柏宇 12/7 七休一（連續出勤 7 天，含 12/6 週日值班）、林○志 12/5 休息間隔不足（12/4 晚班接早班）。' + (rosterDone ? '' : '點「排月班表」可看檢查結果。') + '</p>' +
       rosterNote +
       '<h3 class="pv-h">請假、代班、換班 · ' + escHtml(s.leaveCount) + '</h3><table><thead><tr><th>日期</th><th>申請人</th><th>類型</th><th>時段</th><th>狀態</th></tr></thead><tbody>' + lvRow + '</tbody></table>' + anom;
@@ -1338,6 +1365,8 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     postHeight();
   }
   function showPage(code){
+    banner.hidden = true;
+    document.body.classList.remove('scn-done');
     var found = iaFind(code);
     if (!found) return;
     var m = found.mod, pg = found.page;
@@ -1439,6 +1468,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       nb.onclick = resetAll;
     }
     banner.hidden = false;
+    document.body.classList.add('scn-done');
     setHint('<b>完成！</b>' + sub);
     postHeight();
   }
@@ -1530,7 +1560,6 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     $('payMeta').textContent = '陳柏宇 11 月拆帳已送出，流入 12 月薪資。';
     addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>11 月醫師拆帳已送出<small>陳柏宇 +19,140（扣材料後 30%），已流入 12 月薪資</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:52</span></div>' +
       '<div class="feed-card"><div class="ic">✓</div><div><p>植牙療程的數字都更新了<small>植體 12 → 11 盒 · 本月自費收入 1,371,400</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:52</span></div>');
-    showOverview();
     completeScenario(1, '✓ 一、植牙完成！', '看診開單、領料簽名、月結拆帳都走完了。');
   });
 
@@ -1664,6 +1693,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     $('payMeta').textContent = '打卡對上排班，出勤直接流入薪資，不用每月拼檔案。';
     $('feed').innerHTML = '';
     banner.hidden = true;
+    document.body.classList.remove('scn-done');
     SCN[1].done = SCN[2].done = SCN[3].done = false;
     setS1Step(1);
     setS2Step(1);
