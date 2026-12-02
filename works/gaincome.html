@@ -151,7 +151,7 @@ dialog .b{padding:20px}
 .persona-head h3{margin:0 0 6px}
 .persona-head p{margin:0;color:var(--mute)}
 .persona-card .need{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink);font-weight:700}
-.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
 .exp-card{border:1px solid var(--line);border-radius:20px;padding:24px;background:#fff}
 .exp-card h3{font-size:18px;margin:0 0 12px}
 .exp-card p{margin:0 0 8px;color:var(--mute)}
@@ -536,38 +536,26 @@ html[lang="en"] .hd>span{display:none}
   "en": "Target: scheduling time −50% (pilot target)"
  },
  "exp2_t": {
-  "zh": "庫存",
-  "en": "Inventory"
+  "zh": "庫存與進貨單",
+  "en": "Inventory & Goods Receipts"
  },
  "exp2_c": {
-  "zh": "現況：~90% 庫存紀錄仍在紙上",
-  "en": "Now: ~90% of stock records still on paper"
+  "zh": "現況：~90% 庫存紀錄仍在紙上，進貨單人工處理、雙人核對",
+  "en": "Now: ~90% of stock records still on paper; goods receipts handled by hand, checked by two people"
  },
  "exp2_w": {
-  "zh": "預期：掃批號即時扣庫存，庫存數量即時可查",
-  "en": "Target: scan a batch to deduct stock, quantities visible in real time"
+  "zh": "預期：掃批號即時扣庫存，進貨單系統化、核對自動化，庫存數量即時可查",
+  "en": "Target: scan a batch to deduct stock, goods receipts in the system with the check running automatically, quantities visible in real time"
  },
  "exp3_t": {
-  "zh": "進貨單",
-  "en": "Goods Receipts"
- },
- "exp3_c": {
-  "zh": "現況：~90% 進貨單人工處理，雙人核對",
-  "en": "Now: ~90% of goods receipts handled by hand, checked by two people"
- },
- "exp3_w": {
-  "zh": "預期：進貨單系統化，核對流程自動化",
-  "en": "Target: goods receipts in the system, the check runs automatically"
- },
- "exp4_t": {
   "zh": "拆帳與欠款",
   "en": "Splits & Balances"
  },
- "exp4_c": {
+ "exp3_c": {
   "zh": "現況：矯正收了兩年才發現療程沒做完",
   "en": "Now: two years of ortho payments collected before anyone noticed the treatment was unfinished"
  },
- "exp4_w": {
+ "exp3_w": {
   "zh": "預期：未完成療程與欠款主動標示，即時可見",
   "en": "Target: unfinished treatments and outstanding balances flagged automatically, visible at a glance"
  },
@@ -823,19 +811,14 @@ html[lang="en"] .hd>span{display:none}
         <p class="to" data-i18n="exp1_w">預期：排班時間 −50%（試點目標）</p>
       </div>
       <div class="exp-card">
-        <h3 data-i18n="exp2_t">庫存</h3>
-        <p data-i18n="exp2_c">現況：~90% 庫存紀錄仍在紙上</p>
-        <p class="to" data-i18n="exp2_w">預期：掃批號即時扣庫存，庫存數量即時可查</p>
+        <h3 data-i18n="exp2_t">庫存與進貨單</h3>
+        <p data-i18n="exp2_c">現況：~90% 庫存紀錄仍在紙上，進貨單人工處理、雙人核對</p>
+        <p class="to" data-i18n="exp2_w">預期：掃批號即時扣庫存，進貨單系統化、核對自動化，庫存數量即時可查</p>
       </div>
       <div class="exp-card">
-        <h3 data-i18n="exp3_t">進貨單</h3>
-        <p data-i18n="exp3_c">現況：~90% 進貨單人工處理，雙人核對</p>
-        <p class="to" data-i18n="exp3_w">預期：進貨單系統化，核對流程自動化</p>
-      </div>
-      <div class="exp-card">
-        <h3 data-i18n="exp4_t">拆帳與欠款</h3>
-        <p data-i18n="exp4_c">現況：矯正收了兩年才發現療程沒做完</p>
-        <p class="to" data-i18n="exp4_w">預期：未完成療程與欠款主動標示，即時可見</p>
+        <h3 data-i18n="exp3_t">拆帳與欠款</h3>
+        <p data-i18n="exp3_c">現況：矯正收了兩年才發現療程沒做完</p>
+        <p class="to" data-i18n="exp3_w">預期：未完成療程與欠款主動標示，即時可見</p>
       </div>
     </div>
   </section>
