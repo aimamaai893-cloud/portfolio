@@ -23,7 +23,7 @@ select,input{font-family:inherit;font-size:15px}
 
 /* ---------- top bar ---------- */
 .topbar{background:#fff;border-bottom:1px solid var(--line)}
-.topbar .in{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.topbar .in{max-width:1360px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{height:34px;width:auto;display:block}
 .demo-tag{background:var(--l800);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;letter-spacing:.08em}
@@ -71,7 +71,7 @@ body.embed .foot{display:none}
 
 
 /* ---------- scenario bar ---------- */
-.scn-bar{position:sticky;top:0;z-index:20;max-width:1200px;margin:16px auto 0;padding:12px 20px;background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.scn-bar{position:sticky;top:0;z-index:20;max-width:1360px;margin:16px auto 0;padding:12px 20px;background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .scn-bar .top-actions{margin-left:auto}
 
 /* ---------- IA sidebar ---------- */
@@ -100,12 +100,12 @@ body.embed .foot{display:none}
 .pv-funcs li small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 
 /* ---------- shell ---------- */
-.shell{max-width:1200px;margin:0 auto;padding:24px;display:grid;grid-template-columns:248px 1fr;gap:24px;align-items:start}
+.shell{max-width:1360px;margin:0 auto;padding:24px;display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start}
 .side{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;position:sticky;top:72px;max-height:calc(100vh - 100px);overflow-y:auto}
 .clinic{font-weight:700;font-size:17px}
 .clinic span{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
 .side nav{margin-top:18px;display:flex;flex-direction:column;gap:2px}
-.side nav a{display:block;padding:9px 12px;border-radius:10px;color:var(--ink-2);text-decoration:none;font-size:15px}
+.side nav a{display:block;padding:9px 12px;border-radius:10px;color:var(--ink-2);text-decoration:none;font-size:14px}
 .side nav a.active{background:var(--l100);color:var(--l800);font-weight:700}
 .side .user{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .side .user b{color:var(--ink)}
@@ -201,7 +201,7 @@ tr:last-child td{border-bottom:0}
 .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
 .fine{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
 
-.foot{max-width:1200px;margin:0 auto;padding:8px 24px 32px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot{max-width:1360px;margin:0 auto;padding:8px 24px 32px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* ---------- page-view bodies (mirror the user's demo UI) ---------- */
 #pvBody{margin-top:18px}
@@ -215,16 +215,20 @@ tr:last-child td{border-bottom:0}
 .emr-bar{background:var(--l50);border:1px solid var(--l200);border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px}
 .emr-bar .nm{font-size:17px;font-weight:700}
 .emr-bar .ok{color:var(--l800);font-weight:700}
-.emr-ws{display:grid;grid-template-columns:190px 1fr 210px;gap:14px;margin-top:14px;align-items:start}
+.emr-ws{display:grid;grid-template-columns:210px 1fr 210px;gap:14px;margin-top:14px;align-items:start}
 .emr-col{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .emr-col h3{font-size:15px;margin-bottom:8px}
 .emr-col h3 small{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
-.emr-q{list-style:none}
-.emr-q li{padding:7px 0;border-bottom:1px solid var(--sunk);font-size:13.5px}
+.emr-sub{font-size:12px;color:var(--muted);margin:-4px 0 8px}
+.emr-q{list-style:none;padding:0;margin:0}
+.emr-q li{display:grid;grid-template-columns:42px 1fr auto;gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--sunk);font-size:13.5px}
 .emr-q li:last-child{border-bottom:0}
-.emr-q .on{font-weight:700;color:var(--l800)}
-.emr-q .st{float:right;font-size:12px;color:var(--muted)}
-.emr-q .on .st{color:var(--l800)}
+.emr-q .t{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);padding-top:1px}
+.emr-q .who b{display:block}
+.emr-q .who i{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:1px}
+.emr-q .st{font-size:12px;color:var(--muted);background:var(--sunk);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.emr-q .on .who b{color:var(--l800)}
+.emr-q .on .st{color:#14532d;background:#e8f5e9;font-weight:700}
 .fdi{display:grid;gap:4px;margin-top:8px}
 .fdi-row{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
 .tooth{border:1px solid var(--line);background:var(--bg);border-radius:5px;padding:5px 0;font-family:var(--f-mono);font-size:11px;text-align:center;color:var(--muted)}
@@ -874,12 +878,12 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       ['11:00','陳小婷','矯正回診','候診',0],
       ['11:30','林○志','補牙','已完成',0]
     ].map(function(r){
-      return '<li' + (r[4] ? ' class="on"' : '') + '><span class="mono">' + r[0] + '</span> <b>' + r[1] + '</b> ' + r[2] + '<span class="st">' + r[3] + '</span></li>';
+      return '<li' + (r[4] ? ' class="on"' : '') + '><span class="t mono">' + r[0] + '</span><span class="who"><b>' + r[1] + '</b><i>' + r[2] + '</i></span><span class="st">' + r[3] + '</span></li>';
     }).join('');
     return '' +
     '<div class="emr-bar"><span class="nm">王小明</span><span class="mono">P000102</span><span>男 · 32 歲</span><span class="pill">複診</span><span class="ok">健保卡已讀 10:12 · 就醫序號 0003</span><span>今日：<b>人工植牙（單顆）#36</b></span></div>' +
     '<div class="emr-ws">' +
-      '<div class="emr-col"><h3>今日看診<small>陳柏宇醫師 · 4 位</small></h3><ul class="emr-q">' + q + '</ul></div>' +
+      '<div class="emr-col"><h3>今日看診</h3><p class="emr-sub">陳柏宇醫師 · 4 位</p><ul class="emr-q">' + q + '</ul></div>' +
       '<div class="emr-col"><h3>牙位圖（FDI）<small>先選標記，再點牙齒</small></h3>' + fdiChart() +
         '<div class="soap">' +
         '<div class="row"><b>S 主訴</b>左下缺牙，想做植牙</div>' +
