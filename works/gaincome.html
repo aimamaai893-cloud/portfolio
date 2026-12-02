@@ -117,6 +117,11 @@ dialog .b{padding:20px}
 .sub.vline{border-left:4px solid var(--accent);padding-left:14px}
 .scn{margin-top:28px;border:1px solid var(--line);border-radius:20px;padding:24px 28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 .scn-anim{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:16px;background:#f7f8fa;display:block}
+.demo-frame{width:100%;height:1180px;border:1px solid var(--line);border-radius:20px;background:#f7f8fa;display:block}
+#demo .hd span{color:#1f8a4c}
+.demo-lead{color:var(--mute);margin-bottom:24px}
+.demo-note{color:var(--mute);font-size:14px;margin-top:12px;text-align:center}
+@media(max-width:860px){.demo-frame{height:2440px}}
 .scn h3{font-size:16px;font-weight:400;color:#1f8a4c;letter-spacing:.15em;margin-bottom:16px}
 .scn-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .scn-grid ul{list-style:none;padding-left:0}
@@ -356,6 +361,26 @@ html[lang="en"] .hd>span{display:none}
   "zh": "矯正分期情境動畫",
   "en": "Orthodontic instalments scenario animation"
  },
+ "demo_eb": {
+  "zh": "模擬操作",
+  "en": "Interactive demo"
+ },
+ "demo_h": {
+  "zh": "產品展示",
+  "en": "Product showcase"
+ },
+ "demo_p": {
+  "zh": "不用看介紹，直接操作一次 — 點「新增療程」，跟著走一次植牙療程。",
+  "en": "Skip the intro \u2014 try it once yourself. Click \u201cNew treatment\u201d and walk through an implant treatment."
+ },
+ "demo_t": {
+  "zh": "模擬操作：新增植牙療程",
+  "en": "Simulated operation: create an implant treatment"
+ },
+ "demo_note": {
+  "zh": "畫面為示意，數字皆為測試資料。",
+  "en": "Mock interface \u2014 all figures are test data."
+ },
  "ai_eb": {
   "zh": "後續提供 · 預計 2027 年第 2–3 季",
   "en": "Coming later · Expected Q2–Q3 2027"
@@ -527,6 +552,12 @@ html[lang="en"] .hd>span{display:none}
       <iframe class="scn-anim" src="../gaincome-anim/selfpay-anim.html?embed=1" title="矯正分期情境動畫" data-i18n-attr="title:scn3_anim_t" frameborder="0" scrolling="no"></iframe>
     </div>
   </section>
+  <section class="case" id="demo">
+    <div class="hd"><span data-i18n="demo_eb">模擬操作</span><h2 data-i18n="demo_h">產品展示</h2></div>
+    <p class="demo-lead" data-i18n="demo_p">不用看介紹，直接操作一次 — 點「新增療程」，跟著走一次植牙療程。</p>
+    <iframe class="demo-frame" src="../gaincome-demo/gaincome-demo.html?embed=1" title="模擬操作：新增植牙療程" data-i18n-attr="title:demo_t" frameborder="0" scrolling="no"></iframe>
+    <p class="demo-note" data-i18n="demo_note">畫面為示意，數字皆為測試資料。</p>
+  </section>
   <section class="case" id="ai">
     <div class="hd"><span data-i18n="ai_eb">後續提供 · 預計 2027 年第 2–3 季</span><h2 data-i18n="h_ai">AI 功能：正式上線後陸續加入</h2></div>
     <div class="ai-grid">
@@ -554,5 +585,13 @@ html[lang="en"] .hd>span{display:none}
   <div class="pager"><a href="cleaner-3d.html"><span data-i18n="prev" style="display:inline;font-size:inherit;color:inherit">← 上一個作品</span><span data-i18n-title="cleaner-3d">The Cleaner 護攤娛樂海灘涼鞋</span></a></div>
 </main>
 <footer><div class="wrap"><h2 data-i18n-html="foot_h">與我聯絡<span class="dot">.</span></h2><p data-i18n="foot_p">歡迎透過以下方式與我聯絡。</p><a class="btn" href="mailto:lalydesignwork2023@gmail.com">lalydesignwork2023@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/laly-chang-350393335" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://medium.com/@lalydesignwork2023" target="_blank" rel="noopener" data-i18n="foot_medium">Medium</a><small data-i18n="foot_copy">© 2026 Laly Chang · Laly.Lab 品牌實驗室</small></div></footer>
+<script>
+window.addEventListener('message', function(e){
+  if (e.data && e.data.type === 'gaincome-demo-height') {
+    var f = document.querySelector('.demo-frame');
+    if (f) f.style.height = (e.data.height + 4) + 'px';
+  }
+});
+</script>
 </body>
 </html>
