@@ -117,11 +117,11 @@ dialog .b{padding:20px}
 .sub.vline{border-left:4px solid var(--accent);padding-left:14px}
 .scn{margin-top:28px;border:1px solid var(--line);border-radius:20px;padding:24px 28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 .scn-anim{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:16px;background:#f7f8fa;display:block}
-.demo-frame{width:100%;height:1180px;border:1px solid var(--line);border-radius:20px;background:#f7f8fa;display:block}
+.demo-frame{width:1440px;max-width:calc(100vw - 48px);height:810px;margin-left:50%;transform:translateX(-50%);border:1px solid var(--line);border-radius:20px;background:#f7f8fa;display:block}
 #demo .hd span{color:#1f8a4c}
 .demo-lead{color:var(--mute);margin-bottom:24px}
 .demo-note{color:var(--mute);font-size:14px;margin-top:12px;text-align:center}
-@media(max-width:860px){.demo-frame{height:2440px}}
+
 .scn h3{font-size:16px;font-weight:400;color:#1f8a4c;letter-spacing:.15em;margin-bottom:16px}
 .scn-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .scn-grid ul{list-style:none;padding-left:0}
@@ -306,8 +306,8 @@ html[lang="en"] .hd>span{display:none}
   "en": "<li>Stock in and out, and the dentist pay split — barcodes, split packs, per-clinic costing rules</li><li>Surgery material slips — picked by the dentist, signed for by the assistant; prices hidden on screen</li><li>Unfinished treatments and unpaid balances — filtered by period and treatment type, with abnormal cases flagged automatically</li><li>Lab work orders — run on LINE and email today; no system covers it</li><li>Photos and scans — filed to the patient automatically</li>"
  },
  "h_scen": {
-  "zh": "三大改善情境",
-  "en": "Three Improvement Scenarios"
+  "zh": "三大痛點&改善情境",
+  "en": "Three Pain Points & Improvement Scenarios"
  },
  "scn_cur": {
   "zh": "現況",
@@ -661,7 +661,7 @@ html[lang="en"] .hd>span{display:none}
     <p style="margin-top:20px" data-i18n="res_find">訪談發現，診所最迫切的需求集中在庫存與醫師拆帳、手術材料管理、未完成療程與欠款追蹤，以及技工單、病患影像檔案的整合管理。</p>
     <p style="margin-top:20px" data-i18n="res_list_t">她最想修好的五件事，依序是：</p>
     <ol class="res-list" data-i18n-html="res_list"><li>庫存進出與醫師拆帳——條碼、分裝、診所計價規則</li><li>手術材料單——醫師挑選、助理簽收，畫面不顯示價格</li><li>未完成療程與未收餘款——依期間與療程類型篩選，異常主動標示</li><li>技工單——目前走 LINE 與 email，沒有系統涵蓋</li><li>照片與掃描檔——自動歸檔到病人名下</li></ol>
-    <h3 class="sub vline" data-i18n="h_scen">三大改善情境</h3>
+    <h3 class="sub vline" data-i18n="h_scen">三大痛點&amp;改善情境</h3>
     <div class="scn">
       <div class="scn-text">
       <h3 data-i18n="scn1_t">情境一 · 植牙：從診療椅到薪資單</h3>
@@ -744,7 +744,7 @@ html[lang="en"] .hd>span{display:none}
   <section class="case" id="demo">
     <div class="hd"><span data-i18n="demo_eb">模擬操作</span><h2 data-i18n="demo_h">產品展示</h2></div>
     <p class="demo-lead" data-i18n="demo_p">不用看介紹，直接操作一次 — 點「新增療程」，跟著走一次植牙療程。</p>
-    <iframe class="demo-frame" src="../gaincome-demo/gaincome-demo.html?embed=1" title="模擬操作：新增植牙療程" data-i18n-attr="title:demo_t" frameborder="0" scrolling="no"></iframe>
+    <iframe class="demo-frame" src="../gaincome-demo/gaincome-demo.html?embed=1" title="模擬操作：新增植牙療程" data-i18n-attr="title:demo_t" frameborder="0" scrolling="yes"></iframe>
     <p class="demo-note" data-i18n="demo_note">畫面為示意，數字皆為測試資料。</p>
   </section>
   <section class="case" id="exp">
@@ -800,13 +800,6 @@ html[lang="en"] .hd>span{display:none}
   <div class="pager"><a href="cleaner-3d.html"><span data-i18n="prev" style="display:inline;font-size:inherit;color:inherit">← 上一個作品</span><span data-i18n-title="cleaner-3d">The Cleaner 護攤娛樂海灘涼鞋</span></a></div>
 </main>
 <footer><div class="wrap"><h2 data-i18n-html="foot_h">與我聯絡<span class="dot">.</span></h2><p data-i18n="foot_p">歡迎透過以下方式與我聯絡。</p><a class="btn" href="mailto:lalydesignwork2023@gmail.com">lalydesignwork2023@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/laly-chang-350393335" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://medium.com/@lalydesignwork2023" target="_blank" rel="noopener" data-i18n="foot_medium">Medium</a><small data-i18n="foot_copy">© 2026 Laly Chang · Laly.Lab 品牌實驗室</small></div></footer>
-<script>
-window.addEventListener('message', function(e){
-  if (e.data && e.data.type === 'gaincome-demo-height') {
-    var f = document.querySelector('.demo-frame');
-    if (f) f.style.height = (e.data.height + 4) + 'px';
-  }
-});
-</script>
+
 </body>
 </html>
