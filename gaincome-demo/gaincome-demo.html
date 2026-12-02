@@ -90,9 +90,7 @@ body.embed .foot{display:none}
 .scn-tag{margin-left:auto;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--l800);color:#fff;flex:none}
 /* ---------- page view ---------- */
 .pv-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 28px;margin-top:14px}
-.pv-mod{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.06em}
 .pv-card h1{font-size:24px;margin-top:4px}
-.pv-desc{color:var(--ink-2);margin-top:8px;font-size:15px}
 .pv-try{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .pv-try:empty{display:none}
 .pv-funcs{list-style:none;margin-top:18px;border-top:1px solid var(--line)}
@@ -509,9 +507,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     <div id="pageView" hidden>
       <button id="backOv" class="btn ghost" type="button">← 回到總覽</button>
       <div class="pv-card">
-        <p class="pv-mod" id="pvMod"></p>
         <h1 id="pvTitle"></h1>
-        <p class="pv-desc" id="pvDesc"></p>
         <div class="pv-try" id="pvTry"></div>
         <div class="scn-step" id="scnStep" hidden>
           <div class="k" id="scnStepK">步驟 1 / 3</div>
@@ -1165,9 +1161,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     var found = iaFind(code);
     if (!found) return;
     var m = found.mod, pg = found.page;
-    $('pvMod').textContent = m.code + ' ' + m.name + ' · ' + m.desc;
     $('pvTitle').textContent = pg.code + ' ' + pg.name;
-    $('pvDesc').textContent = pg.desc || '（這個頁面在 IA 裡沒有另外寫說明。）';
     var tryBox = $('pvTry');
     tryBox.innerHTML = '';
     (PAGE_SCN[code] || []).forEach(function(n){
