@@ -251,12 +251,6 @@ tr:last-child td{border-bottom:0}
   .emr-ws{grid-template-columns:1fr}
 }
 /* ---------- S1 step panel (page view) ---------- */
-.scn-step{margin-top:16px;background:var(--l50);border:1px solid var(--l200);border-radius:16px;padding:16px 20px}
-.scn-step[hidden]{display:none}
-.scn-step .k{font-size:13px;font-weight:700;color:var(--l800);letter-spacing:.06em}
-.scn-step h3{font-size:18px;margin-top:2px}
-.scn-step p{font-size:14px;color:var(--ink-2);margin-top:4px}
-.scn-step .btn{margin-top:12px}
 /* ---------- S1 guided mode: lock sidebar + non-flow buttons ---------- */
 body.s1-locked #iaNav a,body.s1-locked #iaNav .mod-h{pointer-events:none;opacity:.45}
 body.s1-locked #iaNav a.active{opacity:1}
@@ -509,12 +503,6 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       <div class="pv-card">
         <h1 id="pvTitle"></h1>
         <div class="pv-try" id="pvTry"></div>
-        <div class="scn-step" id="scnStep" hidden>
-          <div class="k" id="scnStepK">步驟 1 / 3</div>
-          <h3 id="scnStepT">開耗材單</h3>
-          <p id="scnStepD"></p>
-          <button id="scnStepBtn" class="btn primary pulse" type="button">開耗材單</button>
-        </div>
         <div id="pvBody"></div>
         <ul class="pv-funcs" id="pvFuncs"></ul>
       </div>
@@ -773,20 +761,11 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     document.body.classList.toggle('s1-locked', cur === 1 && !SCN[1].done);
   }
   function renderScnStep(){
-    var panel = $('scnStep');
     var st = S1_STEPS[s1Step];
     var on = (cur === 1 && !SCN[1].done && curPage === st.page);
-    panel.hidden = !on;
     $('pvTry').style.display = on ? 'none' : '';
     syncPvPulse();
     if (!on) return;
-    var pg = iaFind(st.page);
-    $('scnStepK').textContent = '步驟 ' + s1Step + ' / 3 · ' + st.page + ' ' + (pg ? pg.page.name : '');
-    $('scnStepT').textContent = st.title;
-    $('scnStepD').textContent = st.desc;
-    var b = $('scnStepBtn');
-    b.textContent = st.act;
-    b.classList.add('pulse');
     setHint(st.hint);
   }
   function setS1Step(n){
@@ -1231,7 +1210,6 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
   function closeModal(id){
     $(id).hidden = true; document.body.style.overflow = '';
     if (!SCN[cur].done) setHint(SCN[cur].h1);
-    if (cur === 1 && !SCN[1].done && !$('scnStep').hidden) $('scnStepBtn').classList.add('pulse');
     syncPvPulse();
   }
   document.querySelectorAll('.modal-backdrop').forEach(function(m){
@@ -1284,20 +1262,6 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       if (!signed) $('signBtn').classList.add('pulse');
       else $('confirmBtn3').classList.add('pulse');
     }
-  });
-
-  // ---- S1 step button (on the IA page view) ----
-  $('scnStepBtn').addEventListener('click', function(){
-    if (cur !== 1 || SCN[1].done) return;
-    var mid = ['', 'modalS1a', 'modalS1b', 'modalS1c'][s1Step];
-    openModal(mid);
-    $('scnStepBtn').classList.remove('pulse');
-    if (s1Step === 1) $('confirmSlipBtn').classList.add('pulse');
-    if (s1Step === 2) {
-      if (!slipSigned) $('signBtn1').classList.add('pulse');
-      else $('confirmPickBtn').classList.add('pulse');
-    }
-    if (s1Step === 3) $('confirmSplitBtn').classList.add('pulse');
   });
 
   // ---- scenario 1: implant (C2 -> F5 -> I1) ----
