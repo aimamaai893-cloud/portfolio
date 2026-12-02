@@ -35,8 +35,8 @@ select,input{font-family:inherit;font-size:15px}
 .btn.primary:hover{background:var(--l-hover)}
 .btn.primary:disabled{background:var(--l300);border-color:var(--l300);cursor:not-allowed}
 .btn.ghost{background:#fff}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(39,114,50,.45)}70%{box-shadow:0 0 0 12px rgba(39,114,50,0)}100%{box-shadow:0 0 0 0 rgba(39,114,50,0)}}
-.pulse{animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(39,114,50,.6),0 0 20px 2px rgba(39,114,50,.35)}70%{box-shadow:0 0 0 16px rgba(39,114,50,0),0 0 20px 2px rgba(39,114,50,.35)}100%{box-shadow:0 0 0 0 rgba(39,114,50,0),0 0 20px 2px rgba(39,114,50,.35)}}
+.pulse{animation:pulse 1.5s infinite}
 @media (prefers-reduced-motion:reduce){.pulse{animation:none}}
 /* embed mode: inside the portfolio page iframe — hide the demo's own brand + footer */
 body.embed .topbar{display:none}
@@ -207,6 +207,8 @@ tr:last-child td{border-bottom:0}
 #pvBody{margin-top:18px}
 #pvBody:empty{display:none}
 .pv-note{font-size:13px;color:var(--muted);margin-top:10px}
+.pv-act{display:flex;align-items:center;gap:12px;margin-top:12px}
+.pv-act .pv-note{margin-top:0}
 .pv-h{font-size:16px;font-weight:700;margin:18px 0 8px}
 .pv-h:first-child{margin-top:0}
 .pv-scroll{overflow-x:auto}
@@ -889,7 +891,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
         '<div class="row"><b>S 主訴</b>左下缺牙，想做植牙</div>' +
         '<div class="row"><b>O 檢查</b>缺牙區骨高度足夠，牙齦健康，無發炎</div>' +
         '<div class="row"><b>A 診斷</b><span class="mono">K08.409</span> 缺牙 <span class="pill">主診斷</span></div>' +
-        '<div class="row"><b>P 處置</b>人工植牙（單顆）#36 · 自費 85,000<br>' + slipBtn + ' <span class="pv-note">醫師端不顯示價格</span></div>' +
+        '<div class="row"><b>P 處置</b>人工植牙（單顆）#36 · 自費 85,000<div class="pv-act">' + slipBtn + '<span class="pv-note">醫師端不顯示價格</span></div></div>' +
         '</div></div>' +
       '<div class="emr-col emr-mini"><h3>病史與用藥</h3><dl><dt>過敏</dt><dd>無</dd><dt>病史</dt><dd>無</dd><dt>目前用藥</dt><dd>無</dd><dt>慢性病診斷</dt><dd>—</dd></dl>' +
         '<h3 style="margin-top:14px">健保雲端查詢</h3><dl><dt>查詢時間</dt><dd class="mono">11/26 09:58</dd><dt>雲端藥歷</dt><dd>無特殊用藥</dd></dl>' +
