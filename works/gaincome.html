@@ -775,7 +775,7 @@ html[lang="en"] .hd>span{display:none}
     <div class="hd"><span data-i18n="demo_eb">模擬操作</span><h2 data-i18n="demo_h">產品展示</h2></div>
     <p class="demo-lead" data-i18n="demo_p">給服務已開業、擁有兩位以上醫師的牙醫診所。GainCome 診健康整合看診、庫存、拆帳、薪資及自費分期，打造一站式 Cloud HIS，只需輸入一次療程，即可自動連動庫存、醫師拆帳與薪資。</p>
     <div class="demo-scale" id="demoScale"><iframe class="demo-frame" src="../gaincome-demo/gaincome-demo.html?embed=1" title="模擬操作：新增植牙療程" data-i18n-attr="title:demo_t" frameborder="0" scrolling="yes"></iframe></div>
-    <script>(function(){var w=document.getElementById('demoScale');if(!w)return;var f=w.querySelector('.demo-frame');if(!f)return;function fit(){var cw=w.clientWidth;if(!cw)return;var s=Math.min(cw/1360,1);f.style.width='1360px';f.style.height='1140px';f.style.transform='scale('+s+')';w.style.height=(1140*s)+'px';}fit();window.addEventListener('resize',fit);})();</script>
+    <script>(function(){var w=document.getElementById('demoScale');if(!w)return;var f=w.querySelector('.demo-frame');if(!f)return;var H=1140;function fit(){var cw=w.clientWidth;if(!cw)return;var s=Math.min(cw/1360,1);f.style.width='1360px';f.style.height=H+'px';f.style.transform='scale('+s+')';w.style.height=(H*s)+'px';}window.addEventListener('message',function(e){var d=e.data||{};if(d.type==='gaincome-demo-height'&&d.height>0){H=d.height;fit();}});fit();window.addEventListener('resize',fit);})();</script>
     <p class="demo-note" data-i18n="demo_note">畫面為示意，數字皆為測試資料。</p>
   </section>
   <section class="case" id="ai">
