@@ -71,7 +71,7 @@ body.embed .foot{display:none}
 
 
 /* ---------- scenario bar ---------- */
-.scn-bar{position:sticky;top:12px;z-index:20;max-width:1200px;margin:16px auto 0;padding:12px 20px;background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.scn-bar{position:sticky;top:0;z-index:20;max-width:1200px;margin:16px auto 0;padding:12px 20px;background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .scn-bar .top-actions{margin-left:auto}
 
 /* ---------- IA sidebar ---------- */
@@ -103,7 +103,7 @@ body.embed .foot{display:none}
 
 /* ---------- shell ---------- */
 .shell{max-width:1200px;margin:0 auto;padding:24px;display:grid;grid-template-columns:248px 1fr;gap:24px;align-items:start}
-.side{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;position:sticky;top:72px;max-height:calc(100vh - 100px);overflow-y:auto}
 .clinic{font-weight:700;font-size:17px}
 .clinic span{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
 .side nav{margin-top:18px;display:flex;flex-direction:column;gap:2px}
@@ -204,6 +204,21 @@ tr:last-child td{border-bottom:0}
 .fine{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
 
 .foot{max-width:1200px;margin:0 auto;padding:8px 24px 32px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* ---------- S1 step panel (page view) ---------- */
+.scn-step{margin-top:16px;background:var(--l50);border:1px solid var(--l200);border-radius:16px;padding:16px 20px}
+.scn-step[hidden]{display:none}
+.scn-step .k{font-size:13px;font-weight:700;color:var(--l800);letter-spacing:.06em}
+.scn-step h3{font-size:18px;margin-top:2px}
+.scn-step p{font-size:14px;color:var(--ink-2);margin-top:4px}
+.scn-step .btn{margin-top:12px}
+/* ---------- S1 guided mode: lock sidebar + non-flow buttons ---------- */
+body.s1-locked #iaNav a,body.s1-locked #iaNav .mod-h{pointer-events:none;opacity:.45}
+body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.45}
+/* ---------- signature box (F5 modal) ---------- */
+.sign-box{margin-top:10px;border:1.5px dashed var(--l300);border-radius:12px;padding:14px 16px;text-align:center;display:none}
+.sign-box.show{display:block}
+.sign-box .sig{font-size:24px;font-weight:700;color:var(--l800)}
+.sign-box small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 @media(max-width:860px){
   .shell{grid-template-columns:1fr}
   .side{position:static}
@@ -230,7 +245,7 @@ tr:last-child td{border-bottom:0}
     <button class="scn-tab" type="button" data-scn="3">三、矯正分期</button>
   </div>
   <div class="top-actions">
-    <span id="stepHint"><b>步驟 1 / 3</b>：點「新增療程」</span>
+    <span id="stepHint"><b>步驟 1 / 3</b>：在看診畫面開耗材單</span>
     <button id="resetBtn" class="btn ghost" type="button">重新操作</button>
   </div>
 </div>
@@ -277,7 +292,7 @@ tr:last-child td{border-bottom:0}
           <a href="#" data-page="E1"><span class="code">E1</span> 醫師門診表</a>
           <a href="#" data-page="E2"><span class="code">E2</span> 門診異動</a>
           <a href="#" data-page="E3"><span class="code">E3</span> 休診日曆</a>
-          <a href="#" data-page="E4"><span class="code">E4</span> 員工排班與出勤<span class="ph-tag">Phase 1</span></a>
+          <a href="#" data-page="E4"><span class="code">E4</span> 員工排班與出勤</a>
         </div>
       </div>
       <div class="mod">
@@ -310,15 +325,15 @@ tr:last-child td{border-bottom:0}
       <div class="mod">
         <button class="mod-h" type="button"><span class="code">I</span> 拆帳薪資 <span class="chev">▾</span></button>
         <div class="mod-pages" hidden>
-          <a href="#" data-page="I1"><span class="code">I1</span> 醫師拆帳<span class="ph-tag">Phase 1</span></a>
-          <a href="#" data-page="I2"><span class="code">I2</span> 薪資<span class="ph-tag">Phase 1</span></a>
+          <a href="#" data-page="I1"><span class="code">I1</span> 醫師拆帳</a>
+          <a href="#" data-page="I2"><span class="code">I2</span> 薪資</a>
         </div>
       </div>
       <div class="mod">
         <button class="mod-h" type="button"><span class="code">J</span> 營運報表 <span class="chev">▾</span></button>
         <div class="mod-pages" hidden>
-          <a href="#" data-page="J1"><span class="code">J1</span> 日報與月報<span class="ph-tag">Phase 2</span></a>
-          <a href="#" data-page="J2"><span class="code">J2</span> 掛號數據<span class="ph-tag">Phase 2</span></a>
+          <a href="#" data-page="J1"><span class="code">J1</span> 日報與月報</a>
+          <a href="#" data-page="J2"><span class="code">J2</span> 掛號數據</a>
         </div>
       </div>
     </nav>
@@ -332,10 +347,10 @@ tr:last-child td{border-bottom:0}
         <h1>早安，林院長<span class="date">11 月 26 日（三）</span></h1>
         <p class="sub">今天的診所，一個畫面看完。</p>
       </div>
-      <button id="newBtn" class="btn primary pulse" type="button">+ 新增療程</button>
+      <button id="newBtn" class="btn primary pulse" type="button">前往看診畫面</button>
     </div>
 
-    <div class="demo-note" id="demoNote"><b>模擬操作：</b>點「新增療程」，跟著走一次植牙療程 — 療程 → 掃批號 → 扣庫存 → 拆帳，數字會自己跟著走。畫面為示意，數字皆為測試資料。</div>
+    <div class="demo-note" id="demoNote"><b>模擬操作：</b>跟著走一次植牙療程 — 看診開耗材單 → 領料簽名 → 月結拆帳，數字會自己跟著走。畫面為示意，數字皆為測試資料。</div>
 
     <div class="done-banner" id="doneBanner" hidden>
       <div><p id="doneTitle"></p><small id="doneSub"></small></div>
@@ -381,6 +396,13 @@ tr:last-child td{border-bottom:0}
           <div class="row"><span>第 1 期（已收）</span><span class="amt">30,000</span></div>
           <div class="row"><span>第 2–4 期（預收，已綁定計畫）</span><span class="amt">90,000</span></div>
           <div class="row total"><span>計畫總額</span><span class="amt">120,000</span></div>
+        </div>
+        <div class="bill" id="slipCard" hidden>
+          <div class="bill-h"><b>耗材單 #1 · 王小明<span class="new-tag">剛建立</span></b><span>11/26 10:42</span></div>
+          <div class="row"><span>人工植牙（單顆）· 陳柏宇醫師</span></div>
+          <div class="row"><span>植體 · 批號 LT261-0457</span><span class="amt">1 盒</span></div>
+          <div class="row"><span>骨粉 0.5g</span><span class="amt">1 包</span></div>
+          <div class="row total"><span id="slipStatus">待領料</span><span class="amt">醫師端不顯示價格</span></div>
         </div>
         <div class="bill" id="newBill" hidden>
           <div class="bill-h"><b>#37 人工植牙（單顆）<span class="new-tag">剛建立</span></b><span>11/26 10:42</span></div>
@@ -442,53 +464,108 @@ tr:last-child td{border-bottom:0}
         <h1 id="pvTitle"></h1>
         <p class="pv-desc" id="pvDesc"></p>
         <div class="pv-try" id="pvTry"></div>
+        <div class="scn-step" id="scnStep" hidden>
+          <div class="k" id="scnStepK">步驟 1 / 3</div>
+          <h3 id="scnStepT">開耗材單</h3>
+          <p id="scnStepD"></p>
+          <button id="scnStepBtn" class="btn primary pulse" type="button">開耗材單</button>
+        </div>
         <ul class="pv-funcs" id="pvFuncs"></ul>
       </div>
     </div>
   </main>
 </div>
 
-<div class="modal-backdrop" id="modal" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <h2 id="modalTitle">新增療程</h2>
-    <p class="msub">療程做完就建立，庫存、拆帳、薪資跟著走。</p>
-    <form id="txForm">
+<div class="modal-backdrop" id="modalS1a" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalS1aTitle">
+    <h2 id="modalS1aTitle">開耗材單</h2>
+    <p class="msub">手術時點選耗材送出，助理依單到耗材領料。醫師端不顯示價格。</p>
+    <form id="slipForm">
       <div class="field">
-        <label for="fPatient">病患 <span class="req">*</span></label>
-        <select id="fPatient"><option>王小明</option><option>李○華</option><option>陳小婷</option></select>
+        <label for="fPatient1">病患 <span class="req">*</span></label>
+        <select id="fPatient1"><option>王小明</option><option>李○華</option><option>陳小婷</option></select>
       </div>
       <div class="field">
-        <label for="fTx">療程 <span class="req">*</span></label>
-        <select id="fTx"><option>人工植牙（單顆）</option><option>根管治療</option><option>洗牙</option></select>
+        <label for="fTx1">療程 <span class="req">*</span></label>
+        <select id="fTx1"><option>人工植牙（單顆）</option><option>補骨</option><option>洗牙</option></select>
       </div>
       <div class="field">
-        <label for="fDoc">醫師 <span class="req">*</span></label>
-        <select id="fDoc"><option>陳柏宇</option><option>許雅婷</option><option>周子豪</option></select>
+        <label for="fDoc1">手術醫師 <span class="req">*</span></label>
+        <select id="fDoc1"><option>陳柏宇</option><option>許雅婷</option><option>周子豪</option></select>
       </div>
       <div class="field">
-        <label>材料 — 植體 <span class="req">*</span></label>
-        <div class="batch-row">
-          <input id="fBatch" type="text" readonly placeholder="點右邊掃描批號" aria-label="植體批號">
-          <button id="scanBtn" class="btn primary" type="button">掃描批號</button>
+        <label for="fAsst1">跟刀助理 <span class="req">*</span></label>
+        <select id="fAsst1"><option>許佳玲</option><option>林○志</option></select>
+      </div>
+      <div class="field">
+        <label>耗材 <span class="req">*</span></label>
+        <div class="mini-bill">
+          <div class="row"><span>植體 · 批號 LT261-0457</span><span class="amt">1 盒</span></div>
+          <div class="row"><span>骨粉 0.5g</span><span class="amt">1 包</span></div>
+          <div class="row total"><span>耗材單 #1</span><span class="amt">不夠再送第二張</span></div>
         </div>
-        <div class="scan-ok" id="scanOk">✓ 已掃描批號 LT261-0457，庫存會自動扣 1 盒</div>
-      </div>
-      <div class="field">
-        <label>材料 — 骨粉 0.5g</label>
-        <input type="text" value="骨粉 0.5g · −3,200" readonly>
-      </div>
-      <div class="mini-bill">
-        <div class="row"><span>療程收入</span><span class="amt">85,000</span></div>
-        <div class="row"><span>植體</span><span class="amt">−18,000</span></div>
-        <div class="row"><span>骨粉 0.5g</span><span class="amt">−3,200</span></div>
-        <div class="row"><span>醫師拆帳 30%（扣材料後）</span><span class="amt">−19,140</span></div>
-        <div class="row total"><span>診所留下</span><span class="amt">44,660</span></div>
+        <p class="fine" style="text-align:left;margin-top:8px">每張耗材單記送出時間；不夠再送第二張。</p>
       </div>
       <div class="modal-actions">
-        <button id="cancelBtn" class="btn ghost" type="button">取消</button>
-        <button id="confirmBtn" class="btn primary" type="submit" disabled>確認建立</button>
+        <button id="cancelSlipBtn" class="btn ghost" type="button">取消</button>
+        <button id="confirmSlipBtn" class="btn primary" type="submit">送出耗材單</button>
       </div>
-      <p class="fine">先掃描批號，才能確認建立。</p>
+      <p class="fine">送出後，助理依單到「耗材領料」領取。</p>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalS1b" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalS1bTitle">
+    <h2 id="modalS1bTitle">依單領料並簽名</h2>
+    <p class="msub">依耗材單 #1 領取材料，領受人簽名確認。領料後庫存自動扣除。</p>
+    <form id="pickForm">
+      <div class="field">
+        <label>耗材單 #1 · 王小明 · 人工植牙（單顆）</label>
+        <div class="mini-bill">
+          <div class="row"><span>植體 · 批號 LT261-0457</span><span class="amt">1 盒</span></div>
+          <div class="row"><span>骨粉 0.5g</span><span class="amt">1 包</span></div>
+          <div class="row total"><span>開單</span><span class="amt">陳柏宇醫師 · 10:42</span></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>領受人簽名 <span class="req">*</span></label>
+        <button id="signBtn1" class="btn primary" type="button">簽名</button>
+        <div class="sign-box" id="signBox1">
+          <div class="sig">許佳玲</div>
+          <small>✓ 已簽名 · 11/26 10:47 · 牙助</small>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelPickBtn" class="btn ghost" type="button">取消</button>
+        <button id="confirmPickBtn" class="btn primary" type="submit" disabled>確認領料</button>
+      </div>
+      <p class="fine">先簽名，才能確認領料。</p>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalS1c" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalS1cTitle">
+    <h2 id="modalS1cTitle">月結拆帳</h2>
+    <p class="msub">確認本月醫師拆帳（自費分潤先扣耗材成本），送出後流入 12 月薪資。</p>
+    <form id="splitForm">
+      <div class="field">
+        <label>陳柏宇 · 11 月拆帳試算</label>
+        <div class="mini-bill">
+          <div class="row"><span>自費認列（王小明 · 人工植牙）</span><span class="amt">85,000</span></div>
+          <div class="row"><span>耗材成本（植體、骨粉）</span><span class="amt">−21,200</span></div>
+          <div class="row"><span>分潤基礎</span><span class="amt">63,800</span></div>
+          <div class="row"><span>抽成 30%</span><span class="amt">19,140</span></div>
+          <div class="row total"><span>本月拆帳（送出後）</span><span class="amt">305,340</span></div>
+        </div>
+        <p class="fine" style="text-align:left;margin-top:8px">拆帳規則：扣材料後 30%，健保和自費分開算。送出後流入 12 月薪資（I2）。</p>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelSplitBtn" class="btn ghost" type="button">取消</button>
+        <button id="confirmSplitBtn" class="btn primary" type="submit">送出本月拆帳</button>
+      </div>
+      <p class="fine">送出後，拆帳流入薪資，本月數字定案。</p>
     </form>
   </div>
 </div>
@@ -593,9 +670,9 @@ tr:last-child td{border-bottom:0}
 
   // ---- scenarios ----
   var SCN = {
-    1: { name:'一、植牙', btn:'+ 新增療程', doneLabel:'已建立 #37', modal:'modal', primary:'C3',
-      note:'<b>模擬操作：</b>點「新增療程」，跟著走一次植牙療程 — 療程 → 掃批號 → 扣庫存 → 拆帳，數字會自己跟著走。畫面為示意，數字皆為測試資料。',
-      h1:'<b>步驟 1 / 3</b>：點「新增療程」', h2:'<b>步驟 2 / 3</b>：掃描植體批號', done:false },
+    1: { name:'一、植牙', btn:'前往看診畫面', doneLabel:'已完成 ✓', modal:'modalS1a', primary:'C2',
+      note:'<b>模擬操作：</b>跟著走一次植牙療程 — 看診開耗材單 → 領料簽名 → 月結拆帳，數字會自己跟著走。畫面為示意，數字皆為測試資料。',
+      h1:'<b>步驟 1 / 3</b>：在看診畫面開耗材單', h2:'<b>步驟 1 / 3</b>：在看診畫面開耗材單', done:false },
     2: { name:'二、排班與薪資', btn:'+ 請假申請', doneLabel:'已送出 ✓', modal:'modal2', primary:'E4',
       note:'<b>模擬操作：</b>點「請假申請」，跟著走一次排班請假 — 請假在系統內申請，班表、出勤、薪資一次連動。畫面為示意，數字皆為測試資料。',
       h1:'<b>步驟 1 / 3</b>：點「請假申請」', h2:'<b>步驟 2 / 3</b>：檢查班表有沒有衝突', done:false },
@@ -629,15 +706,69 @@ tr:last-child td{border-bottom:0}
     }
     highlightIAPage('ov');
     markScnPage(sc.primary);
+    updateS1Lock();
     postHeight();
   }
+  // ---- scenario 1: guided 3-step flow (C2 -> F5 -> I1) ----
+  var curPage = 'ov';
+  var s1Step = 1;
+  var S1_STEPS = {
+    1: {page:'C2', go:'前往看診畫面', act:'開耗材單',
+        hint:'<b>步驟 1 / 3</b>：在看診畫面開耗材單',
+        title:'開耗材單', desc:'陳柏宇醫師看診時，點選這次手術要用的耗材，送出耗材單。醫師端不顯示價格。'},
+    2: {page:'F5', go:'前往耗材領料', act:'依單領料並簽名',
+        hint:'<b>步驟 2 / 3</b>：依耗材單領料並簽名',
+        title:'依單領料並簽名', desc:'許佳玲牙助依耗材單領取材料，簽名確認。領料後庫存自動扣除，耗材追到醫師。'},
+    3: {page:'I1', go:'前往醫師拆帳', act:'月結拆帳',
+        hint:'<b>步驟 3 / 3</b>：送出本月拆帳',
+        title:'月結拆帳', desc:'管理者確認本月醫師拆帳（自費分潤先扣耗材成本），送出後流入 12 月薪資。'},
+  };
+  function updateS1Lock(){
+    document.body.classList.toggle('s1-locked', cur === 1 && !SCN[1].done);
+  }
+  function renderScnStep(){
+    var panel = $('scnStep');
+    var st = S1_STEPS[s1Step];
+    var on = (cur === 1 && !SCN[1].done && curPage === st.page);
+    panel.hidden = !on;
+    $('pvTry').style.display = on ? 'none' : '';
+    if (!on) return;
+    var pg = iaFind(st.page);
+    $('scnStepK').textContent = '步驟 ' + s1Step + ' / 3 · ' + st.page + ' ' + (pg ? pg.page.name : '');
+    $('scnStepT').textContent = st.title;
+    $('scnStepD').textContent = st.desc;
+    var b = $('scnStepBtn');
+    b.textContent = st.act;
+    b.classList.add('pulse');
+    setHint(st.hint);
+  }
+  function setS1Step(n){
+    s1Step = n;
+    var st = S1_STEPS[n];
+    SCN[1].h1 = st.hint;
+    SCN[1].h2 = st.hint;
+    SCN[1].btn = st.go;
+    markScnPage(st.page);
+    if (cur === 1 && !SCN[1].done) {
+      newBtn.textContent = st.go;
+      newBtn.classList.add('pulse');
+      setHint(st.hint);
+    }
+    renderScnStep();
+    updateS1Lock();
+  }
   tabs.forEach(function(t){
-    t.addEventListener('click', function(){ showOverview(); setScenario(+t.getAttribute('data-scn')); });
+    t.addEventListener('click', function(){
+      var n = +t.getAttribute('data-scn');
+      setScenario(n);
+      if (n === 1 && !SCN[1].done) { showPage(S1_STEPS[s1Step].page); }
+      else { showOverview(); }
+    });
   });
   // ---- IA (sidebar + page views) ----
-  var IA_DATA = [{"code": "A", "name": "預約掛號", "desc": "從預約到病患進診間", "pages": [{"code": "A1", "name": "預約行事曆", "desc": "", "funcs": [{"n": "櫃台代約、預約行事曆（依醫師、診間、時段，顯示剩餘名額）", "t": "", "note": ""}, {"n": "預約備註", "t": "", "note": ""}, {"n": "初診／複診辨識", "t": "", "note": ""}, {"n": "線上預約（網站、LINE）⚠ 訪談有疑慮", "t": "", "note": "注意！訪談時談到：期望不開放病患自行 LINE 預約療程。除非系統能由醫師看診後設定下次療程所需時長（如 3 小時），病患只看到符合時長的可預約空檔。｜後台接收病患從網站、LINE 送進來的預約，顯示在預約行事曆。病患端的操作介面不在這張後台 IA，見下方「病患端操作」。"}, {"n": "預約提醒（LINE、簡訊，可一鍵確認或取消）", "t": "", "note": ""}, {"n": "療程／定期回診一次預約多診", "t": "p1", "note": ""}]}, {"code": "A2", "name": "掛號與報到", "desc": "掛號與報到看板：今天的預約與現場病患在同一頁，依狀態排列（未到、已報到、候診、看診中、已完成）。插健保卡會在看板上找到這位病患並完成報到，也可以開啟病患主頁（B1-5）。原本的「候診叫號」併入這一頁。", "funcs": [{"n": "報到：插健保卡或查預約，預約與現場併同一佇列", "t": "", "note": "有今天的預約：直接帶入。沒有預約（現場掛號）：選今天的醫師與診間，只列還有名額的時段；現場掛號寫進與 A1 同一份名額。沒帶健保卡時，在看板上查預約或病患。"}, {"n": "讀卡（實體、虛擬健保卡）", "t": "", "note": "插健保卡後自動讀卡，在看板上帶出這位病患；查無資料時進入「新增病患」（B1）。"}, {"n": "取得就醫序號", "t": "", "note": "報到時由系統透過健保卡取得本次就醫序號。"}, {"n": "候診佇列與叫號（插號、過號）", "t": "", "note": ""}, {"n": "手機查看診進度", "t": "p1", "note": "病患用手機看目前叫到幾號；後台的叫號進度同步過去。"}]}]}, {"code": "B", "name": "病患管理", "desc": "病患主檔與單一病患的總覽", "pages": [{"code": "B1", "name": "病患資料", "desc": "進入病患資料後，會看到所有病患資訊，可篩選查詢。櫃台若要「新增病患」，按鈕先選初診或複診，再填寫歸檔；病患填好的初診資料自動進列表並標示初診；點列表上的病患開啟病患主頁。報到在 A2 掛號與報到。", "funcs": [{"n": "病患列表、篩選查詢", "t": "bl", "note": "進入病患資料的預設畫面。故事地圖與功能清單都還沒有這張卡片，需要補上"}, {"n": "病患基本資料建檔（先做必要欄位）", "t": "", "note": "櫃檯點「新增病患」填寫建檔。MVP 先做必要欄位（姓名、身分證、生日、手機等），建檔後在病患主頁按「編輯資料」修改。"}, {"n": "初診／複診辨識", "t": "", "note": "按「新增病患」後第一步先選初診或複診。結果顯示在列表與病患主頁的標籤。線上預約的辨識見 A1 預約行事曆。"}, {"n": "填寫初診資料", "t": "", "note": "櫃台在列表上看到病患自行填寫的初診資料（已標示初診）"}, {"n": "身分別與部分負擔優待（低收、榮民、員工等）", "t": "", "note": "顯示在病患主頁的基本資料；批價時自動套用部分負擔優待（D1）。"}, {"n": "過敏史、病史、用藥紀錄，重要警示全系統顯示", "t": "", "note": "病患主頁的「過敏、病史、用藥」區塊。醫師看診前、牙助帶病患入座時確認。有過敏或重要警示時，預約、報到、病歷、處方畫面都要看得到提醒。"}, {"n": "電子病歷查詢", "t": "", "note": "病患主頁顯示最近就診摘要，點選進入 C2 看診畫面查看完整內容（唯讀，本次病歷在 C2 撰寫）。只有醫師、牙助能看；櫃台行政沒有電子病歷權限，故事地圖上櫃台的「病患電子病例（不包含牙位圖）」建議移除。"}, {"n": "治療計畫與同意書 → 診療作業 › 治療計畫與同意書", "t": "ref", "note": "病患主頁顯示進行中的療程摘要，點進 C3 會直接帶入這位病患；櫃台在 C3 說明報價、處理自費同意書簽署，收款在 D1。"}, {"n": "診斷證明書、收據建立", "t": "", "note": "診斷證明書由醫師開立內容；櫃台只能列印、蓋章、交給病患，看不到病歷內容。收據由 D1 批價收費開立。原本在 C 的「簽章與文件」。"}, {"n": "就診時間軸 → 診療作業 › 看診畫面", "t": "ref", "note": "時間軸本體在 C2 看診畫面；病患主頁只放捷徑。"}, {"n": "療程與付款未完成提示", "t": "iv", "note": "病患一出現（A2 插卡報到、開啟病患主頁）就主動提醒「療程或付款尚未完成」。受訪者靠記憶發現久未回診的病人，曾追回十幾萬欠款。資料來自 D3 未完成療程。"}, {"n": "初診資料（平板、手機、LINE 先填）", "t": "p1", "note": "病患在平板、手機或 LINE 先填好初診資料，進到病患列表。"}]}, {"code": "B2", "name": "病患標籤", "desc": "", "funcs": [{"n": "病患標籤與分群", "t": "", "note": "設定病患標籤（例如員工、員工親友）與分群，標籤會顯示在病患列表與病患主頁。故事地圖上目前只有管理者有這張卡片。"}]}]}, {"code": "C", "name": "診療作業", "desc": "看診、療程、簽章；醫師、牙助為主，C3 櫃台也會用", "pages": [{"code": "C1", "name": "今日門診", "desc": "點候診病患，開啟病患主頁（B1-5）。櫃台插卡會先在 A2 掛號與報到看板完成報到；從看板點病患開的也是同一個病患主頁。", "funcs": [{"n": "查看今日門診 → 醫師門診表", "t": "ref", "note": ""}, {"n": "候診佇列 → 預約掛號 › 掛號與報到", "t": "ref", "note": ""}]}, {"code": "C2", "name": "看診畫面", "desc": "醫師看診時停留在這一頁：病歷與處方在同一個畫面，側欄是就診時間軸、搜尋與影像。從 C1 今日門診點病患進入。原本的「病歷」與「處方」兩頁已合併。", "funcs": [{"n": "主訴、ICD-10 診斷碼查詢", "t": "", "note": ""}, {"n": "主副診斷與慢性病標記", "t": "", "note": ""}, {"n": "處置紀錄", "t": "", "note": ""}, {"n": "牙位圖（FDI，可點選每顆牙）", "t": "req", "note": "牙科健保申報需要牙位，處置也是先點牙位再輸入。地圖上仍在「未分類」。"}, {"n": "SOAP 結構化病歷", "t": "bl", "note": ""}, {"n": "組套與片語一鍵帶入", "t": "p2", "note": ""}, {"n": "病歷修改軌跡", "t": "req", "note": "法規要求：電子病歷要能追溯誰改過、改了什麼。打開這份病歷就看得到修改紀錄；全系統查詢在 H3 操作稽核紀錄。原本在 C4，地圖上仍在「未分類」。"}, {"n": "健保雲端藥歷查詢", "t": "", "note": ""}, {"n": "處方開立（健保藥碼、自費藥、劑量、頻率、天數）", "t": "req", "note": "沒有處方開立，醫師無法開藥。功能清單標 MVP，但沒放上地圖。"}, {"n": "過敏用藥攔截", "t": "req", "note": "開處方時比對病患過敏紀錄，有衝突就攔截。功能清單標 MVP，但沒放上地圖。"}, {"n": "管制藥品處方、收支帳與申報", "t": "", "note": ""}, {"n": "就診時間軸", "t": "", "note": ""}, {"n": "全文與條件搜尋", "t": "", "note": ""}, {"n": "影像與檢驗報告附件", "t": "", "note": ""}, {"n": "治療計畫與同意書 → C3", "t": "ref", "note": ""}, {"n": "存檔並簽章 → C4 待簽章清單", "t": "ref", "note": "存檔時直接簽的病歷不會進 C4；沒簽的留到下診後在 C4 一次簽。"}, {"n": "健保規則與代碼查詢", "t": "p2", "note": ""}, {"n": "ICD-10 診斷碼查詢", "t": "p2", "note": ""}, {"n": "牙位圖生成", "t": "p2", "note": ""}, {"n": "衛教資訊生成", "t": "p2", "note": ""}, {"n": "耗材單：手術時點選耗材送出，不夠再送第二張，每張記時間", "t": "iv", "note": "醫師端不顯示價格。送出後助理依單到 F5 領料。"}, {"n": "手術紀錄：手術醫師、跟刀助理、流動助理、耗材品牌／規格／數量", "t": "iv", "note": "植牙、補骨、矯正的必要欄位（日期、病患與病歷號由看診畫面帶入）。"}]}, {"code": "C3", "name": "治療計畫與同意書", "desc": "獨立一頁，醫師、牙助、櫃台都能用：醫師決定療程；牙助準備同意書、說明術前注意事項、掃描歸檔；櫃台說明報價、分期、收訂金（D1）。頁面上方可選病患；從 C2 或 B1-5 病患主頁進來會直接帶入病患。故事地圖上這些卡片目前只標醫師，牙助與櫃台的部分要補卡片。", "funcs": [{"n": "療程規劃（植牙、矯正等跨多次療程）", "t": "", "note": ""}, {"n": "報價單（健保、自費分列）", "t": "", "note": ""}, {"n": "紙本同意書歸檔：範本庫、簽署紀錄", "t": "", "note": ""}, {"n": "自費同意書載明品項、代碼、數量、單價、金額", "t": "", "note": ""}, {"n": "電子同意書簽名（平板）", "t": "p1", "note": ""}]}, {"code": "C4", "name": "待簽章清單", "desc": "只給醫師：病歷依法由醫師本人簽章，牙助、櫃台不能代簽。列出還沒簽的病歷，下診後一次簽完（24 小時內）。診斷證明書列印已移到 B1-5 病患主頁；病歷修改軌跡已移到 C2 病歷。簽章完成後，資料進入 G1 健保上傳（demo 的做法；健保卡資料上傳有時限，簽章延遲是否影響上傳待確認）。", "funcs": [{"n": "醫師卡電子簽章（24 小時內，可先用機構憑證補簽）", "t": "", "note": ""}, {"n": "牙助代填標示：代填的病歷標「牙助代填」，醫師確認內容後再簽章", "t": "bl", "note": "故事地圖上牙助有「代填醫囑與處置紀錄」這一步，但沒有對應卡片。清單上區分醫師自己寫的與牙助代填的，代填的要醫師先檢查。"}]}]}, {"code": "D", "name": "收費結帳", "desc": "看診後批價收費，以及每天收班對帳", "pages": [{"code": "D1", "name": "批價收費", "desc": "", "funcs": [{"n": "繳款紀錄（健保費、自費、分期收款、預收款、退費作廢、欠款催收、押金退還）", "t": "", "note": ""}, {"n": "收據開立", "t": "", "note": ""}, {"n": "藥袋列印", "t": "req", "note": "批價時依處方列印藥袋交給病患。功能清單標 MVP，但沒放上地圖。"}, {"n": "健保支付標準代碼、自費價目表 → 系統設定 › 收費項目與價格", "t": "ref", "note": "批價時可唯讀查詢價格；修改由管理者在 H2 進行，避免誤改。"}]}, {"code": "D2", "name": "日結", "desc": "", "funcs": [{"n": "日結對帳", "t": "", "note": ""}, {"n": "今日未上傳提醒 → 健保申報 › 上傳狀態與補傳", "t": "iv", "note": "關帳前顯示「今日還有 N 筆未上傳」，點進 G1 處理。"}]}, {"code": "D3", "name": "未完成療程", "desc": "11/27 訪談：現用系統只能依日期查，要逐筆翻；受訪者靠記憶追回過十幾萬欠款。", "funcs": [{"n": "依治療類別篩選（矯正、植牙、假牙等），自動標示異常", "t": "iv", "note": "超過該類別的合理期限（例如假牙一年還沒做完）、太久沒回診，或收款與進度不符，會自動標成異常。"}]}]}, {"code": "E", "name": "門診排班", "desc": "決定哪些時段可以預約", "pages": [{"code": "E1", "name": "醫師門診表", "desc": "", "funcs": [{"n": "醫師門診表（星期 × 早午晚診 × 診間），自動產生可預約名額", "t": "", "note": ""}, {"n": "診間與診療椅分配", "t": "", "note": ""}]}, {"code": "E2", "name": "門診異動", "desc": "", "funcs": [{"n": "臨時停診、加診、代診，連動掛號名額", "t": "", "note": ""}, {"n": "排班連動預約（醫師休診自動關閉該時段）", "t": "", "note": ""}, {"n": "停診／代診一鍵通知（LINE）已預約病患", "t": "p2", "note": ""}]}, {"code": "E3", "name": "休診日曆", "desc": "", "funcs": [{"n": "國定假日與休診日曆", "t": "", "note": ""}, {"n": "休診公告同步 LINE", "t": "p2", "note": ""}]}, {"code": "E4", "name": "員工排班與出勤", "desc": "", "funcs": [{"n": "員工排班：班別、月班表、範本、複製上月", "t": "p1", "note": ""}, {"n": "請假、代班、換班申請與簽核", "t": "p1", "note": ""}, {"n": "特休額度、加班計費、異常出勤警示", "t": "p1", "note": ""}, {"n": "勞基法規則檢核（工時、休息間隔、七休一）", "t": "p1", "note": ""}, {"n": "醫師出勤時數統計", "t": "p1", "note": ""}]}]}, {"code": "F", "name": "庫存管理", "desc": "耗材與藥品的進、存、用", "pages": [{"code": "F1", "name": "品項主檔", "desc": "", "funcs": [{"n": "耗材主檔（品項、批號、效期）", "t": "", "note": ""}, {"n": "藥品主檔（健保碼、學名、單位換算）", "t": "", "note": ""}, {"n": "健保藥價自動更新", "t": "p1", "note": ""}, {"n": "安全庫存提醒", "t": "p2", "note": ""}, {"n": "效期提醒（30／60／90 天）、先到期先出", "t": "p2", "note": ""}, {"n": "品項分產品／規格／批號三層（品牌、尺寸、長短、容量）", "t": "iv", "note": "受訪者說現用系統品項分不夠細，新增品項要找客服，最後放棄用系統。F1 維護產品與規格；批號在進貨時建立，統一在 F2-7 維護。"}, {"n": "耗材計價規則：開封即計或依實際用量（可設定），開封剩餘標示醫師", "t": "iv", "note": "例：1.5 罐算 2 罐，剩下的寫上醫師名字留待下次用，仍要留紀錄。各診所規則不同，所以要能設定。"}]}, {"code": "F2", "name": "進貨入庫", "desc": "故事地圖上是一張「進貨入庫」卡片，11/27 訪談後拆細。流程：進貨單 → 點貨驗收（一人點數量、不看價錢）→ 核價（另一人算錢）→ 入庫。每一步記錄經手人。", "funcs": [{"n": "進貨單列表：搜尋、篩選、查看進貨紀錄", "t": "iv", "note": ""}, {"n": "新增進貨單：廠商、商品、數量", "t": "iv", "note": "價格不在這一步輸入，留到核價。訪談提到可拍送貨單由 AI 辨識帶入，可放 Phase 2。"}, {"n": "點貨驗收：掃條碼或手動選品項、實收數量、差異及異常（不顯示價格）", "t": "iv", "note": "一人依送貨單點數量，畫面不顯示價錢。沒有條碼的品項：手動搜尋選取，或列印診所自編條碼貼上，下次就能掃。"}, {"n": "核價：單價、折扣、金額與送貨單核對", "t": "iv", "note": "由點貨以外的另一人算錢；金額對不上要標註原因。"}, {"n": "入庫與成本換算：單位換算（整盒進、單顆領）、成本計算、庫存增加", "t": "iv", "note": "例：一盒 30 顆，換算單顆成本，領料時依單顆記錄。"}, {"n": "退貨管理：退貨數量、原因、退款狀態", "t": "iv", "note": "退貨原因：廠商送錯、自己多訂、品質不滿意。"}, {"n": "批號與效期：批次、有效期限、追溯", "t": "iv", "note": "批號在進貨驗收時建立，統一在這裡維護；F1 的產品／規格／批號三層、Phase 2 的效期提醒都讀這裡的資料。"}]}, {"code": "F3", "name": "盤點", "desc": "", "funcs": [{"n": "盤點", "t": "", "note": ""}]}, {"code": "F4", "name": "庫存異動", "desc": "", "funcs": [{"n": "手動異動（領用、報廢、退貨）", "t": "", "note": ""}, {"n": "處置連動自動扣庫", "t": "p1", "note": ""}, {"n": "植體批號、序號綁定病患", "t": "p1", "note": ""}]}, {"code": "F5", "name": "耗材領料", "desc": "11/27 訪談：助理依醫師送出的耗材單領取並簽名，每次分開記錄。", "funcs": [{"n": "依耗材單領料，領受人簽名", "t": "iv", "note": ""}, {"n": "領用紀錄（誰在何時領了什麼、幾個）", "t": "iv", "note": ""}, {"n": "醫師耗材使用（耗材追到醫師，作為拆帳依據）", "t": "iv", "note": "一個療程可能由 1–4 位醫師接手；資料帶到 I1 醫師拆帳。"}]}]}, {"code": "G", "name": "健保申報", "desc": "每日上傳與每月申報", "pages": [{"code": "G1", "name": "上傳狀態與補傳", "desc": "上傳本身由系統自動在背景執行（見「不是頁面、但每一頁都要支援的能力」），這一頁只處理例外。原本叫「健保卡上傳」。", "funcs": [{"n": "健保卡資料上傳", "t": "", "note": "故事地圖的 MVP 卡片。看診結束後系統自動上傳；觸發點是簽章後（demo 的做法）還是批價結帳後待確認，醫師最晚 24 小時內才簽章，可能擠壓上傳時限。"}, {"n": "今日上傳狀態：已上傳、失敗、待補傳", "t": "iv", "note": ""}, {"n": "失敗與斷網資料重新上傳", "t": "iv", "note": "斷網恢復後系統會自動補傳；仍失敗的列在這裡手動重傳。"}, {"n": "單機版（巡迴醫療）資料批次上傳", "t": "iv", "note": "外出巡迴用單機版，回診所後隔天在這裡批次上傳，避免資料插進當天掛號中間。單機版本身不在這張 IA。"}]}, {"code": "G2", "name": "申報前檢核", "desc": "", "funcs": [{"n": "健保規則申報前檢核（同時申報限制、診斷與處置對應）", "t": "", "note": ""}, {"n": "健保規則與代碼查詢（AI 助理）", "t": "p2", "note": ""}]}, {"code": "G3", "name": "每月申報", "desc": "", "funcs": [{"n": "每月費用申報", "t": "", "note": ""}]}, {"code": "G4", "name": "抽審與申復", "desc": "", "funcs": [{"n": "申報抽審、核刪申復", "t": "bl", "note": ""}]}]}, {"code": "H", "name": "系統設定", "desc": "開站設定與資安", "pages": [{"code": "H1", "name": "診所與診間", "desc": "", "funcs": [{"n": "診所資料、診間設定", "t": "", "note": ""}]}, {"code": "H2", "name": "收費項目與價格", "desc": "", "funcs": [{"n": "健保支付標準代碼、自費價目表", "t": "", "note": "健保支付標準代碼是唯讀價格：跟著健保署公告每個處置的代碼和點數，而且會定期調整。自費價目表由診所自行設定。"}]}, {"code": "H3", "name": "帳號與權限", "desc": "", "funcs": [{"n": "帳號與角色權限（醫師、牙助、櫃台）", "t": "", "note": ""}, {"n": "雙因子驗證（2FA）", "t": "", "note": "不是獨立畫面：在帳號列表設定哪些角色必須使用，並可幫員工重設。登入時的驗證可用醫事人員卡或驗證 App。"}, {"n": "操作稽核紀錄", "t": "req", "note": "全系統自動記錄誰在何時查看或修改哪位病患的資料；管理者唯讀查詢、匯出，紀錄不能修改或刪除。單一病歷的修改軌跡在 C2 病歷裡查看，這裡是全系統查詢。法規要求，地圖上仍在「未分類」。"}]}]}, {"code": "I", "name": "拆帳薪資", "desc": "醫師分潤與員工薪資", "pages": [{"code": "I1", "name": "醫師拆帳", "desc": "", "funcs": [{"n": "看診量與金額統計", "t": "p1", "note": ""}, {"n": "分潤規則設定（依醫師、依項目）", "t": "p1", "note": ""}, {"n": "自費分潤扣耗材成本", "t": "p1", "note": ""}, {"n": "核刪回沖、跨月療程認列", "t": "p1", "note": ""}]}, {"code": "I2", "name": "薪資", "desc": "", "funcs": [{"n": "薪資明細與月結", "t": "p1", "note": ""}, {"n": "員工薪資（底薪、津貼、加班費）、勞健保扣繳", "t": "p1", "note": ""}, {"n": "薪資所得（50）與執行業務所得（9A）、二代健保", "t": "p1", "note": ""}]}]}, {"code": "J", "name": "營運報表", "desc": "日報、月報與數據統計", "pages": [{"code": "J1", "name": "日報與月報", "desc": "", "funcs": [{"n": "日報、月報", "t": "p2", "note": ""}]}, {"code": "J2", "name": "掛號數據", "desc": "", "funcs": [{"n": "候診時間與掛號數據統計", "t": "p2", "note": "故事地圖上放在病患流程；後台以報表呈現。"}]}]}];
-  var PAGE_SCN = {'C2':[1],'C3':[1,3],'D1':[1,3],'D3':[3],'E4':[2],'F1':[1],'F5':[1],'I1':[1],'I2':[2]};
-  var TAG_LABEL = {'iv':'訪談新增','req':'必要，地圖待補','bl':'預留','p1':'Phase 1','p2':'Phase 2'};
+  var IA_DATA = [{"code": "A", "name": "預約掛號", "desc": "從預約到病患進診間", "pages": [{"code": "A1", "name": "預約行事曆", "desc": "", "funcs": [{"n": "櫃台代約、預約行事曆（依醫師、診間、時段，顯示剩餘名額）", "t": "", "note": ""}, {"n": "預約備註", "t": "", "note": ""}, {"n": "初診／複診辨識", "t": "", "note": ""}, {"n": "線上預約（網站、LINE）⚠ 訪談有疑慮", "t": "", "note": "注意！訪談時談到：期望不開放病患自行 LINE 預約療程。除非系統能由醫師看診後設定下次療程所需時長（如 3 小時），病患只看到符合時長的可預約空檔。｜後台接收病患從網站、LINE 送進來的預約，顯示在預約行事曆。病患端的操作介面不在這張後台 IA，見下方「病患端操作」。"}, {"n": "預約提醒（LINE、簡訊，可一鍵確認或取消）", "t": "", "note": ""}, {"n": "療程／定期回診一次預約多診", "t": "p1", "note": ""}]}, {"code": "A2", "name": "掛號與報到", "desc": "掛號與報到看板：今天的預約與現場病患在同一頁，依狀態排列（未到、已報到、候診、看診中、已完成）。插健保卡會在看板上找到這位病患並完成報到，也可以開啟病患主頁（B1-5）。原本的「候診叫號」併入這一頁。", "funcs": [{"n": "報到：插健保卡或查預約，預約與現場併同一佇列", "t": "", "note": "有今天的預約：直接帶入。沒有預約（現場掛號）：選今天的醫師與診間，只列還有名額的時段；現場掛號寫進與 A1 同一份名額。沒帶健保卡時，在看板上查預約或病患。"}, {"n": "讀卡（實體、虛擬健保卡）", "t": "", "note": "插健保卡後自動讀卡，在看板上帶出這位病患；查無資料時進入「新增病患」（B1）。"}, {"n": "取得就醫序號", "t": "", "note": "報到時由系統透過健保卡取得本次就醫序號。"}, {"n": "候診佇列與叫號（插號、過號）", "t": "", "note": ""}, {"n": "手機查看診進度", "t": "p1", "note": "病患用手機看目前叫到幾號；後台的叫號進度同步過去。"}]}]}, {"code": "B", "name": "病患管理", "desc": "病患主檔與單一病患的總覽", "pages": [{"code": "B1", "name": "病患資料", "desc": "進入病患資料後，會看到所有病患資訊，可篩選查詢。櫃台若要「新增病患」，按鈕先選初診或複診，再填寫歸檔；病患填好的初診資料自動進列表並標示初診；點列表上的病患開啟病患主頁。報到在 A2 掛號與報到。", "funcs": [{"n": "病患列表、篩選查詢", "t": "bl", "note": "進入病患資料的預設畫面。故事地圖與功能清單都還沒有這張卡片，需要補上"}, {"n": "病患基本資料建檔（先做必要欄位）", "t": "", "note": "櫃檯點「新增病患」填寫建檔。先做必要欄位（姓名、身分證、生日、手機等），建檔後在病患主頁按「編輯資料」修改。"}, {"n": "初診／複診辨識", "t": "", "note": "按「新增病患」後第一步先選初診或複診。結果顯示在列表與病患主頁的標籤。線上預約的辨識見 A1 預約行事曆。"}, {"n": "填寫初診資料", "t": "", "note": "櫃台在列表上看到病患自行填寫的初診資料（已標示初診）"}, {"n": "身分別與部分負擔優待（低收、榮民、員工等）", "t": "", "note": "顯示在病患主頁的基本資料；批價時自動套用部分負擔優待（D1）。"}, {"n": "過敏史、病史、用藥紀錄，重要警示全系統顯示", "t": "", "note": "病患主頁的「過敏、病史、用藥」區塊。醫師看診前、牙助帶病患入座時確認。有過敏或重要警示時，預約、報到、病歷、處方畫面都要看得到提醒。"}, {"n": "電子病歷查詢", "t": "", "note": "病患主頁顯示最近就診摘要，點選進入 C2 看診畫面查看完整內容（唯讀，本次病歷在 C2 撰寫）。只有醫師、牙助能看；櫃台行政沒有電子病歷權限，故事地圖上櫃台的「病患電子病例（不包含牙位圖）」建議移除。"}, {"n": "治療計畫與同意書 → 診療作業 › 治療計畫與同意書", "t": "ref", "note": "病患主頁顯示進行中的療程摘要，點進 C3 會直接帶入這位病患；櫃台在 C3 說明報價、處理自費同意書簽署，收款在 D1。"}, {"n": "診斷證明書、收據建立", "t": "", "note": "診斷證明書由醫師開立內容；櫃台只能列印、蓋章、交給病患，看不到病歷內容。收據由 D1 批價收費開立。原本在 C 的「簽章與文件」。"}, {"n": "就診時間軸 → 診療作業 › 看診畫面", "t": "ref", "note": "時間軸本體在 C2 看診畫面；病患主頁只放捷徑。"}, {"n": "療程與付款未完成提示", "t": "iv", "note": "病患一出現（A2 插卡報到、開啟病患主頁）就主動提醒「療程或付款尚未完成」。受訪者靠記憶發現久未回診的病人，曾追回十幾萬欠款。資料來自 D3 未完成療程。"}, {"n": "初診資料（平板、手機、LINE 先填）", "t": "p1", "note": "病患在平板、手機或 LINE 先填好初診資料，進到病患列表。"}]}, {"code": "B2", "name": "病患標籤", "desc": "", "funcs": [{"n": "病患標籤與分群", "t": "", "note": "設定病患標籤（例如員工、員工親友）與分群，標籤會顯示在病患列表與病患主頁。故事地圖上目前只有管理者有這張卡片。"}]}]}, {"code": "C", "name": "診療作業", "desc": "看診、療程、簽章；醫師、牙助為主，C3 櫃台也會用", "pages": [{"code": "C1", "name": "今日門診", "desc": "點候診病患，開啟病患主頁（B1-5）。櫃台插卡會先在 A2 掛號與報到看板完成報到；從看板點病患開的也是同一個病患主頁。", "funcs": [{"n": "查看今日門診 → 醫師門診表", "t": "ref", "note": ""}, {"n": "候診佇列 → 預約掛號 › 掛號與報到", "t": "ref", "note": ""}]}, {"code": "C2", "name": "看診畫面", "desc": "醫師看診時停留在這一頁：病歷與處方在同一個畫面，側欄是就診時間軸、搜尋與影像。從 C1 今日門診點病患進入。原本的「病歷」與「處方」兩頁已合併。", "funcs": [{"n": "主訴、ICD-10 診斷碼查詢", "t": "", "note": ""}, {"n": "主副診斷與慢性病標記", "t": "", "note": ""}, {"n": "處置紀錄", "t": "", "note": ""}, {"n": "牙位圖（FDI，可點選每顆牙）", "t": "req", "note": "牙科健保申報需要牙位，處置也是先點牙位再輸入。地圖上仍在「未分類」。"}, {"n": "SOAP 結構化病歷", "t": "bl", "note": ""}, {"n": "組套與片語一鍵帶入", "t": "p2", "note": ""}, {"n": "病歷修改軌跡", "t": "req", "note": "法規要求：電子病歷要能追溯誰改過、改了什麼。打開這份病歷就看得到修改紀錄；全系統查詢在 H3 操作稽核紀錄。原本在 C4，地圖上仍在「未分類」。"}, {"n": "健保雲端藥歷查詢", "t": "", "note": ""}, {"n": "處方開立（健保藥碼、自費藥、劑量、頻率、天數）", "t": "req", "note": "沒有處方開立，醫師無法開藥。功能清單有列，但沒放上地圖。"}, {"n": "過敏用藥攔截", "t": "req", "note": "開處方時比對病患過敏紀錄，有衝突就攔截。功能清單有列，但沒放上地圖。"}, {"n": "管制藥品處方、收支帳與申報", "t": "", "note": ""}, {"n": "就診時間軸", "t": "", "note": ""}, {"n": "全文與條件搜尋", "t": "", "note": ""}, {"n": "影像與檢驗報告附件", "t": "", "note": ""}, {"n": "治療計畫與同意書 → C3", "t": "ref", "note": ""}, {"n": "存檔並簽章 → C4 待簽章清單", "t": "ref", "note": "存檔時直接簽的病歷不會進 C4；沒簽的留到下診後在 C4 一次簽。"}, {"n": "健保規則與代碼查詢", "t": "p2", "note": ""}, {"n": "ICD-10 診斷碼查詢", "t": "p2", "note": ""}, {"n": "牙位圖生成", "t": "p2", "note": ""}, {"n": "衛教資訊生成", "t": "p2", "note": ""}, {"n": "耗材單：手術時點選耗材送出，不夠再送第二張，每張記時間", "t": "iv", "note": "醫師端不顯示價格。送出後助理依單到 F5 領料。"}, {"n": "手術紀錄：手術醫師、跟刀助理、流動助理、耗材品牌／規格／數量", "t": "iv", "note": "植牙、補骨、矯正的必要欄位（日期、病患與病歷號由看診畫面帶入）。"}]}, {"code": "C3", "name": "治療計畫與同意書", "desc": "獨立一頁，醫師、牙助、櫃台都能用：醫師決定療程；牙助準備同意書、說明術前注意事項、掃描歸檔；櫃台說明報價、分期、收訂金（D1）。頁面上方可選病患；從 C2 或 B1-5 病患主頁進來會直接帶入病患。故事地圖上這些卡片目前只標醫師，牙助與櫃台的部分要補卡片。", "funcs": [{"n": "療程規劃（植牙、矯正等跨多次療程）", "t": "", "note": ""}, {"n": "報價單（健保、自費分列）", "t": "", "note": ""}, {"n": "紙本同意書歸檔：範本庫、簽署紀錄", "t": "", "note": ""}, {"n": "自費同意書載明品項、代碼、數量、單價、金額", "t": "", "note": ""}, {"n": "電子同意書簽名（平板）", "t": "p1", "note": ""}]}, {"code": "C4", "name": "待簽章清單", "desc": "只給醫師：病歷依法由醫師本人簽章，牙助、櫃台不能代簽。列出還沒簽的病歷，下診後一次簽完（24 小時內）。診斷證明書列印已移到 B1-5 病患主頁；病歷修改軌跡已移到 C2 病歷。簽章完成後，資料進入 G1 健保上傳（demo 的做法；健保卡資料上傳有時限，簽章延遲是否影響上傳待確認）。", "funcs": [{"n": "醫師卡電子簽章（24 小時內，可先用機構憑證補簽）", "t": "", "note": ""}, {"n": "牙助代填標示：代填的病歷標「牙助代填」，醫師確認內容後再簽章", "t": "bl", "note": "故事地圖上牙助有「代填醫囑與處置紀錄」這一步，但沒有對應卡片。清單上區分醫師自己寫的與牙助代填的，代填的要醫師先檢查。"}]}]}, {"code": "D", "name": "收費結帳", "desc": "看診後批價收費，以及每天收班對帳", "pages": [{"code": "D1", "name": "批價收費", "desc": "", "funcs": [{"n": "繳款紀錄（健保費、自費、分期收款、預收款、退費作廢、欠款催收、押金退還）", "t": "", "note": ""}, {"n": "收據開立", "t": "", "note": ""}, {"n": "藥袋列印", "t": "req", "note": "批價時依處方列印藥袋交給病患。功能清單有列，但沒放上地圖。"}, {"n": "健保支付標準代碼、自費價目表 → 系統設定 › 收費項目與價格", "t": "ref", "note": "批價時可唯讀查詢價格；修改由管理者在 H2 進行，避免誤改。"}]}, {"code": "D2", "name": "日結", "desc": "", "funcs": [{"n": "日結對帳", "t": "", "note": ""}, {"n": "今日未上傳提醒 → 健保申報 › 上傳狀態與補傳", "t": "iv", "note": "關帳前顯示「今日還有 N 筆未上傳」，點進 G1 處理。"}]}, {"code": "D3", "name": "未完成療程", "desc": "11/27 訪談：現用系統只能依日期查，要逐筆翻；受訪者靠記憶追回過十幾萬欠款。", "funcs": [{"n": "依治療類別篩選（矯正、植牙、假牙等），自動標示異常", "t": "iv", "note": "超過該類別的合理期限（例如假牙一年還沒做完）、太久沒回診，或收款與進度不符，會自動標成異常。"}]}]}, {"code": "E", "name": "門診排班", "desc": "決定哪些時段可以預約", "pages": [{"code": "E1", "name": "醫師門診表", "desc": "", "funcs": [{"n": "醫師門診表（星期 × 早午晚診 × 診間），自動產生可預約名額", "t": "", "note": ""}, {"n": "診間與診療椅分配", "t": "", "note": ""}]}, {"code": "E2", "name": "門診異動", "desc": "", "funcs": [{"n": "臨時停診、加診、代診，連動掛號名額", "t": "", "note": ""}, {"n": "排班連動預約（醫師休診自動關閉該時段）", "t": "", "note": ""}, {"n": "停診／代診一鍵通知（LINE）已預約病患", "t": "p2", "note": ""}]}, {"code": "E3", "name": "休診日曆", "desc": "", "funcs": [{"n": "國定假日與休診日曆", "t": "", "note": ""}, {"n": "休診公告同步 LINE", "t": "p2", "note": ""}]}, {"code": "E4", "name": "員工排班與出勤", "desc": "", "funcs": [{"n": "員工排班：班別、月班表、範本、複製上月", "t": "p1", "note": ""}, {"n": "請假、代班、換班申請與簽核", "t": "p1", "note": ""}, {"n": "特休額度、加班計費、異常出勤警示", "t": "p1", "note": ""}, {"n": "勞基法規則檢核（工時、休息間隔、七休一）", "t": "p1", "note": ""}, {"n": "醫師出勤時數統計", "t": "p1", "note": ""}]}]}, {"code": "F", "name": "庫存管理", "desc": "耗材與藥品的進、存、用", "pages": [{"code": "F1", "name": "品項主檔", "desc": "", "funcs": [{"n": "耗材主檔（品項、批號、效期）", "t": "", "note": ""}, {"n": "藥品主檔（健保碼、學名、單位換算）", "t": "", "note": ""}, {"n": "健保藥價自動更新", "t": "p1", "note": ""}, {"n": "安全庫存提醒", "t": "p2", "note": ""}, {"n": "效期提醒（30／60／90 天）、先到期先出", "t": "p2", "note": ""}, {"n": "品項分產品／規格／批號三層（品牌、尺寸、長短、容量）", "t": "iv", "note": "受訪者說現用系統品項分不夠細，新增品項要找客服，最後放棄用系統。F1 維護產品與規格；批號在進貨時建立，統一在 F2-7 維護。"}, {"n": "耗材計價規則：開封即計或依實際用量（可設定），開封剩餘標示醫師", "t": "iv", "note": "例：1.5 罐算 2 罐，剩下的寫上醫師名字留待下次用，仍要留紀錄。各診所規則不同，所以要能設定。"}]}, {"code": "F2", "name": "進貨入庫", "desc": "故事地圖上是一張「進貨入庫」卡片，11/27 訪談後拆細。流程：進貨單 → 點貨驗收（一人點數量、不看價錢）→ 核價（另一人算錢）→ 入庫。每一步記錄經手人。", "funcs": [{"n": "進貨單列表：搜尋、篩選、查看進貨紀錄", "t": "iv", "note": ""}, {"n": "新增進貨單：廠商、商品、數量", "t": "iv", "note": "價格不在這一步輸入，留到核價。訪談提到可拍送貨單由 AI 辨識帶入。"}, {"n": "點貨驗收：掃條碼或手動選品項、實收數量、差異及異常（不顯示價格）", "t": "iv", "note": "一人依送貨單點數量，畫面不顯示價錢。沒有條碼的品項：手動搜尋選取，或列印診所自編條碼貼上，下次就能掃。"}, {"n": "核價：單價、折扣、金額與送貨單核對", "t": "iv", "note": "由點貨以外的另一人算錢；金額對不上要標註原因。"}, {"n": "入庫與成本換算：單位換算（整盒進、單顆領）、成本計算、庫存增加", "t": "iv", "note": "例：一盒 30 顆，換算單顆成本，領料時依單顆記錄。"}, {"n": "退貨管理：退貨數量、原因、退款狀態", "t": "iv", "note": "退貨原因：廠商送錯、自己多訂、品質不滿意。"}, {"n": "批號與效期：批次、有效期限、追溯", "t": "iv", "note": "批號在進貨驗收時建立，統一在這裡維護；F1 的產品／規格／批號三層、效期提醒都讀這裡的資料。"}]}, {"code": "F3", "name": "盤點", "desc": "", "funcs": [{"n": "盤點", "t": "", "note": ""}]}, {"code": "F4", "name": "庫存異動", "desc": "", "funcs": [{"n": "手動異動（領用、報廢、退貨）", "t": "", "note": ""}, {"n": "處置連動自動扣庫", "t": "p1", "note": ""}, {"n": "植體批號、序號綁定病患", "t": "p1", "note": ""}]}, {"code": "F5", "name": "耗材領料", "desc": "11/27 訪談：助理依醫師送出的耗材單領取並簽名，每次分開記錄。", "funcs": [{"n": "依耗材單領料，領受人簽名", "t": "iv", "note": ""}, {"n": "領用紀錄（誰在何時領了什麼、幾個）", "t": "iv", "note": ""}, {"n": "醫師耗材使用（耗材追到醫師，作為拆帳依據）", "t": "iv", "note": "一個療程可能由 1–4 位醫師接手；資料帶到 I1 醫師拆帳。"}]}]}, {"code": "G", "name": "健保申報", "desc": "每日上傳與每月申報", "pages": [{"code": "G1", "name": "上傳狀態與補傳", "desc": "上傳本身由系統自動在背景執行（見「不是頁面、但每一頁都要支援的能力」），這一頁只處理例外。原本叫「健保卡上傳」。", "funcs": [{"n": "健保卡資料上傳", "t": "", "note": "故事地圖的卡片。看診結束後系統自動上傳；觸發點是簽章後（demo 的做法）還是批價結帳後待確認，醫師最晚 24 小時內才簽章，可能擠壓上傳時限。"}, {"n": "今日上傳狀態：已上傳、失敗、待補傳", "t": "iv", "note": ""}, {"n": "失敗與斷網資料重新上傳", "t": "iv", "note": "斷網恢復後系統會自動補傳；仍失敗的列在這裡手動重傳。"}, {"n": "單機版（巡迴醫療）資料批次上傳", "t": "iv", "note": "外出巡迴用單機版，回診所後隔天在這裡批次上傳，避免資料插進當天掛號中間。單機版本身不在這張 IA。"}]}, {"code": "G2", "name": "申報前檢核", "desc": "", "funcs": [{"n": "健保規則申報前檢核（同時申報限制、診斷與處置對應）", "t": "", "note": ""}, {"n": "健保規則與代碼查詢（AI 助理）", "t": "p2", "note": ""}]}, {"code": "G3", "name": "每月申報", "desc": "", "funcs": [{"n": "每月費用申報", "t": "", "note": ""}]}, {"code": "G4", "name": "抽審與申復", "desc": "", "funcs": [{"n": "申報抽審、核刪申復", "t": "bl", "note": ""}]}]}, {"code": "H", "name": "系統設定", "desc": "開站設定與資安", "pages": [{"code": "H1", "name": "診所與診間", "desc": "", "funcs": [{"n": "診所資料、診間設定", "t": "", "note": ""}]}, {"code": "H2", "name": "收費項目與價格", "desc": "", "funcs": [{"n": "健保支付標準代碼、自費價目表", "t": "", "note": "健保支付標準代碼是唯讀價格：跟著健保署公告每個處置的代碼和點數，而且會定期調整。自費價目表由診所自行設定。"}]}, {"code": "H3", "name": "帳號與權限", "desc": "", "funcs": [{"n": "帳號與角色權限（醫師、牙助、櫃台）", "t": "", "note": ""}, {"n": "雙因子驗證（2FA）", "t": "", "note": "不是獨立畫面：在帳號列表設定哪些角色必須使用，並可幫員工重設。登入時的驗證可用醫事人員卡或驗證 App。"}, {"n": "操作稽核紀錄", "t": "req", "note": "全系統自動記錄誰在何時查看或修改哪位病患的資料；管理者唯讀查詢、匯出，紀錄不能修改或刪除。單一病歷的修改軌跡在 C2 病歷裡查看，這裡是全系統查詢。法規要求，地圖上仍在「未分類」。"}]}]}, {"code": "I", "name": "拆帳薪資", "desc": "醫師分潤與員工薪資", "pages": [{"code": "I1", "name": "醫師拆帳", "desc": "", "funcs": [{"n": "看診量與金額統計", "t": "p1", "note": ""}, {"n": "分潤規則設定（依醫師、依項目）", "t": "p1", "note": ""}, {"n": "自費分潤扣耗材成本", "t": "p1", "note": ""}, {"n": "核刪回沖、跨月療程認列", "t": "p1", "note": ""}]}, {"code": "I2", "name": "薪資", "desc": "", "funcs": [{"n": "薪資明細與月結", "t": "p1", "note": ""}, {"n": "員工薪資（底薪、津貼、加班費）、勞健保扣繳", "t": "p1", "note": ""}, {"n": "薪資所得（50）與執行業務所得（9A）、二代健保", "t": "p1", "note": ""}]}]}, {"code": "J", "name": "營運報表", "desc": "日報、月報與數據統計", "pages": [{"code": "J1", "name": "日報與月報", "desc": "", "funcs": [{"n": "日報、月報", "t": "p2", "note": ""}]}, {"code": "J2", "name": "掛號數據", "desc": "", "funcs": [{"n": "候診時間與掛號數據統計", "t": "p2", "note": "故事地圖上放在病患流程；後台以報表呈現。"}]}]}];
+  var PAGE_SCN = {'C2':[1],'C3':[1,3],'D1':[1,3],'D3':[3],'E4':[2],'F1':[1],'F5':[1],'I1':[1],'I2':[1,2]};
+  var TAG_LABEL = {'iv':'訪談新增','req':'必要，地圖待補','bl':'預留'};
   function escHtml(x){ return String(x).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function iaFind(code){
     for (var i=0;i<IA_DATA.length;i++){
@@ -678,6 +809,7 @@ tr:last-child td{border-bottom:0}
   function showOverview(){
     $('pageView').hidden = true;
     $('ovView').hidden = false;
+    curPage = 'ov';
     highlightIAPage('ov');
     refreshHint();
     window.scrollTo({top:0});
@@ -697,7 +829,12 @@ tr:last-child td{border-bottom:0}
       b.className = 'btn primary';
       b.type = 'button';
       b.textContent = '在模擬操作裡試試：' + SCN[n].name;
-      b.addEventListener('click', function(){ showOverview(); setScenario(n); window.scrollTo({top:0, behavior:'smooth'}); });
+      b.addEventListener('click', function(){
+        setScenario(n);
+        if (n === 1 && !SCN[1].done) { showPage(S1_STEPS[s1Step].page); }
+        else { showOverview(); }
+        window.scrollTo({top:0, behavior:'smooth'});
+      });
       tryBox.appendChild(b);
     });
     var ul = $('pvFuncs');
@@ -710,8 +847,10 @@ tr:last-child td{border-bottom:0}
     });
     $('ovView').hidden = true;
     $('pageView').hidden = false;
+    curPage = code;
     highlightIAPage(code);
     setHint('<b>' + pg.code + ' ' + pg.name + '</b>');
+    renderScnStep();
     window.scrollTo({top:0});
     postHeight();
   }
@@ -739,6 +878,7 @@ tr:last-child td{border-bottom:0}
   function closeModal(id){
     $(id).hidden = true; document.body.style.overflow = '';
     if (!SCN[cur].done) setHint(SCN[cur].h1);
+    if (cur === 1 && !SCN[1].done && !$('scnStep').hidden) $('scnStepBtn').classList.add('pulse');
   }
   document.querySelectorAll('.modal-backdrop').forEach(function(m){
     m.addEventListener('click', function(e){ if (e.target === m) closeModal(m.id); });
@@ -752,6 +892,7 @@ tr:last-child td{border-bottom:0}
   // ---- completion banner ----
   function completeScenario(n, title, sub){
     SCN[n].done = true;
+    updateS1Lock();
     document.querySelector('.scn-tab[data-scn="' + n + '"]').classList.add('done');
     $('doneTitle').textContent = title;
     $('doneSub').textContent = sub;
@@ -772,39 +913,99 @@ tr:last-child td{border-bottom:0}
   newBtn.addEventListener('click', function(){
     var sc = SCN[cur];
     if (sc.done) return;
+    if (cur === 1) {
+      // S1: the flow lives on the IA pages — go to the current step page
+      newBtn.classList.remove('pulse');
+      showPage(S1_STEPS[s1Step].page);
+      return;
+    }
     openModal(sc.modal);
     newBtn.classList.remove('pulse');
     setHint(sc.h2);
+    // pulse the modal's action button (or the confirm, if the action is done)
+    if (cur === 2) {
+      if (!checked) $('checkBtn').classList.add('pulse');
+      else $('confirmBtn2').classList.add('pulse');
+    } else if (cur === 3) {
+      if (!signed) $('signBtn').classList.add('pulse');
+      else $('confirmBtn3').classList.add('pulse');
+    }
   });
 
-  // ---- scenario 1: implant ----
-  var scanned = false;
-  $('cancelBtn').addEventListener('click', function(){ closeModal('modal'); });
-  $('scanBtn').addEventListener('click', function(){
-    if (scanned) return;
-    scanned = true;
-    $('fBatch').value = 'LT261-0457';
-    $('scanOk').classList.add('show');
-    $('confirmBtn').disabled = false;
-    setHint('<b>步驟 3 / 3</b>：點「確認建立」');
+  // ---- S1 step button (on the IA page view) ----
+  $('scnStepBtn').addEventListener('click', function(){
+    if (cur !== 1 || SCN[1].done) return;
+    var mid = ['', 'modalS1a', 'modalS1b', 'modalS1c'][s1Step];
+    openModal(mid);
+    $('scnStepBtn').classList.remove('pulse');
+    if (s1Step === 1) $('confirmSlipBtn').classList.add('pulse');
+    if (s1Step === 2) {
+      if (!slipSigned) $('signBtn1').classList.add('pulse');
+      else $('confirmPickBtn').classList.add('pulse');
+    }
+    if (s1Step === 3) $('confirmSplitBtn').classList.add('pulse');
   });
-  $('txForm').addEventListener('submit', function(e){
+
+  // ---- scenario 1: implant (C2 -> F5 -> I1) ----
+  var slipSigned = false;
+  // step 1: 開耗材單 (C2 看診畫面）
+  $('cancelSlipBtn').addEventListener('click', function(){ closeModal('modalS1a'); });
+  $('slipForm').addEventListener('submit', function(e){
     e.preventDefault();
-    if (!scanned || SCN[1].done) return;
-    closeModal('modal');
-    newBtn.disabled = true;
-    newBtn.textContent = '已建立 #37';
-    newBtn.classList.remove('pulse');
-    $('newBill').hidden = false;
+    if (SCN[1].done || s1Step !== 1) return;
+    closeModal('modalS1a');
+    $('confirmSlipBtn').classList.remove('pulse');
+    $('slipCard').hidden = false;
+    $('slipStatus').textContent = '待領料 · 已送出 10:42';
+    addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>耗材單 #1 已送出<small>陳柏宇醫師 · 植體 1 盒、骨粉 0.5g，助理到 F5 領料</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:42</span></div>');
+    setS1Step(2);
+    showPage('F5');
+  });
+  // step 2: 依單領料並簽名 (F5 耗材領料）
+  $('cancelPickBtn').addEventListener('click', function(){ closeModal('modalS1b'); });
+  $('signBtn1').addEventListener('click', function(){
+    if (slipSigned) return;
+    slipSigned = true;
+    $('signBox1').classList.add('show');
+    $('confirmPickBtn').disabled = false;
+    $('signBtn1').classList.remove('pulse');
+    $('confirmPickBtn').classList.add('pulse');
+    setHint('<b>已簽名 ✓</b>：點「確認領料」完成領料');
+  });
+  $('pickForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!slipSigned || SCN[1].done || s1Step !== 2) return;
+    closeModal('modalS1b');
+    $('confirmPickBtn').classList.remove('pulse');
     $('invImplant').textContent = '11';
+    $('slipStatus').textContent = '已領料 · 許佳玲簽名 10:47';
+    addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>耗材已領取，許佳玲簽名確認<small>植體 12 → 11 盒 · 批號 LT261-0457 已扣庫存</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:47</span></div>' +
+      '<div class="feed-card"><div class="ic">✓</div><div><p>耗材已追到陳柏宇醫師<small>作為月結拆帳依據</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:47</span></div>');
+    setS1Step(3);
+    showPage('I1');
+  });
+  // step 3: 月結拆帳 (I1 醫師拆帳 → I2 薪資）
+  $('cancelSplitBtn').addEventListener('click', function(){ closeModal('modalS1c'); });
+  $('splitForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (SCN[1].done || s1Step !== 3) return;
+    closeModal('modalS1c');
+    $('confirmSplitBtn').classList.remove('pulse');
+    newBtn.disabled = true;
+    newBtn.textContent = SCN[1].doneLabel;
+    newBtn.classList.remove('pulse');
+    $('splitChen').textContent = fmt(286200 + 19140);
     var rev = $('revVal'); rev.textContent = fmt(1286400 + 85000);
     $('statRev').classList.add('flash');
-    $('splitChen').textContent = fmt(286200 + 19140);
-    $('barChen').style.width = '100%';
-    addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>陳柏宇醫師拆帳 +19,140<small>扣材料後 30%，已計入本月薪資</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:42</span></div>' +
-      '<div class="feed-card"><div class="ic">✓</div><div><p>庫存：植體 12 → 11 盒<small>批號 LT261-0457 已扣庫存</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:42</span></div>');
-    document.getElementById('newBill').scrollIntoView({behavior:'smooth', block:'center'});
-    completeScenario(1, '✓ 一、植牙完成！', '療程、庫存、拆帳都更新了。');
+    $('newBill').hidden = false;
+    var tag = $('payTag');
+    tag.textContent = '已同步';
+    tag.classList.remove('sync');
+    $('payMeta').textContent = '陳柏宇 11 月拆帳已送出，流入 12 月薪資。';
+    addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>11 月醫師拆帳已送出<small>陳柏宇 +19,140（扣材料後 30%），已流入 12 月薪資</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:52</span></div>' +
+      '<div class="feed-card"><div class="ic">✓</div><div><p>植牙療程的數字都更新了<small>植體 12 → 11 盒 · 本月自費收入 1,371,400</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:52</span></div>');
+    showOverview();
+    completeScenario(1, '✓ 一、植牙完成！', '看診開單、領料簽名、月結拆帳都走完了。');
   });
 
   // ---- scenario 2: scheduling / leave ----
@@ -815,12 +1016,15 @@ tr:last-child td{border-bottom:0}
     checked = true;
     $('checkOk').classList.add('show');
     $('confirmBtn2').disabled = false;
+    $('checkBtn').classList.remove('pulse');
+    $('confirmBtn2').classList.add('pulse');
     setHint('<b>步驟 3 / 3</b>：點「確認送出」');
   });
   $('leaveForm').addEventListener('submit', function(e){
     e.preventDefault();
     if (!checked || SCN[2].done) return;
     closeModal('modal2');
+    $('confirmBtn2').classList.remove('pulse');
     newBtn.disabled = true;
     newBtn.textContent = '已送出 ✓';
     newBtn.classList.remove('pulse');
@@ -846,12 +1050,15 @@ tr:last-child td{border-bottom:0}
     signed = true;
     $('signOk').classList.add('show');
     $('confirmBtn3').disabled = false;
+    $('signBtn').classList.remove('pulse');
+    $('confirmBtn3').classList.add('pulse');
     setHint('<b>步驟 3 / 3</b>：點「確認建立」');
   });
   $('planForm').addEventListener('submit', function(e){
     e.preventDefault();
     if (!signed || SCN[3].done) return;
     closeModal('modal3');
+    $('confirmBtn3').classList.remove('pulse');
     newBtn.disabled = true;
     newBtn.textContent = '已建立 ✓';
     newBtn.classList.remove('pulse');
@@ -865,10 +1072,13 @@ tr:last-child td{border-bottom:0}
   // ---- reset all ----
   function resetAll(){
     showOverview();
-    scanned = false; checked = false; signed = false;
-    $('fBatch').value = '';
-    $('scanOk').classList.remove('show');
-    $('confirmBtn').disabled = true;
+    s1Step = 1;
+    slipSigned = false;
+    $('slipCard').hidden = true;
+    $('slipStatus').textContent = '待領料';
+    $('signBox1').classList.remove('show');
+    $('confirmPickBtn').disabled = true;
+    checked = false; signed = false;
     $('checkOk').classList.remove('show');
     $('confirmBtn2').disabled = true;
     $('signOk').classList.remove('show');
@@ -890,12 +1100,15 @@ tr:last-child td{border-bottom:0}
     $('feed').innerHTML = '';
     banner.hidden = true;
     SCN[1].done = SCN[2].done = SCN[3].done = false;
+    setS1Step(1);
     setScenario(1);
+    showPage('C2');
     window.scrollTo({top:0, behavior:'smooth'});
   }
   $('resetBtn').addEventListener('click', resetAll);
 
   setScenario(1);
+  showPage('C2'); // S1 starts on the 看診畫面 (C2), not the overview
 })();
 </script>
 </body>
