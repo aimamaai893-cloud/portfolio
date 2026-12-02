@@ -204,6 +204,54 @@ tr:last-child td{border-bottom:0}
 .fine{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
 
 .foot{max-width:1200px;margin:0 auto;padding:8px 24px 32px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- page-view bodies (mirror the user's demo UI) ---------- */
+#pvBody{margin-top:18px}
+#pvBody:empty{display:none}
+.pv-note{font-size:13px;color:var(--muted);margin-top:10px}
+.pv-h{font-size:16px;font-weight:700;margin:18px 0 8px}
+.pv-h:first-child{margin-top:0}
+.pv-scroll{overflow-x:auto}
+.pv-scroll table{min-width:640px}
+/* EMR (C2 看診畫面) */
+.emr-bar{background:var(--l50);border:1px solid var(--l200);border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px}
+.emr-bar .nm{font-size:17px;font-weight:700}
+.emr-bar .ok{color:var(--l800);font-weight:700}
+.emr-ws{display:grid;grid-template-columns:190px 1fr 210px;gap:14px;margin-top:14px;align-items:start}
+.emr-col{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.emr-col h3{font-size:15px;margin-bottom:8px}
+.emr-col h3 small{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
+.emr-q{list-style:none}
+.emr-q li{padding:7px 0;border-bottom:1px solid var(--sunk);font-size:13.5px}
+.emr-q li:last-child{border-bottom:0}
+.emr-q .on{font-weight:700;color:var(--l800)}
+.emr-q .st{float:right;font-size:12px;color:var(--muted)}
+.emr-q .on .st{color:var(--l800)}
+.fdi{display:grid;gap:4px;margin-top:8px}
+.fdi-row{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
+.tooth{border:1px solid var(--line);background:var(--bg);border-radius:5px;padding:5px 0;font-family:var(--f-mono);font-size:11px;text-align:center;color:var(--muted)}
+.tooth.hot{background:var(--l800);color:#fff;border-color:var(--l800);font-weight:700}
+.tooth.hot i{display:block;font-style:normal;font-size:11px;font-family:var(--f-body)}
+.fdi-note{font-size:12px;color:var(--muted);margin-top:6px}
+.soap{margin-top:14px}
+.soap .row{padding:8px 0;border-bottom:1px solid var(--sunk);font-size:14px}
+.soap .row:last-child{border-bottom:0}
+.soap .row b{display:inline-block;min-width:76px;color:var(--l800)}
+.soap .row .mono{font-family:var(--f-mono);font-size:13px}
+.emr-mini{font-size:13.5px}
+.emr-mini dt{color:var(--muted);font-size:12.5px;margin-top:8px}
+.emr-mini dd{margin-top:2px}
+.emr-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;align-items:center}
+.emr-foot .sp{flex:1}
+/* roster month grid (E4 員工排班) */
+.rost th,.rost td{padding:4px 2px;text-align:center;min-width:24px}
+.rost th{font-size:12px}
+.rost .who{text-align:left;font-weight:700;min-width:62px;white-space:nowrap;padding-right:8px}
+.rost .sun{background:var(--sunk);color:var(--muted)}
+.rost .lv{background:#FDF1E6;color:#B45309;font-weight:700;box-shadow:inset 0 0 0 1.5px #E8A25C}
+@media(max-width:860px){
+  .emr-ws{grid-template-columns:1fr}
+}
 /* ---------- S1 step panel (page view) ---------- */
 .scn-step{margin-top:16px;background:var(--l50);border:1px solid var(--l200);border-radius:16px;padding:16px 20px}
 .scn-step[hidden]{display:none}
@@ -213,6 +261,7 @@ tr:last-child td{border-bottom:0}
 .scn-step .btn{margin-top:12px}
 /* ---------- S1 guided mode: lock sidebar + non-flow buttons ---------- */
 body.s1-locked #iaNav a,body.s1-locked #iaNav .mod-h{pointer-events:none;opacity:.45}
+body.s1-locked #iaNav a.active{opacity:1}
 body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.45}
 /* ---------- signature box (F5 modal) ---------- */
 .sign-box{margin-top:10px;border:1.5px dashed var(--l300);border-radius:12px;padding:14px 16px;text-align:center;display:none}
@@ -341,6 +390,10 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
   </aside>
 
   <main>
+    <div class="done-banner" id="doneBanner" hidden>
+      <div><p id="doneTitle"></p><small id="doneSub"></small></div>
+      <button id="nextScnBtn" class="btn" type="button"></button>
+    </div>
     <div id="ovView">
     <div class="page-head">
       <div>
@@ -352,10 +405,6 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
 
     <div class="demo-note" id="demoNote"><b>模擬操作：</b>跟著走一次植牙療程 — 看診開耗材單 → 領料簽名 → 月結拆帳，數字會自己跟著走。畫面為示意，數字皆為測試資料。</div>
 
-    <div class="done-banner" id="doneBanner" hidden>
-      <div><p id="doneTitle"></p><small id="doneSub"></small></div>
-      <button id="nextScnBtn" class="btn" type="button"></button>
-    </div>
     <div class="feed" id="feed"></div>
 
     <div class="stats">
@@ -470,6 +519,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
           <p id="scnStepD"></p>
           <button id="scnStepBtn" class="btn primary pulse" type="button">開耗材單</button>
         </div>
+        <div id="pvBody"></div>
         <ul class="pv-funcs" id="pvFuncs"></ul>
       </div>
     </div>
@@ -732,6 +782,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     var on = (cur === 1 && !SCN[1].done && curPage === st.page);
     panel.hidden = !on;
     $('pvTry').style.display = on ? 'none' : '';
+    syncPvPulse();
     if (!on) return;
     var pg = iaFind(st.page);
     $('scnStepK').textContent = '步驟 ' + s1Step + ' / 3 · ' + st.page + ' ' + (pg ? pg.page.name : '');
@@ -793,14 +844,9 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     if (ov) ov.classList.toggle('active', code === 'ov');
   }
   function markScnPage(code){
+    // 情境 tag removed (2026-12-02): the active state already shows the page.
+    // Keep the call sites; just clear any tag left over from an older build.
     document.querySelectorAll('.scn-tag').forEach(function(t){ t.remove(); });
-    var a = document.querySelector('.mod-pages a[data-page="' + code + '"]');
-    if (a) {
-      var s = document.createElement('span');
-      s.className = 'scn-tag';
-      s.textContent = '情境';
-      a.appendChild(s);
-    }
   }
   function refreshHint(){
     var sc = SCN[cur];
@@ -813,6 +859,306 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     highlightIAPage('ov');
     refreshHint();
     window.scrollTo({top:0});
+    postHeight();
+  }
+
+  // ---- page views that mirror the user's demo UI (Demo__1.html) ----
+  // Layout from her demo; people/dates/numbers from this demo's scenarios.
+  // State is read live from the overview DOM so numbers always match progress.
+  function pvSt(){
+    return {
+      inv: $('invImplant').textContent,
+      split: $('splitChen').textContent,
+      slip: !$('slipCard').hidden,
+      slipStatus: $('slipStatus').textContent,
+      payTag: $('payTag').textContent,
+      leave: $('leaveCell').textContent === '請假',
+      leaveCount: $('leaveCount').textContent,
+      plan: !$('planBill').hidden
+    };
+  }
+  function fdiChart(){
+    var up = [18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28];
+    var lo = [48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38];
+    function row(ts){
+      return '<div class="fdi-row">' + ts.map(function(t){
+        return '<span class="tooth' + (t === 36 ? ' hot' : '') + '">' + t + (t === 36 ? '<i>植</i>' : '') + '</span>';
+      }).join('') + '</div>';
+    }
+    return '<div class="fdi">' + row(up) + row(lo) + '<p class="fdi-note">#36 人工植牙（單顆）· 牙位圖為示意</p></div>';
+  }
+  // C2 看診畫面 — her vVisit (3-col EMR: patient bar, today list, FDI + SOAP, right rail)
+  function pvC2(){
+    var s = pvSt();
+    var slipBtn = (!SCN[1].done && s1Step === 1)
+      ? '<button id="pvSlipBtn" class="btn primary" type="button">開耗材單</button>'
+      : (s.slip ? '<button class="btn ghost" type="button" disabled>耗材單 #1 已送出 ✓</button>' : '');
+    var q = [
+      ['10:00','王小明','人工植牙','看診中',1],
+      ['10:30','李○華','洗牙','候診',0],
+      ['11:00','陳小婷','矯正回診','候診',0],
+      ['11:30','林○志','補牙','已完成',0]
+    ].map(function(r){
+      return '<li' + (r[4] ? ' class="on"' : '') + '><span class="mono">' + r[0] + '</span> <b>' + r[1] + '</b> ' + r[2] + '<span class="st">' + r[3] + '</span></li>';
+    }).join('');
+    return '' +
+    '<div class="emr-bar"><span class="nm">王小明</span><span class="mono">P000102</span><span>男 · 32 歲</span><span class="pill">複診</span><span class="ok">健保卡已讀 10:12 · 就醫序號 0003</span><span>今日：<b>人工植牙（單顆）#36</b></span></div>' +
+    '<div class="emr-ws">' +
+      '<div class="emr-col"><h3>今日看診<small>陳柏宇醫師 · 4 位</small></h3><ul class="emr-q">' + q + '</ul></div>' +
+      '<div class="emr-col"><h3>牙位圖（FDI）<small>先選標記，再點牙齒</small></h3>' + fdiChart() +
+        '<div class="soap">' +
+        '<div class="row"><b>S 主訴</b>左下缺牙，想做植牙</div>' +
+        '<div class="row"><b>O 檢查</b>缺牙區骨高度足夠，牙齦健康，無發炎</div>' +
+        '<div class="row"><b>A 診斷</b><span class="mono">K08.409</span> 缺牙 <span class="pill">主診斷</span></div>' +
+        '<div class="row"><b>P 處置</b>人工植牙（單顆）#36 · 自費 85,000<br>' + slipBtn + ' <span class="pv-note">醫師端不顯示價格</span></div>' +
+        '</div></div>' +
+      '<div class="emr-col emr-mini"><h3>病史與用藥</h3><dl><dt>過敏</dt><dd>無</dd><dt>病史</dt><dd>無</dd><dt>目前用藥</dt><dd>無</dd><dt>慢性病診斷</dt><dd>—</dd></dl>' +
+        '<h3 style="margin-top:14px">健保雲端查詢</h3><dl><dt>查詢時間</dt><dd class="mono">11/26 09:58</dd><dt>雲端藥歷</dt><dd>無特殊用藥</dd></dl>' +
+        '<h3 style="margin-top:14px">就診時間軸</h3><dl><dt class="mono">11/19</dt><dd>人工植牙諮詢</dd><dt class="mono">11/12</dt><dd>洗牙</dd><dt class="mono">10/28</dt><dd>初診</dd></dl></div>' +
+    '</div>' +
+    '<div class="emr-foot"><span class="pv-note">病歷內容為示意，數字皆為測試資料。</span><span class="sp"></span><button class="btn ghost" type="button">暫存</button><button class="btn primary" type="button">簽章並完成</button></div>';
+  }
+  // F5 耗材領料 — her outView 出庫紀錄 (slip card + out table)
+  function pvF5(){
+    var s = pvSt();
+    var slip = '';
+    if (s.slip) {
+      var done = s.slipStatus.indexOf('已領料') === 0;
+      var btn = (!SCN[1].done && s1Step === 2)
+        ? '<button id="pvPickBtn" class="btn primary" type="button">依單領料並簽名</button>'
+        : (done ? '<button class="btn ghost" type="button" disabled>已領料 · 許佳玲簽名 ✓</button>' : '');
+      slip = '<div class="bill" style="margin-top:0"><div class="bill-h"><b>耗材單 #1 · 王小明</b><span>11/26 10:42</span></div>' +
+        '<div class="row"><span>人工植牙（單顆）· 陳柏宇醫師</span></div>' +
+        '<div class="row"><span>植體 · 批號 LT261-0457</span><span class="amt">1 盒</span></div>' +
+        '<div class="row"><span>骨粉 0.5g</span><span class="amt">1 包</span></div>' +
+        '<div class="row total"><span>' + escHtml(s.slipStatus) + '</span><span class="amt">醫師端不顯示價格</span></div></div>' +
+        (btn ? '<div style="margin-top:12px">' + btn + '</div>' : '');
+    } else {
+      slip = '<p class="pv-note">還沒有耗材單 — 先到 C2 看診畫面開耗材單，助理再依單領料。</p>';
+    }
+    var outRows = [
+      ['11/25 14:30','領用','植體癒合帽','2 個','陳小婷 · 植牙回診','許佳玲'],
+      ['11/24 11:10','領用','骨粉 0.5g','1 包','李○華 · 補骨','許佳玲'],
+      ['11/24 09:00','領用','可吸收線 4-0','1 盒','王小明 · 拆線','林○志']
+    ];
+    if (s.slipStatus.indexOf('已領料') === 0) {
+      outRows.unshift(['11/26 10:47','領用（耗材單 #1）','植體 LT261-0457 / 骨粉 0.5g','1 盒 / 1 包','王小明 · 人工植牙','許佳玲']);
+    }
+    var rows = outRows.map(function(r){
+      return '<tr><td class="mono">' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="mono">' + r[3] + '</td><td>' + r[4] + '</td><td>' + r[5] + '</td></tr>';
+    }).join('');
+    return '<h3 class="pv-h">耗材單</h3>' + slip +
+      '<h3 class="pv-h">出庫紀錄</h3><div class="pv-scroll"><table><thead><tr><th>時間</th><th>類型</th><th>品項・批號</th><th>數量</th><th>病患・處置</th><th>經手人</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="pv-note">所有讓庫存減少的紀錄都在這裡：牙助手動領用，以及看診完成後依處置自動扣的耗材。</p>';
+  }
+  // I1 醫師拆帳 — her vCalc 拆帳試算 + ITEMR 分潤規則 (植牙 30%)
+  function pvI1(){
+    var s = pvSt();
+    var btn = (!SCN[1].done && s1Step === 3)
+      ? '<button id="pvSplitBtn" class="btn primary" type="button">送出本月拆帳</button>'
+      : (SCN[1].done ? '<button class="btn ghost" type="button" disabled>本月拆帳已送出 ✓</button>' : '');
+    return '<div class="grid2" style="margin-top:0">' +
+      '<section class="card"><h2>陳柏宇 · 11 月拆帳試算<small>自費分潤先扣耗材成本</small></h2>' +
+      '<div class="mini-bill" style="margin-top:12px"><div class="row"><span>自費認列（王小明 · 人工植牙）</span><span class="amt">85,000</span></div>' +
+      '<div class="row"><span>耗材成本（植體、骨粉）</span><span class="amt">−21,200</span></div>' +
+      '<div class="row"><span>分潤基礎</span><span class="amt">63,800</span></div>' +
+      '<div class="row"><span>抽成 30%</span><span class="amt">19,140</span></div>' +
+      '<div class="row total"><span>本月拆帳</span><span class="amt">' + escHtml(s.split) + '</span></div></div>' +
+      (btn ? '<div style="margin-top:14px">' + btn + '</div>' : '') +
+      '<p class="pv-note">送出後流入 12 月薪資（I2）。</p></section>' +
+      '<section class="card"><h2>自費明細<small>本月認列</small></h2><table><thead><tr><th>日期</th><th>病患</th><th>項目</th><th style="text-align:right">本月認列</th><th style="text-align:right">分潤</th></tr></thead><tbody>' +
+      '<tr><td class="mono">11/26</td><td>王小明</td><td>人工植牙（單顆）· 植牙 30% 專屬</td><td class="mono" style="text-align:right">85,000</td><td class="mono" style="text-align:right">19,140</td></tr>' +
+      '<tr><td class="mono">11/19</td><td>李○華</td><td>補骨 · 一般規則</td><td class="mono" style="text-align:right">12,000</td><td class="mono" style="text-align:right">2,640</td></tr>' +
+      '</tbody></table><p class="pv-note">分潤 =（認列 − 耗材）× 抽成；核刪回沖、跨月療程認列見完整試算。</p></section></div>' +
+      '<h3 class="pv-h">分潤規則 · 依處置項目另外設定</h3><table><thead><tr><th>適用醫師</th><th>處置項目</th><th style="text-align:right">自費抽成</th><th>扣耗材</th><th>扣技工費</th><th>說明</th></tr></thead><tbody>' +
+      '<tr><td>全院</td><td><b>植牙</b></td><td class="mono" style="text-align:right">30%</td><td>扣</td><td>扣</td><td class="note-s">植體、骨粉成本先扣</td></tr>' +
+      '<tr><td>全院</td><td><b>假牙／牙冠</b></td><td class="mono" style="text-align:right">40%</td><td>不扣</td><td>扣</td><td class="note-s">技工費先扣</td></tr>' +
+      '<tr><td>林思妤</td><td><b>矯正</b></td><td class="mono" style="text-align:right">35%</td><td>扣</td><td>不扣</td><td class="note-s">托槽、線材算耗材</td></tr>' +
+      '<tr><td>全院</td><td><b>美白</b></td><td class="mono" style="text-align:right">50%</td><td>不扣</td><td>不扣</td><td class="note-s">不扣成本</td></tr>' +
+      '</tbody></table><p class="pv-note">醫師專屬的設定優先於全院設定；健保與自費分開算。</p>';
+  }
+  // E4 員工排班與出勤 — her SV.roster 月班表 + 請假簽核表
+  function pvE4(){
+    var s = pvSt();
+    var staff = [
+      {nm:'陳柏宇', role:'醫師', pat:{1:'午晚',2:'早午',3:'午晚',4:'早午',5:'午晚',6:'早'}},
+      {nm:'許雅婷', role:'醫師', pat:{1:'早午',2:'午晚',3:'早午',4:'午晚',5:'早午',6:'午'}},
+      {nm:'許佳玲', role:'牙助', pat:{1:'早午',2:'早午',3:'早午',4:'早午',5:'早午',6:'早'}},
+      {nm:'林○志', role:'櫃檯', pat:{1:'早午',2:'午晚',3:'早午',4:'午晚',5:'早午',6:'早'}}
+    ];
+    function wd(d){ return (2 + d - 1) % 7; } // 2026-12-01 is Tue (2)
+    var head = '';
+    for (var d = 1; d <= 31; d++) {
+      var w = wd(d);
+      head += '<th class="' + (w === 0 ? 'sun' : '') + '">' + d + '<br><small>' + '日一二三四五六'[w] + '</small></th>';
+    }
+    var body = staff.map(function(st){
+      var cells = '';
+      for (var d2 = 1; d2 <= 31; d2++) {
+        var w2 = wd(d2);
+        if (w2 === 0) { cells += '<td class="sun">—</td>'; continue; }
+        var v = st.pat[w2] || '早午';
+        var isLeave = (st.nm === '許佳玲' && d2 === 3 && s.leave);
+        cells += '<td class="' + (isLeave ? 'lv' : '') + '">' + (isLeave ? '請假' : v) + '</td>';
+      }
+      return '<tr><td class="who">' + st.nm + ' <small class="none">' + st.role + '</small></td>' + cells + '</tr>';
+    }).join('');
+    var btn = (!SCN[2].done)
+      ? '<button id="pvLeaveBtn" class="btn primary" type="button">+ 請假申請</button>'
+      : '<button class="btn ghost" type="button" disabled>已送出 ✓</button>';
+    var lvRow = s.leave
+      ? '<tr><td class="mono">12/3</td><td><b>許佳玲</b> <small class="none">牙助</small></td><td>特休</td><td>整天</td><td><span class="pill">已核准</span></td></tr>'
+      : '<tr><td class="mono">12/3</td><td><b>許佳玲</b> <small class="none">牙助</small></td><td>特休</td><td>整天</td><td><span class="pill" style="background:#FDF1E6;color:#B45309">待簽核</span></td></tr>';
+    return '<div style="margin-bottom:12px">' + btn + '</div>' +
+      '<h3 class="pv-h">2026 年 12 月班表</h3><div class="pv-scroll"><table class="rost"><thead><tr><th class="who">員工</th>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
+      '<p class="pv-note">醫師與員工同一張班表，請假、換班都在系統內。點格子切換班別（早 → 午 → 晚 → 早午 → 午晚 → 休），週日診休。</p>' +
+      '<h3 class="pv-h">請假、代班、換班 · ' + escHtml(s.leaveCount) + '</h3><table><thead><tr><th>日期</th><th>申請人</th><th>類型</th><th>時段</th><th>狀態</th></tr></thead><tbody>' + lvRow + '</tbody></table>';
+  }
+  // C3 治療計畫與同意書 — her vList/vDetail 療程計畫 + vQuote 報價單
+  function pvC3(){
+    var s = pvSt();
+    var btn = (!SCN[3].done)
+      ? '<button id="pvPlanBtn" class="btn primary" type="button">+ 建立分期計畫</button>'
+      : '<button class="btn ghost" type="button" disabled>分期計畫已建立 ✓</button>';
+    var consent = s.plan ? '<span class="pill">已簽同意書</span>' : '<span class="pill" style="background:#FDF1E6;color:#B45309">待簽同意書</span>';
+    var planCard = s.plan
+      ? '<div class="bill"><div class="bill-h"><b>王小明 · 矯正分期計畫</b><span>11/26</span></div>' +
+        '<div class="row"><span>總額 120,000 · 4 期，每期 30,000</span></div>' +
+        '<div class="row"><span>第 1 期（已收）</span><span class="amt">30,000</span></div>' +
+        '<div class="row"><span>第 2–4 期（預收）</span><span class="amt">90,000</span></div>' +
+        '<div class="row total"><span>預收款已綁定計畫</span><span class="amt">90,000</span></div></div>'
+      : '';
+    return '<div style="margin-bottom:12px">' + btn + '</div>' +
+      '<table><thead><tr><th>病患</th><th>療程</th><th>主治醫師</th><th>進度</th><th>報價</th><th>狀態</th></tr></thead><tbody>' +
+      '<tr><td><b>王小明</b> <span class="mono none">P000102</span></td><td>矯正</td><td>陳柏宇</td><td><span class="mono">1/4</span></td><td class="mono">120,000</td><td>' + consent + '</td></tr>' +
+      '<tr><td><b>王小明</b> <span class="mono none">P000102</span></td><td>人工植牙（單顆）#36</td><td>陳柏宇</td><td><span class="mono">進行中</span></td><td class="mono">85,000</td><td><span class="pill">進行中</span></td></tr>' +
+      '<tr><td><b>李○華</b></td><td>補骨</td><td>許雅婷</td><td><span class="mono">進行中</span></td><td class="mono">12,000</td><td><span class="pill">進行中</span></td></tr>' +
+      '</tbody></table>' +
+      '<h3 class="pv-h">王小明 · 矯正計畫</h3>' +
+      '<div class="grid2" style="margin-top:0"><section class="card"><h2>就診時間軸<small>已完成 1 / 4 次</small></h2>' +
+      '<div class="soap"><div class="row"><b>11/26</b>第 1 期：取模、裝矯正器 <span class="pill">完成</span></div>' +
+      '<div class="row"><b>12/26</b>第 2 期：回診調線 <span class="pill">預定</span></div>' +
+      '<div class="row"><b>01/26</b>第 3 期：回診調線 <span class="pill">預定</span></div>' +
+      '<div class="row"><b>02/26</b>第 4 期：拆矯正器、維持器 <span class="pill">預定</span></div></div></section>' +
+      '<section class="card"><h2>同意書<small>電子簽名（平板）</small></h2>' +
+      '<p style="font-size:14px;margin-top:8px">矯正治療同意書 · 總額 120,000 · 4 期</p>' +
+      '<p class="pv-note">簽署狀態：' + (s.plan ? '已簽署（王小明 · 11/26）' : '待簽署 — 建立分期計畫時在平板簽署') + '</p>' + planCard + '</section></div>';
+  }
+  // D1 批價收費 — her posView 現場收款 (today list + bill card)
+  function pvD1(){
+    var s = pvSt();
+    var inst = s.plan
+      ? '<h3 class="pv-h">分期收款</h3><div class="bill"><div class="bill-h"><b>王小明 · 矯正分期計畫</b><span>11/26</span></div>' +
+        '<div class="row"><span>總額 120,000 · 4 期，每期 30,000</span></div>' +
+        '<div class="row"><span>第 1 期（已收）</span><span class="amt">30,000</span></div>' +
+        '<div class="row"><span>第 2–4 期（預收）</span><span class="amt">90,000</span></div>' +
+        '<div class="row total"><span>預收款已綁定計畫</span><span class="amt">90,000</span></div></div>'
+      : '<h3 class="pv-h">分期收款</h3><p class="pv-note">尚未建立分期計畫 — 到 C3 治療計畫與同意書建立。</p>';
+    return '<div class="grid2" style="margin-top:0">' +
+      '<section class="card"><h2>今天看診<small>11/26 · 待收款 1 位</small></h2><table><thead><tr><th>時間</th><th>病患</th><th>醫師</th><th>處置</th><th>狀態</th></tr></thead><tbody>' +
+      '<tr><td class="mono">10:00</td><td><b>王小明</b></td><td>陳柏宇</td><td>人工植牙</td><td><span class="pill">完成</span></td></tr>' +
+      '<tr><td class="mono">10:30</td><td><b>李○華</b></td><td>許雅婷</td><td>洗牙</td><td><span class="pill">完成</span></td></tr>' +
+      '<tr><td class="mono">11:00</td><td><b>陳小婷</b></td><td>陳柏宇</td><td>矯正回診</td><td><span class="pill">看診中</span></td></tr>' +
+      '</tbody></table></section>' +
+      '<section class="card"><h2>王小明 · 帳單<small>人工植牙（單顆）</small></h2>' +
+      '<div class="mini-bill" style="margin-top:12px"><div class="row"><span>掛號費</span><span class="amt">150</span></div>' +
+      '<div class="row"><span>部分負擔</span><span class="amt">50</span></div>' +
+      '<div class="row"><span>自費：人工植牙（單顆）</span><span class="amt">85,000</span></div>' +
+      '<div class="row total"><span>應收合計</span><span class="amt">85,200</span></div></div>' +
+      '<p class="pv-note">收款後開收據；分期每期回診時出現在帳單上。</p></section></div>' + inst;
+  }
+  // F1 品項主檔 — her itemsView 耗材品項 (KPIs + item/lot table)
+  function pvF1(){
+    var s = pvSt();
+    return '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">' +
+      '<span class="pill">品項 4</span><span class="pill" style="background:#FFE9E7;color:#C0392B">低於安全庫存 1</span><span class="pill" style="background:#FFF2E6;color:#B45309">90 天內到期 1</span><span class="pill">本月出庫 3 筆</span></div>' +
+      '<table><thead><tr><th>品項</th><th>批號</th><th>效期</th><th style="text-align:right">庫存</th><th style="text-align:right">安全庫存</th><th>狀態</th></tr></thead><tbody>' +
+      '<tr><td><b>植體（單顆）</b></td><td class="mono">LT261-0457</td><td class="mono">2027-06</td><td class="mono" style="text-align:right">' + escHtml(s.inv) + ' 盒</td><td class="mono" style="text-align:right">5 盒</td><td><span class="pill">正常</span></td></tr>' +
+      '<tr><td><b>骨粉 0.5g</b></td><td class="mono">BP-2608</td><td class="mono">2027-03</td><td class="mono" style="text-align:right">8 包</td><td class="mono" style="text-align:right">3 包</td><td><span class="pill">正常</span></td></tr>' +
+      '<tr><td><b>可吸收線 4-0</b></td><td class="mono">SL-2511</td><td class="mono">2026-12</td><td class="mono" style="text-align:right">1 盒</td><td class="mono" style="text-align:right">3 盒</td><td><span class="pill" style="background:#FFE9E7;color:#C0392B">低於安全庫存</span></td></tr>' +
+      '<tr><td><b>植體癒合帽</b></td><td class="mono">HC-2601</td><td class="mono">2027-09</td><td class="mono" style="text-align:right">15 個</td><td class="mono" style="text-align:right">5 個</td><td><span class="pill">正常</span></td></tr>' +
+      '</tbody></table><p class="pv-note">一個品項可以有多個批號，各有效期和數量；點一列看批號明細和進出紀錄。</p>';
+  }
+  // I2 薪資 — her vSalary 員工薪資月結 (sync status)
+  function pvI2(){
+    var s = pvSt();
+    function tag(done){ return done ? '<span class="pill">已同步</span>' : '<span class="pill" style="background:#FDF1E6;color:#B45309">待同步</span>'; }
+    var chenDone = SCN[1].done;
+    return '<table><thead><tr><th>員工</th><th>角色</th><th>12 月薪資狀態</th><th>備註</th></tr></thead><tbody>' +
+      '<tr><td><b>陳柏宇</b></td><td>醫師</td><td>' + tag(chenDone) + '</td><td>11 月拆帳 ' + escHtml(s.split) + (chenDone ? '（已流入）' : '（尚未送出）') + '</td></tr>' +
+      '<tr><td><b>許雅婷</b></td><td>醫師</td><td><span class="pill">已同步</span></td><td>—</td></tr>' +
+      '<tr><td><b>許佳玲</b></td><td>牙助</td><td>' + tag(s.payTag === '已同步') + '</td><td>打卡對上排班</td></tr>' +
+      '<tr><td><b>林○志</b></td><td>櫃檯</td><td><span class="pill">已同步</span></td><td>—</td></tr>' +
+      '</tbody></table><p class="pv-note">出勤對上排班，直接流入薪資；醫師拆帳送出後流入 12 月薪資。</p>';
+  }
+  var PV = {C2: pvC2, F5: pvF5, I1: pvI1, E4: pvE4, C3: pvC3, D1: pvD1, F1: pvF1, I2: pvI2};
+  // open a scenario modal from an in-page button (same pulse rules as the top button)
+  function openPvModal(mid){
+    document.querySelectorAll('.pulse').forEach(function(b){ b.classList.remove('pulse'); });
+    openModal(mid);
+    if (mid === 'modalS1a') $('confirmSlipBtn').classList.add('pulse');
+    else if (mid === 'modalS1b') { if (slipSigned) $('confirmPickBtn').classList.add('pulse'); else $('signBtn1').classList.add('pulse'); }
+    else if (mid === 'modalS1c') $('confirmSplitBtn').classList.add('pulse');
+    else if (mid === 'modal2') { if (checked) $('confirmBtn2').classList.add('pulse'); else $('checkBtn').classList.add('pulse'); }
+    else if (mid === 'modal3') { if (signed) $('confirmBtn3').classList.add('pulse'); else $('signBtn').classList.add('pulse'); }
+  }
+  function wirePvActions(code){
+    var b;
+    if (code === 'C2') {
+      b = $('pvSlipBtn');
+      if (b) b.addEventListener('click', function(){
+        if (cur !== 1 || SCN[1].done || s1Step !== 1) return;
+        openPvModal('modalS1a');
+      });
+    } else if (code === 'F5') {
+      b = $('pvPickBtn');
+      if (b) b.addEventListener('click', function(){
+        if (cur !== 1 || SCN[1].done || s1Step !== 2) return;
+        openPvModal('modalS1b');
+      });
+    } else if (code === 'I1') {
+      b = $('pvSplitBtn');
+      if (b) b.addEventListener('click', function(){
+        if (cur !== 1 || SCN[1].done || s1Step !== 3) return;
+        openPvModal('modalS1c');
+      });
+    } else if (code === 'E4') {
+      b = $('pvLeaveBtn');
+      if (b) b.addEventListener('click', function(){
+        if (cur !== 2 || SCN[2].done) return;
+        openPvModal('modal2');
+        setHint(SCN[2].h2);
+      });
+    } else if (code === 'C3') {
+      b = $('pvPlanBtn');
+      if (b) b.addEventListener('click', function(){
+        if (cur !== 3 || SCN[3].done) return;
+        openPvModal('modal3');
+        setHint(SCN[3].h2);
+      });
+    }
+  }
+  // pulse the in-page action button of the current step/page (if any)
+  function syncPvPulse(){
+    ['pvSlipBtn','pvPickBtn','pvSplitBtn','pvLeaveBtn','pvPlanBtn'].forEach(function(id){
+      var b = $(id); if (b) b.classList.remove('pulse');
+    });
+    if (cur === 1 && !SCN[1].done) {
+      if (curPage === 'C2' && s1Step === 1) { var b1 = $('pvSlipBtn'); if (b1) b1.classList.add('pulse'); }
+      else if (curPage === 'F5' && s1Step === 2) { var b2 = $('pvPickBtn'); if (b2) b2.classList.add('pulse'); }
+      else if (curPage === 'I1' && s1Step === 3) { var b3 = $('pvSplitBtn'); if (b3) b3.classList.add('pulse'); }
+    } else if (cur === 2 && !SCN[2].done && curPage === 'E4') {
+      var b4 = $('pvLeaveBtn'); if (b4) b4.classList.add('pulse');
+    } else if (cur === 3 && !SCN[3].done && curPage === 'C3') {
+      var b5 = $('pvPlanBtn'); if (b5) b5.classList.add('pulse');
+    }
+  }
+  // re-render the current page body after a scenario completes on it
+  function refreshPvBody(){
+    if (curPage === 'ov' || !PV[curPage]) return;
+    $('pvBody').innerHTML = PV[curPage]();
+    wirePvActions(curPage);
+    syncPvPulse();
     postHeight();
   }
   function showPage(code){
@@ -838,13 +1184,26 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       tryBox.appendChild(b);
     });
     var ul = $('pvFuncs');
-    ul.innerHTML = '';
-    pg.funcs.forEach(function(f){
-      var li = document.createElement('li');
-      var tag = TAG_LABEL[f.t] ? '<span class="tag' + ((f.t === 'p1' || f.t === 'p2') ? ' ph' : '') + '">' + TAG_LABEL[f.t] + '</span>' : '';
-      li.innerHTML = escHtml(f.n) + tag + (f.note ? '<small>' + escHtml(f.note) + '</small>' : '');
-      ul.appendChild(li);
-    });
+    var body = $('pvBody');
+    var custom = false;
+    if (PV[code]) {
+      try { body.innerHTML = PV[code](); wirePvActions(code); custom = true; }
+      catch (err) { console.error(err); body.innerHTML = ''; }
+    }
+    if (custom) {
+      ul.innerHTML = '';
+      ul.style.display = 'none';
+    } else {
+      body.innerHTML = '';
+      ul.style.display = '';
+      ul.innerHTML = '';
+      pg.funcs.forEach(function(f){
+        var li = document.createElement('li');
+        var tag = TAG_LABEL[f.t] ? '<span class="tag' + ((f.t === 'p1' || f.t === 'p2') ? ' ph' : '') + '">' + TAG_LABEL[f.t] + '</span>' : '';
+        li.innerHTML = escHtml(f.n) + tag + (f.note ? '<small>' + escHtml(f.note) + '</small>' : '');
+        ul.appendChild(li);
+      });
+    }
     $('ovView').hidden = true;
     $('pageView').hidden = false;
     curPage = code;
@@ -879,6 +1238,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     $(id).hidden = true; document.body.style.overflow = '';
     if (!SCN[cur].done) setHint(SCN[cur].h1);
     if (cur === 1 && !SCN[1].done && !$('scnStep').hidden) $('scnStepBtn').classList.add('pulse');
+    syncPvPulse();
   }
   document.querySelectorAll('.modal-backdrop').forEach(function(m){
     m.addEventListener('click', function(e){ if (e.target === m) closeModal(m.id); });
@@ -1040,6 +1400,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       '<div class="feed-card"><div class="ic">✓</div><div><p>出勤已流入薪資，12 月薪資已更新<small>不用每月拼檔案</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:45</span></div>');
     document.getElementById('leaveCell').scrollIntoView({behavior:'smooth', block:'center'});
     completeScenario(2, '✓ 二、排班與薪資完成！', '班表、出勤、薪資都連動了。');
+    if (curPage === 'E4') refreshPvBody();
   });
 
   // ---- scenario 3: ortho instalments ----
@@ -1067,6 +1428,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       '<div class="feed-card"><div class="ic">✓</div><div><p>預收款 90,000 已綁定計畫，日結可對<small>預收與已實現每天都對得上</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:52</span></div>');
     document.getElementById('planBill').scrollIntoView({behavior:'smooth', block:'center'});
     completeScenario(3, '✓ 三個情境都完成了！', '植牙、排班、矯正分期都跑過一次了。');
+    if (curPage === 'C3' || curPage === 'D1') refreshPvBody();
   });
 
   // ---- reset all ----
