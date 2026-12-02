@@ -142,6 +142,22 @@ dialog .b{padding:20px}
 .ai-card h3{font-size:18px;margin:0}
 .ai-card small{display:block;color:var(--accent);font-weight:700;font-size:13px;margin-bottom:10px}
 .ai-card p{margin:0;color:var(--mute)}
+.persona-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+.persona-card{border:1px solid var(--line);border-radius:20px;padding:24px;background:#fff}
+.persona-card h3{font-size:18px;margin:0}
+.persona-head{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.persona-head img{width:100px;height:100px;border-radius:50%;object-fit:cover;flex:none}
+.persona-head h3{margin:0 0 6px}
+.persona-head p{margin:0;color:var(--mute)}
+.persona-card .need{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink);font-weight:700}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+.exp-card{border:1px solid var(--line);border-radius:20px;padding:24px;background:#fff}
+.exp-card h3{font-size:18px;margin:0 0 12px}
+.exp-card p{margin:0 0 8px;color:var(--mute)}
+.exp-card p:last-child{margin-bottom:0}
+.exp-card .to{color:#1f8a4c;font-weight:700}
+#persona .hd span,#exp .hd span{color:#1f8a4c}
+
 .gantt{overflow-x:auto}
 .g-inner{min-width:860px}
 .g-quarters,.g-months,.g-row{display:grid;grid-template-columns:150px repeat(14,1fr)}
@@ -162,7 +178,7 @@ dialog .b{padding:20px}
 .road-lists li{position:relative;padding-left:1.25em;margin-bottom:4px}
 .road-lists li::before{content:"•";position:absolute;left:0}
 html[lang="en"] .hd>span{display:none}
-@media(max-width:760px){.ov{grid-template-columns:1fr 1fr}.ov>div:nth-child(odd){border-left:0;padding-left:0}.scn-grid{grid-template-columns:1fr}.scn{grid-template-columns:1fr}.ai-grid{grid-template-columns:1fr}.road-lists{grid-template-columns:1fr}}
+@media(max-width:760px){.ov{grid-template-columns:1fr 1fr}.ov>div:nth-child(odd){border-left:0;padding-left:0}.scn-grid{grid-template-columns:1fr}.scn{grid-template-columns:1fr}.ai-grid,.persona-grid,.exp-grid{grid-template-columns:1fr}.road-lists{grid-template-columns:1fr}}
 
 .hero-img{margin-top:36px;border-radius:20px;overflow:hidden}
 .hero-img img{width:100%;display:block}
@@ -371,7 +387,7 @@ html[lang="en"] .hd>span{display:none}
  },
  "demo_p": {
   "zh": "不用看介紹，直接操作一次 — 點「新增療程」，跟著走一次植牙療程。",
-  "en": "Skip the intro \u2014 try it once yourself. Click \u201cNew treatment\u201d and walk through an implant treatment."
+  "en": "Skip the intro — try it once yourself. Click “New treatment” and walk through an implant treatment."
  },
  "demo_t": {
   "zh": "模擬操作：新增植牙療程",
@@ -379,7 +395,7 @@ html[lang="en"] .hd>span{display:none}
  },
  "demo_note": {
   "zh": "畫面為示意，數字皆為測試資料。",
-  "en": "Mock interface \u2014 all figures are test data."
+  "en": "Mock interface — all figures are test data."
  },
  "ai_eb": {
   "zh": "後續提供 · 預計 2027 年第 2–3 季",
@@ -476,6 +492,134 @@ html[lang="en"] .hd>span{display:none}
  "g_b3": {
   "zh": "2月20日–2028",
   "en": "Feb 20–2028"
+ },
+ "h_persona": {
+  "zh": "使用者角色<span class=\"dot\">.</span>",
+  "en": "User Personas<span class=\"dot\">.</span>"
+ },
+ "p1_n": {
+  "zh": "醫師",
+  "en": "Doctor"
+ },
+ "p1_d": {
+  "zh": "看診、開立治療計畫與同意書、挑選手術材料",
+  "en": "Sees patients, writes treatment plans and consent forms, picks surgical materials"
+ },
+ "p1_w": {
+  "zh": "耗材與拆帳自動算好，看診專注在病人身上",
+  "en": "Materials and splits calculated automatically, so the visit stays focused on the patient"
+ },
+ "p2_n": {
+  "zh": "牙助",
+  "en": "Dental Assistant"
+ },
+ "p2_d": {
+  "zh": "協助看診、領料與簽收手術材料、處理排班請假",
+  "en": "Assists in the chair, picks up and signs off surgical materials, handles leave requests"
+ },
+ "p2_w": {
+  "zh": "領料掃一下就好，請假不用人工對班表",
+  "en": "Scan a batch to take stock; no more matching leave against the roster by hand"
+ },
+ "p3_n": {
+  "zh": "櫃檯",
+  "en": "Front Desk"
+ },
+ "p3_d": {
+  "zh": "掛號、預約、批價收費、分期收款對帳",
+  "en": "Appointments, check-in, billing, and instalment collection"
+ },
+ "p3_w": {
+  "zh": "未完成療程與欠款不用人工追，系統主動提醒",
+  "en": "Unfinished treatments and outstanding balances surface on their own, no manual chasing"
+ },
+ "p4_n": {
+  "zh": "診所管理者",
+  "en": "Clinic Manager"
+ },
+ "p4_d": {
+  "zh": "營運報表、醫師拆帳、薪資、庫存、健保申報",
+  "en": "Operations reports, doctor splits, payroll, inventory, and NHI claims"
+ },
+ "p4_w": {
+  "zh": "一個畫面看完診所今天的狀況，數字即時",
+  "en": "The whole clinic at a glance, with numbers that are current"
+ },
+ "exp_eb": {
+  "zh": "預期目標 · 尚未量測",
+  "en": "Expected targets · Not yet measured"
+ },
+ "exp_h": {
+  "zh": "預期成效<span class=\"dot\">.</span>",
+  "en": "Expected Outcomes<span class=\"dot\">.</span>"
+ },
+ "exp_note": {
+  "zh": "以下為預期目標，待 MVP 上線後以試用診所數據驗證。",
+  "en": "Targets below, to be validated with pilot-clinic data after the MVP ships."
+ },
+ "exp1_t": {
+  "zh": "排班",
+  "en": "Scheduling"
+ },
+ "exp1_c": {
+  "zh": "現況：每月 Excel 人工班表 1.5+ 小時",
+  "en": "Now: 1.5+ hours a month rebuilding the roster in Excel"
+ },
+ "exp1_w": {
+  "zh": "預期：排班時間 −50%（試點目標）",
+  "en": "Target: scheduling time −50% (pilot target)"
+ },
+ "exp2_t": {
+  "zh": "庫存",
+  "en": "Inventory"
+ },
+ "exp2_c": {
+  "zh": "現況：~90% 庫存紀錄仍在紙上",
+  "en": "Now: ~90% of stock records still on paper"
+ },
+ "exp2_w": {
+  "zh": "預期：掃批號即時扣庫存，庫存數量即時可查",
+  "en": "Target: scan a batch to deduct stock, quantities visible in real time"
+ },
+ "exp3_t": {
+  "zh": "採購單",
+  "en": "Purchase Orders"
+ },
+ "exp3_c": {
+  "zh": "現況：~90% 採購單人工處理，雙人核對",
+  "en": "Now: ~90% of purchase orders handled by hand, checked by two people"
+ },
+ "exp3_w": {
+  "zh": "預期：採購單系統化，核對流程自動化",
+  "en": "Target: purchase orders in the system, the check runs automatically"
+ },
+ "exp4_t": {
+  "zh": "拆帳與欠款",
+  "en": "Splits & Balances"
+ },
+ "exp4_c": {
+  "zh": "現況：矯正收了兩年才發現療程沒做完",
+  "en": "Now: two years of ortho payments collected before anyone noticed the treatment was unfinished"
+ },
+ "exp4_w": {
+  "zh": "預期：未完成療程與欠款主動標示，即時可見",
+  "en": "Target: unfinished treatments and outstanding balances flagged automatically, visible at a glance"
+ },
+ "p1_alt": {
+  "zh": "醫師插圖",
+  "en": "Doctor illustration"
+ },
+ "p2_alt": {
+  "zh": "牙助插圖",
+  "en": "Dental assistant illustration"
+ },
+ "p3_alt": {
+  "zh": "櫃檯插圖",
+  "en": "Front desk illustration"
+ },
+ "p4_alt": {
+  "zh": "診所管理者插圖",
+  "en": "Clinic manager illustration"
  }
 }</script>
 <script src="../assets/i18n.js"></script>
@@ -552,11 +696,82 @@ html[lang="en"] .hd>span{display:none}
       <iframe class="scn-anim" src="../gaincome-anim/selfpay-anim.html?embed=1" title="矯正分期情境動畫" data-i18n-attr="title:scn3_anim_t" frameborder="0" scrolling="no"></iframe>
     </div>
   </section>
+  <section class="case" id="persona">
+    <div class="hd"><span>USER PERSONAS</span><h2 data-i18n-html="h_persona">使用者角色<span class="dot">.</span></h2></div>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <div class="persona-head">
+          <img src="../assets/gaincome-persona-doctor.png" alt="醫師插圖" data-i18n-attr="alt:p1_alt">
+          <div>
+            <h3 data-i18n="p1_n">醫師</h3>
+            <p data-i18n="p1_d">看診、開立治療計畫與同意書、挑選手術材料</p>
+          </div>
+        </div>
+        <p class="need" data-i18n="p1_w">耗材與拆帳自動算好，看診專注在病人身上</p>
+      </div>
+      <div class="persona-card">
+        <div class="persona-head">
+          <img src="../assets/gaincome-persona-assistant.png" alt="牙助插圖" data-i18n-attr="alt:p2_alt">
+          <div>
+            <h3 data-i18n="p2_n">牙助</h3>
+            <p data-i18n="p2_d">協助看診、領料與簽收手術材料、處理排班請假</p>
+          </div>
+        </div>
+        <p class="need" data-i18n="p2_w">領料掃一下就好，請假不用人工對班表</p>
+      </div>
+      <div class="persona-card">
+        <div class="persona-head">
+          <img src="../assets/gaincome-persona-frontdesk.png" alt="櫃檯插圖" data-i18n-attr="alt:p3_alt">
+          <div>
+            <h3 data-i18n="p3_n">櫃檯</h3>
+            <p data-i18n="p3_d">掛號、預約、批價收費、分期收款對帳</p>
+          </div>
+        </div>
+        <p class="need" data-i18n="p3_w">未完成療程與欠款不用人工追，系統主動提醒</p>
+      </div>
+      <div class="persona-card">
+        <div class="persona-head">
+          <img src="../assets/gaincome-persona-manager.png" alt="診所管理者插圖" data-i18n-attr="alt:p4_alt">
+          <div>
+            <h3 data-i18n="p4_n">診所管理者</h3>
+            <p data-i18n="p4_d">營運報表、醫師拆帳、薪資、庫存、健保申報</p>
+          </div>
+        </div>
+        <p class="need" data-i18n="p4_w">一個畫面看完診所今天的狀況，數字即時</p>
+      </div>
+    </div>
+  </section>
   <section class="case" id="demo">
     <div class="hd"><span data-i18n="demo_eb">模擬操作</span><h2 data-i18n="demo_h">產品展示</h2></div>
     <p class="demo-lead" data-i18n="demo_p">不用看介紹，直接操作一次 — 點「新增療程」，跟著走一次植牙療程。</p>
     <iframe class="demo-frame" src="../gaincome-demo/gaincome-demo.html?embed=1" title="模擬操作：新增植牙療程" data-i18n-attr="title:demo_t" frameborder="0" scrolling="no"></iframe>
     <p class="demo-note" data-i18n="demo_note">畫面為示意，數字皆為測試資料。</p>
+  </section>
+  <section class="case" id="exp">
+    <div class="hd"><span data-i18n="exp_eb">預期目標 · 尚未量測</span><h2 data-i18n-html="exp_h">預期成效<span class="dot">.</span></h2></div>
+    <p style="color:var(--mute);margin-bottom:24px" data-i18n="exp_note">以下為預期目標，待 MVP 上線後以試用診所數據驗證。</p>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <h3 data-i18n="exp1_t">排班</h3>
+        <p data-i18n="exp1_c">現況：每月 Excel 人工班表 1.5+ 小時</p>
+        <p class="to" data-i18n="exp1_w">預期：排班時間 −50%（試點目標）</p>
+      </div>
+      <div class="exp-card">
+        <h3 data-i18n="exp2_t">庫存</h3>
+        <p data-i18n="exp2_c">現況：~90% 庫存紀錄仍在紙上</p>
+        <p class="to" data-i18n="exp2_w">預期：掃批號即時扣庫存，庫存數量即時可查</p>
+      </div>
+      <div class="exp-card">
+        <h3 data-i18n="exp3_t">採購單</h3>
+        <p data-i18n="exp3_c">現況：~90% 採購單人工處理，雙人核對</p>
+        <p class="to" data-i18n="exp3_w">預期：採購單系統化，核對流程自動化</p>
+      </div>
+      <div class="exp-card">
+        <h3 data-i18n="exp4_t">拆帳與欠款</h3>
+        <p data-i18n="exp4_c">現況：矯正收了兩年才發現療程沒做完</p>
+        <p class="to" data-i18n="exp4_w">預期：未完成療程與欠款主動標示，即時可見</p>
+      </div>
+    </div>
   </section>
   <section class="case" id="ai">
     <div class="hd"><span data-i18n="ai_eb">後續提供 · 預計 2027 年第 2–3 季</span><h2 data-i18n="h_ai">AI 功能：正式上線後陸續加入</h2></div>
