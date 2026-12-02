@@ -157,10 +157,11 @@ dialog .b{padding:20px}
 .exp-card p:last-child{margin-bottom:0}
 .exp-card .to{color:#1f8a4c;font-weight:700}
 #persona .hd span,#exp .hd span{color:#1f8a4c}
+#exp .hd{margin-bottom:16px}
 
 .gantt{overflow-x:auto}
-.g-inner{min-width:860px}
-.g-quarters,.g-months,.g-row{display:grid;grid-template-columns:150px repeat(14,1fr)}
+.g-inner{min-width:560px}
+.g-quarters,.g-months,.g-row{display:grid;grid-template-columns:150px repeat(8,1fr)}
 .g-quarters span{background:#1f8a4c;color:#fff;font-weight:700;text-align:center;padding:6px 4px;font-size:13px}
 .g-quarters span:first-child{background:none}
 .g-months{background:#efefef}
@@ -258,8 +259,8 @@ html[lang="en"] .hd>span{display:none}
   "en": "Background & Problem<span class=\"dot\">.</span>"
  },
  "bg_p": {
-  "zh": "診所日常仰賴 Excel 與紙本作業，標準系統僅涵蓋約一成工作，其餘仍需人工處理。從月底補登紀錄、雙人核對採購單，到矯正療程收費與進度不同步，皆增加作業負擔與管理風險。",
-  "en": "Daily work at the clinic relies on Excel and paper. The standard system covers only about 10% of the work; the rest is manual. From month-end record re-entry and two-person purchase-order checks to orthodontic fees falling out of sync with treatment progress, it all adds workload and management risk."
+  "zh": "診所日常仰賴 Excel 與紙本作業，標準系統僅涵蓋約一成工作，其餘仍需人工處理。從月底補登紀錄、雙人核對進貨單，到矯正療程收費與進度不同步，皆增加作業負擔與管理風險。",
+  "en": "Daily work at the clinic relies on Excel and paper. The standard system covers only about 10% of the work; the rest is manual. From month-end record re-entry and two-person goods-receipt checks to orthodontic fees falling out of sync with treatment progress, it all adds workload and management risk."
  },
  "stat1_b": {
   "zh": "1.5+ 小時",
@@ -282,8 +283,8 @@ html[lang="en"] .hd>span{display:none}
   "en": "~90%"
  },
  "stat3_s": {
-  "zh": "採購單人工處理",
-  "en": "of purchase orders handled by hand"
+  "zh": "進貨單人工處理",
+  "en": "of goods receipts handled by hand"
  },
  "h_research": {
   "zh": "前期研究",
@@ -446,8 +447,8 @@ html[lang="en"] .hd>span{display:none}
   "en": "<li>Go live, add AI</li><li>Live NHI claims</li><li>AI assistants</li><li>Owner reports</li><li>Grow to more clinics</li><li>Small chains</li><li>Multiple branches</li><li>Lab work orders</li>"
  },
  "g_months": {
-  "zh": "<span></span><span>12月</span><span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span><span>6月</span><span>7月</span><span>8月</span><span>9月</span><span>10月</span><span>11月</span><span>12月</span><span>2028</span>",
-  "en": "<span></span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>2028</span>"
+  "zh": "<span></span><span>12月</span><span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span><span>6月</span><span>7月</span>",
+  "en": "<span></span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span>"
  },
  "g_b1": {
   "zh": "12月",
@@ -514,16 +515,12 @@ html[lang="en"] .hd>span{display:none}
   "en": "The whole clinic at a glance, with numbers that are current"
  },
  "exp_eb": {
-  "zh": "預期目標 · 待 MVP 上線後作數據驗證",
-  "en": "Expected targets · To be validated with data after the MVP launches"
+  "zh": "待 MVP 上線後作數據驗證",
+  "en": "To be validated with data after the MVP launches"
  },
  "exp_h": {
   "zh": "預期成效<span class=\"dot\">.</span>",
   "en": "Expected Outcomes<span class=\"dot\">.</span>"
- },
- "exp_note": {
-  "zh": "以下為預期目標，待 MVP 上線後以試用診所數據驗證。",
-  "en": "Targets below, to be validated with pilot-clinic data after the MVP ships."
  },
  "exp1_t": {
   "zh": "排班",
@@ -550,16 +547,16 @@ html[lang="en"] .hd>span{display:none}
   "en": "Target: scan a batch to deduct stock, quantities visible in real time"
  },
  "exp3_t": {
-  "zh": "採購單",
-  "en": "Purchase Orders"
+  "zh": "進貨單",
+  "en": "Goods Receipts"
  },
  "exp3_c": {
-  "zh": "現況：~90% 採購單人工處理，雙人核對",
-  "en": "Now: ~90% of purchase orders handled by hand, checked by two people"
+  "zh": "現況：~90% 進貨單人工處理，雙人核對",
+  "en": "Now: ~90% of goods receipts handled by hand, checked by two people"
  },
  "exp3_w": {
-  "zh": "預期：採購單系統化，核對流程自動化",
-  "en": "Target: purchase orders in the system, the check runs automatically"
+  "zh": "預期：進貨單系統化，核對流程自動化",
+  "en": "Target: goods receipts in the system, the check runs automatically"
  },
  "exp4_t": {
   "zh": "拆帳與欠款",
@@ -690,11 +687,11 @@ html[lang="en"] .hd>span{display:none}
   </section>
   <section class="case" id="background">
     <div class="hd"><span>BACKGROUND</span><h2 data-i18n-html="h_bg">背景與問題<span class="dot">.</span></h2></div>
-    <p data-i18n="bg_p">診所日常仰賴 Excel 與紙本作業，標準系統僅涵蓋約一成工作，其餘仍需人工處理。從月底補登紀錄、雙人核對採購單，到矯正療程收費與進度不同步，皆增加作業負擔與管理風險。</p>
+    <p data-i18n="bg_p">診所日常仰賴 Excel 與紙本作業，標準系統僅涵蓋約一成工作，其餘仍需人工處理。從月底補登紀錄、雙人核對進貨單，到矯正療程收費與進度不同步，皆增加作業負擔與管理風險。</p>
     <div class="stats" style="margin-top:28px">
       <div><b data-i18n="stat1_b">1.5+ 小時</b><span data-i18n="stat1_s">每月 Excel 人工班表耗時</span></div>
       <div><b data-i18n="stat2_b">~90%</b><span data-i18n="stat2_s">庫存紀錄仍在紙上</span></div>
-      <div><b data-i18n="stat3_b">~90%</b><span data-i18n="stat3_s">採購單人工處理</span></div>
+      <div><b data-i18n="stat3_b">~90%</b><span data-i18n="stat3_s">進貨單人工處理</span></div>
     </div>
     <h3 class="sub vline" data-i18n="h_research">前期研究</h3>
     <p data-i18n="res_lead">2026 年 11 月訪談一間使用樂晴的獨立牙醫診所，受訪者負責行政、帳務與管理。目標客群為開業多年、擁有 2 位以上醫師，且提供植牙、矯正等自費療程的獨立健保診所，全台共 7,128 間。</p>
@@ -792,8 +789,7 @@ html[lang="en"] .hd>span{display:none}
     <p class="demo-note" data-i18n="demo_note">畫面為示意，數字皆為測試資料。</p>
   </section>
   <section class="case" id="exp">
-    <div class="hd"><span data-i18n="exp_eb">預期目標 · 待 MVP 上線後作數據驗證</span><h2 data-i18n-html="exp_h">預期成效<span class="dot">.</span></h2></div>
-    <p style="color:var(--mute);margin-bottom:24px" data-i18n="exp_note">以下為預期目標，待 MVP 上線後以試用診所數據驗證。</p>
+    <div class="hd"><span data-i18n="exp_eb">待 MVP 上線後作數據驗證</span><h2 data-i18n-html="exp_h">預期成效<span class="dot">.</span></h2></div>
     <div class="exp-grid">
       <div class="exp-card">
         <h3 data-i18n="exp1_t">排班</h3>
@@ -806,9 +802,9 @@ html[lang="en"] .hd>span{display:none}
         <p class="to" data-i18n="exp2_w">預期：掃批號即時扣庫存，庫存數量即時可查</p>
       </div>
       <div class="exp-card">
-        <h3 data-i18n="exp3_t">採購單</h3>
-        <p data-i18n="exp3_c">現況：~90% 採購單人工處理，雙人核對</p>
-        <p class="to" data-i18n="exp3_w">預期：採購單系統化，核對流程自動化</p>
+        <h3 data-i18n="exp3_t">進貨單</h3>
+        <p data-i18n="exp3_c">現況：~90% 進貨單人工處理，雙人核對</p>
+        <p class="to" data-i18n="exp3_w">預期：進貨單系統化，核對流程自動化</p>
       </div>
       <div class="exp-card">
         <h3 data-i18n="exp4_t">拆帳與欠款</h3>
@@ -829,8 +825,8 @@ html[lang="en"] .hd>span{display:none}
   <section class="case" id="roadmap">
     <div class="hd"><span>ROADMAP</span><h2 data-i18n-html="h_road">產品路線<span class="dot">.</span></h2></div>
     <div class="gantt"><div class="g-inner">
-      <div class="g-quarters"><span></span><span style="grid-column:span 1">2026 Q4</span><span style="grid-column:span 3">2027 Q1</span><span style="grid-column:span 3">2027 Q2</span><span style="grid-column:span 3">2027 Q3</span><span style="grid-column:span 3">2027 Q4</span><span style="grid-column:span 1">2028</span></div>
-      <div class="g-months" data-i18n-html="g_months"><span></span><span>12月</span><span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span><span>6月</span><span>7月</span><span>8月</span><span>9月</span><span>10月</span><span>11月</span><span>12月</span><span>2028</span></div>
+      <div class="g-quarters"><span></span><span style="grid-column:span 1">2026 Q4</span><span style="grid-column:span 3">2027 Q1</span><span style="grid-column:span 3">2027 Q2</span><span style="grid-column:span 1">2027 Q3</span></div>
+      <div class="g-months" data-i18n-html="g_months"><span></span><span>12月</span><span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span><span>6月</span><span>7月</span></div>
       <div class="g-row"><div class="g-phase" data-i18n="rd1_t">MVP</div><div class="g-bar b1" data-i18n="g_b1">12月</div></div>
       <div class="g-row"><div class="g-phase" data-i18n="rd2_t">Phase 1</div><div class="g-bar b2" data-i18n="g_b2">1–3月</div></div>
       <div class="g-row"><div class="g-phase" data-i18n="rd3_t">Phase 2 &amp; Growth</div><div class="g-bar b3" data-i18n="g_b3">3月1日~7月</div></div>
