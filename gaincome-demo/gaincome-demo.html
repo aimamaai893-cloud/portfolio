@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GainCome 診健康 — 模擬操作：新增植牙療程</title>
+<title>GainCome 診健康 — 模擬操作：植牙、排班、矯正分期</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -41,6 +41,32 @@ select,input{font-family:inherit;font-size:15px}
 /* embed mode: inside the portfolio page iframe — hide the demo's own brand + footer */
 body.embed .brand{display:none}
 body.embed .foot{display:none}
+/* ---------- scenario tabs ---------- */
+.scn-tabs{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.scn-tabs .lbl{font-size:14px;color:var(--muted);font-weight:700;letter-spacing:.08em}
+.scn-tab{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:99px;padding:7px 16px;font-size:14px;font-weight:700}
+.scn-tab.active{background:var(--l800);border-color:var(--l800);color:#fff}
+.scn-tab.done{border-color:var(--l300);color:var(--l800);background:var(--l50)}
+.scn-tab.done::after{content:" \2713"}
+/* completion banner */
+.done-banner{margin-top:16px;background:var(--l800);color:#fff;border-radius:16px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;animation:slidein .45s ease}
+.done-banner[hidden]{display:none}
+.done-banner p{font-size:16px;font-weight:700}
+.done-banner small{display:block;font-weight:400;font-size:14px;opacity:.92;margin-top:2px}
+.done-banner .btn{background:#fff;color:var(--l800);border-color:#fff}
+/* schedule grid */
+.sched{display:grid;grid-template-columns:74px repeat(5,1fr);gap:6px;margin-top:12px;font-size:13px}
+.sched .hd{color:var(--muted);text-align:center;padding:4px 0;font-weight:500}
+.sched .who{font-weight:700;display:flex;align-items:center}
+.sched .cell{background:#DCE9DC;border-radius:8px;min-height:34px}
+.sched .cell.off{background:var(--sunk)}
+.sched .cell.leave{background:#FDF1E6;border:1.5px dashed #E8A25C;color:#B45309;font-weight:700;display:flex;align-items:center;justify-content:center}
+/* payroll */
+.pay-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--sunk);font-size:15px}
+.pay-row:last-child{border-bottom:0}
+.pay-row .tag{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--l100);color:var(--l800)}
+.pay-row .tag.sync{background:#FDF1E6;color:#B45309}
+
 
 /* ---------- shell ---------- */
 .shell{max-width:1200px;margin:0 auto;padding:24px;display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start}
@@ -187,6 +213,11 @@ tr:last-child td{border-bottom:0}
   </aside>
 
   <main>
+    <div class="scn-tabs"><span class="lbl">情境</span>
+      <button class="scn-tab active" type="button" data-scn="1">植牙情境</button>
+      <button class="scn-tab" type="button" data-scn="2">排班情境</button>
+      <button class="scn-tab" type="button" data-scn="3">矯正分期情境</button>
+    </div>
     <div class="page-head">
       <div>
         <h1>早安，林院長<span class="date">11 月 26 日（三）</span></h1>
@@ -195,8 +226,12 @@ tr:last-child td{border-bottom:0}
       <button id="newBtn" class="btn primary pulse" type="button">+ 新增療程</button>
     </div>
 
-    <div class="demo-note"><b>模擬操作：</b>點「新增療程」，跟著走一次植牙療程 — 療程 → 掃批號 → 扣庫存 → 拆帳，數字會自己跟著走。畫面為示意，數字皆為測試資料。</div>
+    <div class="demo-note" id="demoNote"><b>模擬操作：</b>點「新增療程」，跟著走一次植牙療程 — 療程 → 掃批號 → 扣庫存 → 拆帳，數字會自己跟著走。畫面為示意，數字皆為測試資料。</div>
 
+    <div class="done-banner" id="doneBanner" hidden>
+      <div><p id="doneTitle"></p><small id="doneSub"></small></div>
+      <button id="nextScnBtn" class="btn" type="button"></button>
+    </div>
     <div class="feed" id="feed"></div>
 
     <div class="stats">
@@ -231,6 +266,13 @@ tr:last-child td{border-bottom:0}
     <div class="grid2">
       <section class="card">
         <h2>療程帳<small>每一筆療程，都有張帳</small></h2>
+        <div class="bill" id="planBill" hidden>
+          <div class="bill-h"><b>矯正分期計畫 · 王小明<span class="new-tag">剛建立</span></b><span>11/26 10:52</span></div>
+          <div class="row"><span>矯正療程 · 計畫總額</span><span class="amt">120,000</span></div>
+          <div class="row"><span>第 1 期（已收）</span><span class="amt">30,000</span></div>
+          <div class="row"><span>第 2–4 期（預收，已綁定計畫）</span><span class="amt">90,000</span></div>
+          <div class="row total"><span>計畫總額</span><span class="amt">120,000</span></div>
+        </div>
         <div class="bill" id="newBill" hidden>
           <div class="bill-h"><b>#37 人工植牙（單顆）<span class="new-tag">剛建立</span></b><span>11/26 10:42</span></div>
           <div class="row"><span>王小明 P000102 · 自費</span></div>
@@ -259,6 +301,28 @@ tr:last-child td{border-bottom:0}
         <div class="stock-row"><span>可吸收線 4-0</span><span><span class="n">1</span> 盒 <span class="low">低於安全庫存 · 已加入貨單</span></span></div>
         <div class="stock-row"><span>植體癒合帽</span><span><span class="n">15</span> 個</span></div>
         <p class="meta" style="margin-top:12px">療程確認用掉的材料，庫存自動扣除，不用月底再打字。</p>
+      </section>
+    </div>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>本週班表<small>12/1（一）– 12/5（五） · <span id="leaveCount">待處理請假 1</span></small></h2>
+        <div class="sched">
+          <span></span><span class="hd">12/1 一</span><span class="hd">12/2 二</span><span class="hd">12/3 三</span><span class="hd">12/4 四</span><span class="hd">12/5 五</span>
+          <span class="who">陳柏宇</span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span>
+          <span class="who">許雅婷</span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell off"></span>
+          <span class="who">許佳玲</span><span class="cell"></span><span class="cell"></span><span class="cell" id="leaveCell"></span><span class="cell"></span><span class="cell"></span>
+          <span class="who">林○志</span><span class="cell"></span><span class="cell off"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span>
+        </div>
+        <p class="meta" style="margin-top:12px">醫師與員工同一張班表，請假、換班都在系統內。</p>
+      </section>
+      <section class="card">
+        <h2>12 月薪資<small>出勤對上排班，直接流入薪資</small></h2>
+        <div class="pay-row"><span>陳柏宇（醫師）</span><span class="tag">已同步</span></div>
+        <div class="pay-row"><span>許雅婷（醫師）</span><span class="tag">已同步</span></div>
+        <div class="pay-row"><span>許佳玲（牙助）</span><span class="tag sync" id="payTag">待同步</span></div>
+        <div class="pay-row"><span>林○志（櫃檯）</span><span class="tag">已同步</span></div>
+        <p class="meta" style="margin-top:12px" id="payMeta">打卡對上排班，出勤直接流入薪資，不用每月拼檔案。</p>
       </section>
     </div>
   </main>
@@ -309,44 +373,192 @@ tr:last-child td{border-bottom:0}
   </div>
 </div>
 
+<div class="modal-backdrop" id="modal2" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal2Title">
+    <h2 id="modal2Title">請假申請</h2>
+    <p class="msub">請假在系統內申請，班表、出勤、薪資一次連動。</p>
+    <form id="leaveForm">
+      <div class="field">
+        <label for="fStaff">員工 <span class="req">*</span></label>
+        <select id="fStaff"><option>許佳玲（牙助）</option><option>陳柏宇（醫師）</option><option>林○志（櫃檯）</option></select>
+      </div>
+      <div class="field">
+        <label for="fDate">日期 <span class="req">*</span></label>
+        <select id="fDate"><option>12/3（三）</option><option>12/4（四）</option><option>12/5（五）</option></select>
+      </div>
+      <div class="field">
+        <label for="fType">假別 <span class="req">*</span></label>
+        <select id="fType"><option>特休 1 天</option><option>病假 1 天</option><option>事假 1 天</option></select>
+      </div>
+      <div class="field">
+        <label>班表衝突檢查 <span class="req">*</span></label>
+        <button id="checkBtn" class="btn primary" type="button">檢查班表</button>
+        <div class="scan-ok" id="checkOk">✓ 12/3 無診次衝突，班表可排</div>
+      </div>
+      <div class="mini-bill">
+        <div class="row"><span>請假</span><span class="amt">許佳玲 · 12/3 特休 1 天</span></div>
+        <div class="row"><span>班表</span><span class="amt">自動更新</span></div>
+        <div class="row"><span>出勤</span><span class="amt">同步到薪資</span></div>
+        <div class="row total"><span>結果</span><span class="amt">班表、出勤、薪資一次連動</span></div>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelBtn2" class="btn ghost" type="button">取消</button>
+        <button id="confirmBtn2" class="btn primary" type="submit" disabled>確認送出</button>
+      </div>
+      <p class="fine">先檢查班表，才能確認送出。</p>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal3" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal3Title">
+    <h2 id="modal3Title">建立分期計畫</h2>
+    <p class="msub">分期一次排定，每筆付款綁定計畫，預收款每天對得上。</p>
+    <form id="planForm">
+      <div class="field">
+        <label for="fPatient3">病患 <span class="req">*</span></label>
+        <select id="fPatient3"><option>王小明</option><option>林○志</option><option>陳小婷</option></select>
+      </div>
+      <div class="field">
+        <label for="fTx3">療程 <span class="req">*</span></label>
+        <select id="fTx3"><option>矯正</option><option>人工植牙（單顆）</option></select>
+      </div>
+      <div class="field">
+        <label for="fTotal3">總額 <span class="req">*</span></label>
+        <input id="fTotal3" type="text" value="120,000" readonly>
+      </div>
+      <div class="field">
+        <label for="fInst3">分期 <span class="req">*</span></label>
+        <select id="fInst3"><option>4 期，每期 30,000</option><option>6 期，每期 20,000</option><option>12 期，每期 10,000</option></select>
+      </div>
+      <div class="field">
+        <label>同意書 <span class="req">*</span></label>
+        <button id="signBtn" class="btn primary" type="button">平板簽署</button>
+        <div class="scan-ok" id="signOk">✓ 同意書已在平板簽署</div>
+      </div>
+      <div class="mini-bill">
+        <div class="row"><span>計畫總額</span><span class="amt">120,000</span></div>
+        <div class="row"><span>第 1 期（已收）</span><span class="amt">30,000</span></div>
+        <div class="row"><span>第 2–4 期（預收）</span><span class="amt">90,000</span></div>
+        <div class="row total"><span>預收款已綁定計畫</span><span class="amt">90,000</span></div>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelBtn3" class="btn ghost" type="button">取消</button>
+        <button id="confirmBtn3" class="btn primary" type="submit" disabled>確認建立</button>
+      </div>
+      <p class="fine">先平板簽署，才能確認建立。</p>
+    </form>
+  </div>
+</div>
+
 <div class="foot"><span>GainCome 診健康 · 模擬操作畫面，數字皆為測試資料</span><span>LINE：@713obfoa</span></div>
 
 <script>
 (function(){
   if (new URLSearchParams(location.search).get('embed') === '1') document.body.classList.add('embed');
-  var done = false, scanned = false;
   var $ = function(id){ return document.getElementById(id); };
   var fmt = function(n){ return n.toLocaleString('en-US'); };
-  var hint = $('stepHint'), modal = $('modal'), newBtn = $('newBtn');
+  var hint = $('stepHint'), newBtn = $('newBtn'), note = $('demoNote'), banner = $('doneBanner');
   function postHeight(){
     if (window.parent !== window) {
-      // body.scrollHeight (not documentElement): the <html> element stretches to
-      // the iframe viewport, so posting its height feeds back into itself.
       window.parent.postMessage({type:'gaincome-demo-height', height: document.body.scrollHeight}, '*');
     }
   }
   window.addEventListener('load', postHeight);
   window.addEventListener('resize', postHeight);
-
   function setHint(html){ hint.innerHTML = html; }
-
-  newBtn.addEventListener('click', function(){
-    if (done) return;
-    modal.hidden = false;
-    newBtn.classList.remove('pulse');
-    setHint('<b>步驟 2 / 3</b>：掃描植體批號');
-    document.body.style.overflow = 'hidden';
-  });
-
-  $('cancelBtn').addEventListener('click', closeModal);
-  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) closeModal(); });
-  function closeModal(){
-    modal.hidden = true;
-    document.body.style.overflow = '';
-    if (!done) setHint('<b>步驟 1 / 3</b>：點「新增療程」');
+  function addFeed(html){
+    $('feed').insertAdjacentHTML('beforeend', html);
   }
 
+  // ---- scenarios ----
+  var SCN = {
+    1: { name:'植牙情境', btn:'+ 新增療程', doneLabel:'已建立 #37', modal:'modal',
+      note:'<b>模擬操作：</b>點「新增療程」，跟著走一次植牙療程 — 療程 → 掃批號 → 扣庫存 → 拆帳，數字會自己跟著走。畫面為示意，數字皆為測試資料。',
+      h1:'<b>步驟 1 / 3</b>：點「新增療程」', h2:'<b>步驟 2 / 3</b>：掃描植體批號', done:false },
+    2: { name:'排班情境', btn:'+ 請假申請', doneLabel:'已送出 ✓', modal:'modal2',
+      note:'<b>模擬操作：</b>點「請假申請」，跟著走一次排班請假 — 請假在系統內申請，班表、出勤、薪資一次連動。畫面為示意，數字皆為測試資料。',
+      h1:'<b>步驟 1 / 3</b>：點「請假申請」', h2:'<b>步驟 2 / 3</b>：檢查班表有沒有衝突', done:false },
+    3: { name:'矯正分期情境', btn:'+ 建立分期計畫', doneLabel:'已建立 ✓', modal:'modal3',
+      note:'<b>模擬操作：</b>點「建立分期計畫」，跟著走一次矯正分期 — 分期一次排定，每筆付款綁定計畫，預收款每天對得上。畫面為示意，數字皆為測試資料。',
+      h1:'<b>步驟 1 / 3</b>：點「建立分期計畫」', h2:'<b>步驟 2 / 3</b>：平板簽署同意書', done:false },
+  };
+  var cur = 1;
+  var tabs = document.querySelectorAll('.scn-tab');
+
+  function setScenario(n){
+    cur = n;
+    var sc = SCN[n];
+    tabs.forEach(function(t){
+      var m = +t.getAttribute('data-scn');
+      t.classList.toggle('active', m === n);
+      t.classList.toggle('done', SCN[m].done);
+    });
+    banner.hidden = true;
+    note.innerHTML = sc.note;
+    if (sc.done) {
+      newBtn.disabled = true;
+      newBtn.textContent = sc.doneLabel;
+      newBtn.classList.remove('pulse');
+      setHint('<b>已完成</b>：這個情境跑過了 — 點「重新操作」可以再玩一次');
+    } else {
+      newBtn.disabled = false;
+      newBtn.textContent = sc.btn;
+      newBtn.classList.add('pulse');
+      setHint(sc.h1);
+    }
+    postHeight();
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ setScenario(+t.getAttribute('data-scn')); });
+  });
+
+  // ---- modal helpers ----
+  function openModal(id){ $(id).hidden = false; document.body.style.overflow = 'hidden'; }
+  function closeModal(id){
+    $(id).hidden = true; document.body.style.overflow = '';
+    if (!SCN[cur].done) setHint(SCN[cur].h1);
+  }
+  document.querySelectorAll('.modal-backdrop').forEach(function(m){
+    m.addEventListener('click', function(e){ if (e.target === m) closeModal(m.id); });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-backdrop').forEach(function(m){ if (!m.hidden) closeModal(m.id); });
+    }
+  });
+
+  // ---- completion banner ----
+  function completeScenario(n, title, sub){
+    SCN[n].done = true;
+    document.querySelector('.scn-tab[data-scn="' + n + '"]').classList.add('done');
+    $('doneTitle').textContent = title;
+    $('doneSub').textContent = sub;
+    var nb = $('nextScnBtn');
+    if (n < 3) {
+      nb.textContent = '下一個情境：' + SCN[n + 1].name + ' →';
+      nb.onclick = function(){ setScenario(n + 1); window.scrollTo({top:0, behavior:'smooth'}); };
+    } else {
+      nb.textContent = '重新操作';
+      nb.onclick = resetAll;
+    }
+    banner.hidden = false;
+    setHint('<b>完成！</b>' + sub);
+    postHeight();
+  }
+
+  // ---- primary action button ----
+  newBtn.addEventListener('click', function(){
+    var sc = SCN[cur];
+    if (sc.done) return;
+    openModal(sc.modal);
+    newBtn.classList.remove('pulse');
+    setHint(sc.h2);
+  });
+
+  // ---- scenario 1: implant ----
+  var scanned = false;
+  $('cancelBtn').addEventListener('click', function(){ closeModal('modal'); });
   $('scanBtn').addEventListener('click', function(){
     if (scanned) return;
     scanned = true;
@@ -355,53 +567,113 @@ tr:last-child td{border-bottom:0}
     $('confirmBtn').disabled = false;
     setHint('<b>步驟 3 / 3</b>：點「確認建立」');
   });
-
   $('txForm').addEventListener('submit', function(e){
     e.preventDefault();
-    if (!scanned || done) return;
-    done = true;
-    closeModal();
-    setHint('<b>完成！</b>療程、庫存、拆帳都更新了 — 點「重新操作」可以再玩一次');
+    if (!scanned || SCN[1].done) return;
+    closeModal('modal');
     newBtn.disabled = true;
     newBtn.textContent = '已建立 #37';
     newBtn.classList.remove('pulse');
-    // show the new bill
     $('newBill').hidden = false;
-    // inventory 12 -> 11
     $('invImplant').textContent = '11';
-    // revenue +85,000
     var rev = $('revVal'); rev.textContent = fmt(1286400 + 85000);
     $('statRev').classList.add('flash');
-    // split +19,140
-    var sp = $('splitChen'); sp.textContent = fmt(286200 + 19140);
+    $('splitChen').textContent = fmt(286200 + 19140);
     $('barChen').style.width = '100%';
-    // feed notifications
-    var feed = $('feed');
-    feed.innerHTML =
-      '<div class="feed-card"><div class="ic">✓</div><div><p>陳柏宇醫師拆帳 +19,140<small>扣材料後 30%，已計入本月薪資</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:42</span></div>' +
-      '<div class="feed-card"><div class="ic">✓</div><div><p>庫存：植體 12 → 11 盒<small>批號 LT261-0457 已扣庫存</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:42</span></div>';
+    addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>陳柏宇醫師拆帳 +19,140<small>扣材料後 30%，已計入本月薪資</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:42</span></div>' +
+      '<div class="feed-card"><div class="ic">✓</div><div><p>庫存：植體 12 → 11 盒<small>批號 LT261-0457 已扣庫存</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:42</span></div>');
     document.getElementById('newBill').scrollIntoView({behavior:'smooth', block:'center'});
-    postHeight();
+    completeScenario(1, '✓ 植牙情境完成！', '療程、庫存、拆帳都更新了。');
   });
 
-  $('resetBtn').addEventListener('click', function(){
-    done = false; scanned = false;
+  // ---- scenario 2: scheduling / leave ----
+  var checked = false;
+  $('cancelBtn2').addEventListener('click', function(){ closeModal('modal2'); });
+  $('checkBtn').addEventListener('click', function(){
+    if (checked) return;
+    checked = true;
+    $('checkOk').classList.add('show');
+    $('confirmBtn2').disabled = false;
+    setHint('<b>步驟 3 / 3</b>：點「確認送出」');
+  });
+  $('leaveForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!checked || SCN[2].done) return;
+    closeModal('modal2');
+    newBtn.disabled = true;
+    newBtn.textContent = '已送出 ✓';
+    newBtn.classList.remove('pulse');
+    var cell = $('leaveCell');
+    cell.classList.add('leave');
+    cell.textContent = '請假';
+    $('leaveCount').textContent = '待處理請假 0';
+    var tag = $('payTag');
+    tag.textContent = '已同步';
+    tag.classList.remove('sync');
+    $('payMeta').textContent = '許佳玲 12/3 特休已同步到 12 月薪資。';
+    addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>許佳玲 12/3 特休已核准，班表已更新<small>班表、出勤、薪資一次連動</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:45</span></div>' +
+      '<div class="feed-card"><div class="ic">✓</div><div><p>出勤已流入薪資，12 月薪資已更新<small>不用每月拼檔案</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:45</span></div>');
+    document.getElementById('leaveCell').scrollIntoView({behavior:'smooth', block:'center'});
+    completeScenario(2, '✓ 排班情境完成！', '班表、出勤、薪資都連動了。');
+  });
+
+  // ---- scenario 3: ortho instalments ----
+  var signed = false;
+  $('cancelBtn3').addEventListener('click', function(){ closeModal('modal3'); });
+  $('signBtn').addEventListener('click', function(){
+    if (signed) return;
+    signed = true;
+    $('signOk').classList.add('show');
+    $('confirmBtn3').disabled = false;
+    setHint('<b>步驟 3 / 3</b>：點「確認建立」');
+  });
+  $('planForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!signed || SCN[3].done) return;
+    closeModal('modal3');
+    newBtn.disabled = true;
+    newBtn.textContent = '已建立 ✓';
+    newBtn.classList.remove('pulse');
+    $('planBill').hidden = false;
+    addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>矯正分期計畫已建立，4 期一次排定<small>王小明 · 總額 120,000，每期 30,000</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:52</span></div>' +
+      '<div class="feed-card"><div class="ic">✓</div><div><p>預收款 90,000 已綁定計畫，日結可對<small>預收與已實現每天都對得上</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:52</span></div>');
+    document.getElementById('planBill').scrollIntoView({behavior:'smooth', block:'center'});
+    completeScenario(3, '✓ 三個情境都完成了！', '植牙、排班、矯正分期都跑過一次了。');
+  });
+
+  // ---- reset all ----
+  function resetAll(){
+    scanned = false; checked = false; signed = false;
     $('fBatch').value = '';
     $('scanOk').classList.remove('show');
     $('confirmBtn').disabled = true;
+    $('checkOk').classList.remove('show');
+    $('confirmBtn2').disabled = true;
+    $('signOk').classList.remove('show');
+    $('confirmBtn3').disabled = true;
     $('newBill').hidden = true;
+    $('planBill').hidden = true;
     $('invImplant').textContent = '12';
     $('revVal').textContent = fmt(1286400);
     $('splitChen').textContent = fmt(286200);
     $('statRev').classList.remove('flash');
+    var cell = $('leaveCell');
+    cell.classList.remove('leave');
+    cell.textContent = '';
+    $('leaveCount').textContent = '待處理請假 1';
+    var tag = $('payTag');
+    tag.textContent = '待同步';
+    tag.classList.add('sync');
+    $('payMeta').textContent = '打卡對上排班，出勤直接流入薪資，不用每月拼檔案。';
     $('feed').innerHTML = '';
-    newBtn.disabled = false;
-    newBtn.textContent = '+ 新增療程';
-    newBtn.classList.add('pulse');
-    setHint('<b>步驟 1 / 3</b>：點「新增療程」');
+    banner.hidden = true;
+    SCN[1].done = SCN[2].done = SCN[3].done = false;
+    setScenario(1);
     window.scrollTo({top:0, behavior:'smooth'});
-    postHeight();
-  });
+  }
+  $('resetBtn').addEventListener('click', resetAll);
+
+  setScenario(1);
 })();
 </script>
 </body>
