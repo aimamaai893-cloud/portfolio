@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 直播電商營運助理｜Laly Chang 作品集</title>
 <meta name="description" content="AI 直播電商營運助理｜Laly Chang，網站與平台設計">
-<meta name="theme-color" content="#6c5ce7">
+<meta name="theme-color" content="#ff792e">
 <script>document.documentElement.classList.add("i18n-pending")</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c5ce7'/%3E%3Ctext x='32' y='44' font-size='36' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3EL.%3C/text%3E%3C/svg%3E">
 <style>
 html.i18n-pending body{visibility:hidden}
-/* 品牌色：紫色 #6c5ce7，標誌保留 Laly.Lab */
-:root{--accent:#6c5ce7;--ink:#1b1b24;--soft:#f5f4fb;--dark:#14141c;--mute:#6b6b7b;--line:#e6e4f0}
+/* 品牌色：直播橘 #ff792e，標誌保留 Laly.Lab */
+:root{--accent:#ff792e;--ink:#1b1b24;--soft:#fff5ef;--dark:#14141c;--mute:#6b6b7b;--line:#f0e6df}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{background:#fff;color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding-left:24px;padding-right:24px}
 .dot{color:var(--accent)}
+.hd h2 .dot{color:var(--accent)}
 nav{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
 .logo{display:flex;flex-direction:column;line-height:1.25}.logo img{height:46px;width:auto;display:block}.logo span{font-size:11px;color:var(--mute);font-weight:400;letter-spacing:.05em}
@@ -35,7 +36,7 @@ nav b{font-size:20px}nav a.l{margin-left:26px;font-size:14px;color:var(--mute)}n
 .btn.p{background:var(--ink);color:#fff}.btn:hover{border-color:var(--accent);background:var(--accent);color:#fff}
 .photo{position:relative;overflow:hidden}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.photo{aspect-ratio:1;border-radius:32px;background:linear-gradient(135deg,var(--soft),#e4e0fa);display:grid;place-items:center;color:var(--accent);font-size:14px}
+.photo{aspect-ratio:1;border-radius:32px;background:linear-gradient(135deg,var(--soft),#ffe8d6);display:grid;place-items:center;color:var(--accent);font-size:14px}
 .about-grid{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:start}
 section{padding:72px 0}
 .alt{background:var(--soft)}
@@ -57,7 +58,7 @@ section{padding:72px 0}
 .tabs button.on,.tabs button:hover{border-color:var(--accent);color:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
 .card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;transition:.25s;text-align:left;color:inherit;font:inherit;padding:0}
-.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(108,92,231,.15)}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(255,121,46,.15)}
 .card img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
 .card div{padding:16px 20px 22px}.tag{font-size:12px;color:var(--accent);font-weight:700}
 .card h3{font-size:18px;margin:2px 0 4px}.card p{color:var(--mute);font-size:14px}
@@ -127,7 +128,7 @@ dialog .b{padding:20px}
 @media(max-width:760px){.gallery{grid-template-columns:1fr}}
 .case{padding:56px 0 8px}
 .ov{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin-top:8px;background:var(--soft);border-radius:20px;padding:28px}
-.ov>div+div{border-left:1px solid rgba(108,92,231,.18);padding-left:24px}
+.ov>div+div{border-left:1px solid rgba(255,121,46,.18);padding-left:24px}
 .ov div small{display:block;color:var(--mute);font-size:12px;letter-spacing:.12em;font-weight:700;margin-bottom:4px}
 .ov div b{font-size:15px}
 .ov div span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
@@ -135,13 +136,16 @@ dialog .b{padding:20px}
 @media(max-width:760px){.ov>div:nth-child(odd){border-left:0;padding-left:0}}
 
 .case h3{font-size:19px;margin:28px 0 10px}
+.case h3.vline{border-left:4px solid #ff792e;padding-left:14px}
 .case>p{color:var(--mute);font-size:15px;line-height:1.7;margin-bottom:14px}
 .gaps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:8px}
-.gap-card{background:var(--soft);border-radius:20px;padding:22px 22px 18px}
-.gap-card b{display:block;color:var(--accent);font-size:14px;letter-spacing:.04em;margin-bottom:8px}
-.gap-card p{font-size:15px;line-height:1.7;margin:0}
+.gap-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.gap-ic{width:48px;height:48px;border-radius:14px;background:#fff2e6;color:#ff792e;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.gap-ic svg{display:block}
+.gap-card b{display:block;color:var(--ink);font-size:16px;margin-bottom:8px}
+.gap-card p{font-size:15px;line-height:1.7;margin:0;color:var(--mute)}
 .srcnote{color:var(--mute);font-size:13px;margin-top:14px}
-.case>p.aigap{background:var(--soft);border-radius:20px;padding:24px 28px;font-size:17px;line-height:1.7;font-weight:700;color:var(--ink);margin-top:20px}
+.case>p.aigap{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 28px;font-size:17px;line-height:1.7;font-weight:700;color:var(--ink);margin-top:20px}
 .aigap .stat{color:var(--accent)}
 .per-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
 .per-card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
@@ -155,13 +159,13 @@ dialog .b{padding:20px}
 .per-sub .ic{width:10px;height:10px;border-radius:50%;flex:none}
 .per-sub.goals .ic{background:#4a90d9}
 .per-sub.pains .ic{background:#f2994a}
-.per-sub.needs .ic{background:#6c5ce7}
+.per-sub.needs .ic{background:#2bb673}
 .per-card ul{margin:0 0 20px;padding-left:20px;color:var(--ink);font-size:15px;line-height:1.7}
 .per-card ul:last-child{margin-bottom:0}
 .per-note{color:var(--mute);font-size:14px;margin-top:14px}
 .pill{display:inline-block;padding:4px 14px;border-radius:99px;color:#fff;font-size:15px;font-weight:700;vertical-align:middle}
 .pill-seller{background:#4a90d9}
-.pill-buyer{background:#6c5ce7}
+.pill-buyer{background:#ff792e}
 .flow-chart{margin-top:8px}
 .flow-chart svg{width:100%;height:auto;display:block}
 .accept{background:var(--accent);border-radius:20px;padding:32px}
@@ -601,13 +605,13 @@ dialog .b{padding:20px}
   <section class="case" id="background">
     <div class="hd"><span>BACKGROUND</span><h2 data-i18n-html="h_bg">背景與問題<span class="dot">.</span></h2></div>
     <p data-i18n="bg_p1">一場直播同時開 IG、TikTok、蝦皮，留言和訂單散在三個後台，靠人工跨平台對單，又慢又容易漏單、超賣。蝦皮留言根本收不到，TikTok 只能靠非官方擷取、隨時會斷，庫存也不是雙向同步；留言、私訊、客服各管各的，沒有同一個顧客視圖。開一場直播，要開五、六個系統。</p>
-    <h3 data-i18n="bg_gaps_t">市場缺口</h3>
+    <h3 class="vline" data-i18n="bg_gaps_t">市場缺口</h3>
     <div class="gaps-grid">
-      <div class="gap-card"><b data-i18n="bg_g1t">蝦皮</b><p data-i18n="bg_g1">蝦皮直播收單幾乎空白：主流系統皆不支援。</p></div>
-      <div class="gap-card"><b data-i18n="bg_g2t">TikTok</b><p data-i18n="bg_g2">TikTok 沒有官方直播留言 API，全市場靠非官方管道。</p></div>
-      <div class="gap-card"><b data-i18n="bg_g3t">FB社團</b><p data-i18n="bg_g3">社團收單在 Meta 關閉 Groups API 後退化。</p></div>
-      <div class="gap-card"><b data-i18n="bg_g4t">AI 功能</b><p data-i18n="bg_g4">多數系統沒有公開 AI 功能。</p></div>
-      <div class="gap-card"><b data-i18n="bg_g5t">價格</b><p data-i18n="bg_g5">價格不透明：多家廠商月費未公開，須洽詢。</p></div>
+      <div class="gap-card"><span class="gap-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><b data-i18n="bg_g1t">蝦皮</b><p data-i18n="bg_g1">蝦皮直播收單幾乎空白：主流系統皆不支援。</p></div>
+      <div class="gap-card"><span class="gap-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><b data-i18n="bg_g2t">TikTok</b><p data-i18n="bg_g2">TikTok 沒有官方直播留言 API，全市場靠非官方管道。</p></div>
+      <div class="gap-card"><span class="gap-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><b data-i18n="bg_g3t">FB社團</b><p data-i18n="bg_g3">社團收單在 Meta 關閉 Groups API 後退化。</p></div>
+      <div class="gap-card"><span class="gap-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></span><b data-i18n="bg_g4t">AI 功能</b><p data-i18n="bg_g4">多數系統沒有公開 AI 功能。</p></div>
+      <div class="gap-card"><span class="gap-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span><b data-i18n="bg_g5t">價格</b><p data-i18n="bg_g5">價格不透明：多家廠商月費未公開，須洽詢。</p></div>
     </div>
 
     <p class="aigap" data-i18n-html="bg_ai_p">連市場上規模最大的幾家系統也沒有公開 AI 功能，全市場真正有實質 AI 的只有三家——這就是 KaChing「<span class="stat">AI 直播電商營運助理</span>」的切入點。</p>
@@ -684,12 +688,12 @@ dialog .b{padding:20px}
 <title>KaChing 使用者流程</title>
 <defs>
 <marker id="ar-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#4a90d9"/></marker>
-<marker id="ar-purple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6c5ce7"/></marker>
+<marker id="ar-purple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ff792e"/></marker>
 </defs>
 <rect x="20" y="60" width="1660" height="190" rx="20" fill="#f0f7ff" stroke="#4a90d9" stroke-width="1.5"/>
-<rect x="20" y="370" width="1660" height="280" rx="20" fill="#f5f4fb" stroke="#6c5ce7" stroke-width="1.5"/>
+<rect x="20" y="370" width="1660" height="280" rx="20" fill="#fff2e6" stroke="#ff792e" stroke-width="1.5"/>
 <text x="40" y="105" font-size="18" font-weight="700" fill="#1e5f9e">賣家</text>
-<text x="40" y="415" font-size="18" font-weight="700" fill="#5748c9">買家</text>
+<text x="40" y="415" font-size="18" font-weight="700" fill="#c2410c">買家</text>
 <rect x="95" y="140" width="190" height="80" rx="14" fill="#fff" stroke="#4a90d9" stroke-width="1.5"/>
 <text x="190" y="168" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b24">帳號與設定</text>
 <text x="190" y="192" text-anchor="middle" font-size="12" fill="#6b6b7b">綁定粉專／IG 商業帳號</text>
@@ -721,60 +725,60 @@ dialog .b{padding:20px}
 <line x1="945.0" y1="180" x2="975.0" y2="180" stroke="#4a90d9" stroke-width="2" marker-end="url(#ar-blue)"/>
 <line x1="1165.0" y1="180" x2="1195.0" y2="180" stroke="#4a90d9" stroke-width="2" marker-end="url(#ar-blue)"/>
 <line x1="1385.0" y1="180" x2="1415.0" y2="180" stroke="#4a90d9" stroke-width="2" marker-end="url(#ar-blue)"/>
-<rect x="19.5" y="440" width="175" height="80" rx="14" fill="#fff" stroke="#6c5ce7" stroke-width="1.5"/>
+<rect x="19.5" y="440" width="175" height="80" rx="14" fill="#fff" stroke="#ff792e" stroke-width="1.5"/>
 <text x="107" y="485" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b24">看直播</text>
-<rect x="212.5" y="440" width="175" height="80" rx="14" fill="#fff" stroke="#6c5ce7" stroke-width="1.5"/>
+<rect x="212.5" y="440" width="175" height="80" rx="14" fill="#fff" stroke="#ff792e" stroke-width="1.5"/>
 <text x="300" y="468" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b24">留言「關鍵字＋數量」</text>
 <text x="300" y="492" text-anchor="middle" font-size="12" fill="#6b6b7b">例如 A01+2</text>
-<polygon points="478,432 550.5,480 478,528 405.5,480" fill="#fff" stroke="#6c5ce7" stroke-width="2"/>
+<polygon points="478,432 550.5,480 478,528 405.5,480" fill="#fff" stroke="#ff792e" stroke-width="2"/>
 <text x="478" y="485" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b24">是否得標？</text>
-<rect x="568.5" y="440" width="175" height="80" rx="14" fill="#fff" stroke="#6c5ce7" stroke-width="1.5"/>
+<rect x="568.5" y="440" width="175" height="80" rx="14" fill="#fff" stroke="#ff792e" stroke-width="1.5"/>
 <text x="656" y="468" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b24">得標通知</text>
 <text x="656" y="492" text-anchor="middle" font-size="12" fill="#6b6b7b">附結帳連結</text>
-<rect x="761.5" y="440" width="175" height="80" rx="14" fill="#fff" stroke="#6c5ce7" stroke-width="1.5"/>
+<rect x="761.5" y="440" width="175" height="80" rx="14" fill="#fff" stroke="#ff792e" stroke-width="1.5"/>
 <text x="849" y="468" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b24">結帳頁</text>
 <text x="849" y="488" text-anchor="middle" font-size="12" fill="#6b6b7b">確認得標清單</text>
 <text x="849" y="504" text-anchor="middle" font-size="12" fill="#6b6b7b">選物流、付款</text>
-<polygon points="1027,432 1099.5,480 1027,528 954.5,480" fill="#fff" stroke="#6c5ce7" stroke-width="2"/>
+<polygon points="1027,432 1099.5,480 1027,528 954.5,480" fill="#fff" stroke="#ff792e" stroke-width="2"/>
 <text x="1027" y="485" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b24">限時內付款？</text>
-<rect x="1117.5" y="440" width="175" height="80" rx="14" fill="#fff" stroke="#6c5ce7" stroke-width="1.5"/>
+<rect x="1117.5" y="440" width="175" height="80" rx="14" fill="#fff" stroke="#ff792e" stroke-width="1.5"/>
 <text x="1205" y="468" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b24">付款後自動開電子發票</text>
 <text x="1205" y="492" text-anchor="middle" font-size="12" fill="#6b6b7b">可設定載具</text>
-<rect x="1310.5" y="440" width="175" height="80" rx="14" fill="#fff" stroke="#6c5ce7" stroke-width="1.5"/>
+<rect x="1310.5" y="440" width="175" height="80" rx="14" fill="#fff" stroke="#ff792e" stroke-width="1.5"/>
 <text x="1398" y="468" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b24">訂單查詢</text>
 <text x="1398" y="488" text-anchor="middle" font-size="12" fill="#6b6b7b">未付款／已付款／已出貨</text>
 <text x="1398" y="504" text-anchor="middle" font-size="12" fill="#6b6b7b">物流進度</text>
-<rect x="1503.5" y="440" width="175" height="80" rx="14" fill="#fff" stroke="#6c5ce7" stroke-width="1.5"/>
+<rect x="1503.5" y="440" width="175" height="80" rx="14" fill="#fff" stroke="#ff792e" stroke-width="1.5"/>
 <text x="1591" y="485" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b24">出貨通知</text>
-<line x1="194.5" y1="480" x2="212.5" y2="480" stroke="#6c5ce7" stroke-width="2" marker-end="url(#ar-purple)"/>
-<line x1="387.5" y1="480" x2="405.5" y2="480" stroke="#6c5ce7" stroke-width="2" marker-end="url(#ar-purple)"/>
-<line x1="550.5" y1="480" x2="568.5" y2="480" stroke="#6c5ce7" stroke-width="2" marker-end="url(#ar-purple)"/>
-<line x1="743.5" y1="480" x2="761.5" y2="480" stroke="#6c5ce7" stroke-width="2" marker-end="url(#ar-purple)"/>
-<line x1="936.5" y1="480" x2="954.5" y2="480" stroke="#6c5ce7" stroke-width="2" marker-end="url(#ar-purple)"/>
-<line x1="1099.5" y1="480" x2="1117.5" y2="480" stroke="#6c5ce7" stroke-width="2" marker-end="url(#ar-purple)"/>
-<line x1="1292.5" y1="480" x2="1310.5" y2="480" stroke="#6c5ce7" stroke-width="2" marker-end="url(#ar-purple)"/>
-<line x1="1485.5" y1="480" x2="1503.5" y2="480" stroke="#6c5ce7" stroke-width="2" marker-end="url(#ar-purple)"/>
-<text x="551" y="470" font-size="12" font-weight="700" fill="#5748c9">是</text>
-<text x="1100" y="470" font-size="12" font-weight="700" fill="#5748c9">是</text>
-<line x1="478" y1="528.0" x2="478" y2="556.0" stroke="#6c5ce7" stroke-width="2" marker-end="url(#ar-purple)"/>
-<text x="491" y="548.0" font-size="12" font-weight="700" fill="#5748c9">否</text>
-<rect x="423" y="560" width="110" height="36" rx="18" fill="#fff" stroke="#6c5ce7" stroke-width="1.5"/>
-<text x="478" y="583.0" text-anchor="middle" font-size="13" font-weight="700" fill="#5748c9">不得標</text>
+<line x1="194.5" y1="480" x2="212.5" y2="480" stroke="#ff792e" stroke-width="2" marker-end="url(#ar-purple)"/>
+<line x1="387.5" y1="480" x2="405.5" y2="480" stroke="#ff792e" stroke-width="2" marker-end="url(#ar-purple)"/>
+<line x1="550.5" y1="480" x2="568.5" y2="480" stroke="#ff792e" stroke-width="2" marker-end="url(#ar-purple)"/>
+<line x1="743.5" y1="480" x2="761.5" y2="480" stroke="#ff792e" stroke-width="2" marker-end="url(#ar-purple)"/>
+<line x1="936.5" y1="480" x2="954.5" y2="480" stroke="#ff792e" stroke-width="2" marker-end="url(#ar-purple)"/>
+<line x1="1099.5" y1="480" x2="1117.5" y2="480" stroke="#ff792e" stroke-width="2" marker-end="url(#ar-purple)"/>
+<line x1="1292.5" y1="480" x2="1310.5" y2="480" stroke="#ff792e" stroke-width="2" marker-end="url(#ar-purple)"/>
+<line x1="1485.5" y1="480" x2="1503.5" y2="480" stroke="#ff792e" stroke-width="2" marker-end="url(#ar-purple)"/>
+<text x="551" y="470" font-size="12" font-weight="700" fill="#c2410c">是</text>
+<text x="1100" y="470" font-size="12" font-weight="700" fill="#c2410c">是</text>
+<line x1="478" y1="528.0" x2="478" y2="556.0" stroke="#ff792e" stroke-width="2" marker-end="url(#ar-purple)"/>
+<text x="491" y="548.0" font-size="12" font-weight="700" fill="#c2410c">否</text>
+<rect x="423" y="560" width="110" height="36" rx="18" fill="#fff" stroke="#ff792e" stroke-width="1.5"/>
+<text x="478" y="583.0" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">不得標</text>
 <text x="478" y="608.0" text-anchor="middle" font-size="12" fill="#6b6b7b">重複喊單以最後一次為準</text>
 <text x="478" y="626.0" text-anchor="middle" font-size="12" fill="#6b6b7b">超過上限或庫存不足不得標</text>
-<line x1="1027" y1="528.0" x2="1027" y2="556.0" stroke="#6c5ce7" stroke-width="2" marker-end="url(#ar-purple)"/>
-<text x="1040" y="548.0" font-size="12" font-weight="700" fill="#5748c9">否</text>
-<rect x="972" y="560" width="110" height="36" rx="18" fill="#fff" stroke="#6c5ce7" stroke-width="1.5"/>
-<text x="1027" y="583.0" text-anchor="middle" font-size="13" font-weight="700" fill="#5748c9">逾期取消</text>
+<line x1="1027" y1="528.0" x2="1027" y2="556.0" stroke="#ff792e" stroke-width="2" marker-end="url(#ar-purple)"/>
+<text x="1040" y="548.0" font-size="12" font-weight="700" fill="#c2410c">否</text>
+<rect x="972" y="560" width="110" height="36" rx="18" fill="#fff" stroke="#ff792e" stroke-width="1.5"/>
+<text x="1027" y="583.0" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">逾期取消</text>
 <text x="1027" y="608.0" text-anchor="middle" font-size="12" fill="#6b6b7b">未付款逾期，釋出庫存</text>
 <polyline points="630,220 630,285 107,285 107,440" fill="none" stroke="#4a90d9" stroke-width="2" marker-end="url(#ar-blue)"/>
 <text x="368" y="275" text-anchor="middle" font-size="13" font-weight="700" fill="#1e5f9e">開播</text>
-<polyline points="300,440 300,400 850,400 850,220" fill="none" stroke="#6c5ce7" stroke-width="2" marker-end="url(#ar-purple)"/>
-<text x="575" y="390" text-anchor="middle" font-size="13" font-weight="700" fill="#5748c9">留言進系統</text>
+<polyline points="300,440 300,400 850,400 850,220" fill="none" stroke="#ff792e" stroke-width="2" marker-end="url(#ar-purple)"/>
+<text x="575" y="390" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">留言進系統</text>
 <polyline points="850,220 850,320 478,320 478,432.0" fill="none" stroke="#4a90d9" stroke-width="2" marker-end="url(#ar-blue)"/>
 <text x="664" y="310" text-anchor="middle" font-size="13" font-weight="700" fill="#1e5f9e">判斷結果</text>
-<polyline points="1205,440 1205,330 1070,330 1070,220" fill="none" stroke="#6c5ce7" stroke-width="2" marker-end="url(#ar-purple)"/>
-<text x="1137" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#5748c9">付款更新訂單</text>
+<polyline points="1205,440 1205,330 1070,330 1070,220" fill="none" stroke="#ff792e" stroke-width="2" marker-end="url(#ar-purple)"/>
+<text x="1137" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">付款更新訂單</text>
 <polyline points="1290,220 1290,285 1591,285 1591,440" fill="none" stroke="#4a90d9" stroke-width="2" marker-end="url(#ar-blue)"/>
 <text x="1440" y="275" text-anchor="middle" font-size="13" font-weight="700" fill="#1e5f9e">出貨通知</text>
 </svg>
