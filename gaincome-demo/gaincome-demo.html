@@ -917,7 +917,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
   // shows only the active page (others dimmed + inert) so the audience
   // stays on the step. Applies to S1, S2 and S3 alike.
   function updateS1Lock(){
-    document.body.classList.toggle('s1-locked', !SCN[cur].done);
+    document.body.classList.toggle('s1-locked', !SCN[cur].done || document.body.classList.contains('scn-done'));
   }
   function renderScnStep(){
     var st = null, on = false;
@@ -1638,7 +1638,6 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
   // ---- completion banner ----
   function completeScenario(n, title, sub){
     SCN[n].done = true;
-    updateS1Lock();
     document.querySelector('.scn-tab[data-scn="' + n + '"]').classList.add('done');
     $('doneTitle').textContent = title;
     $('doneSub').textContent = sub;
@@ -1652,6 +1651,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     }
     banner.hidden = false;
     document.body.classList.add('scn-done');
+    updateS1Lock();
     setHint('<b>完成！</b>' + sub);
     postHeight();
   }
