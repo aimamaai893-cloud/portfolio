@@ -735,7 +735,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
 <div class="modal-backdrop" id="modal3" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal3Title">
     <h2 id="modal3Title">建立分期計畫</h2>
-    <p class="msub">分期一次排定，每筆付款綁定計畫，預收款每天對得上。</p>
+    <p class="msub">醫師排好療程，櫃台開報價單，跟病患講好分幾期 — 每一期綁一個療程階段。</p>
     <form id="planForm">
       <div class="field">
         <label for="fPatient3">病患 <span class="req">*</span></label>
@@ -746,16 +746,34 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
         <select id="fTx3"><option>矯正</option><option>人工植牙（單顆）</option></select>
       </div>
       <div class="field">
-        <label for="fTotal3">總額 <span class="req">*</span></label>
-        <input id="fTotal3" type="text" value="120,000" readonly>
+        <label>報價單（健保、自費分開列）</label>
+        <div class="mini-bill">
+          <div class="row"><span>健保 · 掛號費（每次回診）</span><span class="amt">150</span></div>
+          <div class="row"><span>健保 · 部分負擔（每次回診）</span><span class="amt">50</span></div>
+          <div class="row"><span>自費 · 矯正療程</span><span class="amt">120,000</span></div>
+          <div class="row total"><span>分期計畫總額（自費）</span><span class="amt">120,000</span></div>
+        </div>
       </div>
       <div class="field">
-        <label for="fInst3">分期 <span class="req">*</span></label>
-        <select id="fInst3"><option>4 期，每期 30,000</option><option>6 期，每期 20,000</option><option>12 期，每期 10,000</option></select>
+        <label>分期綁定療程階段</label>
+        <div class="mini-bill">
+          <div class="row"><span>第 1 期 · 訂金（取模、裝矯正器）</span><span class="amt">30,000 · 11/26</span></div>
+          <div class="row"><span>第 2 期 · 矯正開始（回診調線）</span><span class="amt">30,000 · 12/26</span></div>
+          <div class="row"><span>第 3 期 · 矯正中期（回診調線）</span><span class="amt">30,000 · 01/26</span></div>
+          <div class="row"><span>第 4 期 · 完成（拆矯正器、維持器）</span><span class="amt">30,000 · 02/26</span></div>
+          <div class="row total"><span>總共收多少、什麼時候收</span><span class="amt">120,000</span></div>
+        </div>
       </div>
       <div class="field">
-        <label>同意書 <span class="req">*</span></label>
-        <button id="signBtn" class="btn primary" type="button">平板簽署</button>
+        <label>自費同意書 <span class="req">*</span></label>
+        <div class="mini-bill">
+          <div class="row"><span>品項</span><span class="amt">矯正療程</span></div>
+          <div class="row"><span>代碼</span><span class="amt">矯正-01</span></div>
+          <div class="row"><span>數量</span><span class="amt">1 療程</span></div>
+          <div class="row"><span>單價</span><span class="amt">120,000</span></div>
+          <div class="row total"><span>金額</span><span class="amt">120,000</span></div>
+        </div>
+        <button id="signBtn" class="btn primary" type="button" style="margin-top:12px">平板簽署</button>
         <div class="scan-ok" id="signOk">✓ 同意書已在平板簽署</div>
       </div>
       <div class="mini-bill">
@@ -769,6 +787,52 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
         <button id="confirmBtn3" class="btn primary" type="submit" disabled>確認建立</button>
       </div>
       <p class="fine">先平板簽署，才能確認建立。</p>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalS3b" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalS3bTitle">
+    <h2 id="modalS3bTitle">收第 2 期</h2>
+    <p class="msub">療程階段完成時，批價畫面帶出這一期應收，收完開收據。</p>
+    <form id="collectForm">
+      <div class="field">
+        <label>王小明 · 矯正分期計畫</label>
+        <div class="mini-bill">
+          <div class="row"><span>第 2 期 · 矯正開始（回診調線）</span><span class="amt">30,000</span></div>
+          <div class="row"><span>應收日</span><span class="amt">12/26</span></div>
+          <div class="row total"><span>本次收款</span><span class="amt">30,000</span></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fPayMethod">收款方式</label>
+        <select id="fPayMethod"><option>現金</option><option>信用卡</option><option>轉帳</option></select>
+      </div>
+      <p class="fine" style="text-align:left;margin-top:8px">這筆先收、療程還沒做：帳上記為預收款 30,000，12/26 回診完成後才認列為收入。收據開立後，預收款與收入分開對帳。</p>
+      <div class="modal-actions">
+        <button id="cancelCollectBtn" class="btn ghost" type="button">取消</button>
+        <button id="confirmCollectBtn" class="btn primary" type="submit">確認收款並開收據</button>
+      </div>
+      <p class="fine">收款後開收據，預收款與收入分開對帳。</p>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalS3refund" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalS3refundTitle">
+    <h2 id="modalS3refundTitle">退費 / 作廢</h2>
+    <p class="msub">病患中途放棄時，在同一頁退費或作廢。已完成的療程不退費。</p>
+    <form id="refundForm">
+      <div class="field">
+        <label>王小明 · 矯正分期計畫</label>
+        <div class="mini-bill" id="refundBill"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelRefundBtn" class="btn ghost" type="button">取消</button>
+        <button id="voidPlanBtn" class="btn ghost" type="button">作廢整筆計畫</button>
+        <button id="confirmRefundBtn" class="btn primary" type="submit">確認退費</button>
+      </div>
+      <p class="fine">退費只退預收款（已付、療程未完成）；已認列的收入不退。作廢會取消未收的分期。</p>
     </form>
   </div>
 </div>
@@ -801,9 +865,9 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     2: { name:'二、排班與薪資', btn:'前往排月班表', doneLabel:'已完成 ✓', modal:'modal2', primary:'E4',
       note:'<b>模擬操作：</b>班表就是算薪資的依據 — 排月班表 → 請假、代班與出勤異常 → 薪資月結，數字會自己跟著走。畫面為示意，數字皆為測試資料。',
       h1:'<b>步驟 1 / 3</b>：排下個月班表，勞基法即時檢查', h2:'<b>步驟 1 / 3</b>：排下個月班表，勞基法即時檢查', done:false },
-    3: { name:'三、預收款與分期管理', btn:'+ 建立分期計畫', doneLabel:'已建立 ✓', modal:'modal3', primary:'C3',
-      note:'<b>模擬操作：</b>點「建立分期計畫」，跟著走一次矯正分期 — 分期一次排定，每筆付款綁定計畫，預收款每天對得上。畫面為示意，數字皆為測試資料。',
-      h1:'<b>步驟 1 / 3</b>：點「建立分期計畫」', h2:'<b>步驟 2 / 3</b>：平板簽署同意書', done:false },
+    3: { name:'三、預收款與分期管理', btn:'前往治療計畫', doneLabel:'已完成 ✓', modal:'modal3', primary:'C3',
+      note:'<b>模擬操作：</b>跟著走一次矯正分期 — 定分期計畫 → 依進度收款 → 抓出錢和進度對不上的病患，數字會自己跟著走。畫面為示意，數字皆為測試資料。',
+      h1:'<b>步驟 1 / 3</b>：定分期計畫 — 報價、同意書、平板簽署', h2:'<b>步驟 1 / 3</b>：定分期計畫 — 報價、同意書、平板簽署', done:false },
   };
   var cur = 1;
   var tabs = document.querySelectorAll('.scn-tab');
@@ -859,6 +923,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     var st = null, on = false;
     if (cur === 1 && !SCN[1].done) { st = S1_STEPS[s1Step]; on = (curPage === st.page); }
     else if (cur === 2 && !SCN[2].done) { st = S2_STEPS[s2Step]; on = (curPage === st.page); }
+    else if (cur === 3 && !SCN[3].done) { st = S3_STEPS[s3Step]; on = (curPage === st.page); }
     $('pvTry').style.display = on ? 'none' : '';
     syncPvPulse();
     if (!on || !st) return;
@@ -909,6 +974,37 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     }
     renderScnStep();
   }
+  // ---- scenario 3: guided 3-step flow (C3 plan -> D1 collect -> D3 anomalies) ----
+  var s3Step = 1;
+  var s3Collected = false; // 第 2 期已收（預收款）
+  var s3Refunded = false; // 第 2 期預收款已退費
+  var s3Voided = false; // 分期計畫已作廢
+  var S3_STEPS = {
+    1: {page:'C3', go:'前往治療計畫', act:'定分期計畫',
+        hint:'<b>步驟 1 / 3</b>：定分期計畫 — 報價、同意書、平板簽署',
+        title:'定分期計畫', desc:'醫師排好療程，櫃台開報價單（健保、自費分開列），跟病患講好分幾期，每一期綁一個療程階段。'},
+    2: {page:'D1', go:'前往批價收費', act:'依進度收款',
+        hint:'<b>步驟 2 / 3</b>：依進度收款 — 帶出本期應收，收完開收據',
+        title:'依進度收款', desc:'先收訂金；每個療程階段完成時，批價畫面帶出這一期應收，收完開收據。先付未做的錢是預收款，做完才算收入。'},
+    3: {page:'D3', go:'前往未完成療程', act:'抓出異常',
+        hint:'<b>步驟 3 / 3</b>：抓出錢和進度對不上的病患',
+        title:'抓出異常', desc:'系統拿分期計畫比對，標出做了沒收、收了沒做、超過合理期限三種異常；下次插卡報到主動提醒。'},
+  };
+  function setS3Step(n){
+    s3Step = n;
+    var st = S3_STEPS[n];
+    SCN[3].h1 = st.hint;
+    SCN[3].h2 = st.hint;
+    SCN[3].btn = st.go;
+    markScnPage(st.page);
+    if (cur === 3 && !SCN[3].done) {
+      newBtn.textContent = st.go;
+      newBtn.classList.add('pulse');
+      setHint(st.hint);
+    }
+    renderScnStep();
+    updateS1Lock();
+  }
   // 薪資試算（測試資料）：醫師 9A 接 I1 拆帳，員工 50 底薪+津貼+加班扣勞健保
   function payrollCalc(){
     var split = parseInt(String(pvSt().split).replace(/,/g,''), 10) || 286200;
@@ -938,6 +1034,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       setScenario(n);
       if (n === 1 && !SCN[1].done) { showPage(S1_STEPS[s1Step].page); }
       else if (n === 2 && !SCN[2].done) { showPage(S2_STEPS[s2Step].page); }
+      else if (n === 3 && !SCN[3].done) { showPage(S3_STEPS[s3Step].page); }
       else { showOverview(); }
     });
   });
@@ -1180,17 +1277,23 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
   // C3 治療計畫與同意書 — her vList/vDetail 療程計畫 + vQuote 報價單
   function pvC3(){
     var s = pvSt();
-    var btn = (!SCN[3].done)
+    var btn = (!SCN[3].done && s3Step === 1)
       ? '<button id="pvPlanBtn" class="btn primary" type="button">+ 建立分期計畫</button>'
-      : '<button class="btn ghost" type="button" disabled>分期計畫已建立 ✓</button>';
+      : (s.plan ? '<button class="btn ghost" type="button" disabled>分期計畫已建立 ✓</button>' : '');
     var consent = s.plan ? '<span class="pill">已簽同意書</span>' : '<span class="pill" style="background:#FDF1E6;color:#B45309">待簽同意書</span>';
     var planCard = s.plan
       ? '<div class="bill"><div class="bill-h"><b>王小明 · 矯正分期計畫</b><span>11/26</span></div>' +
-        '<div class="row"><span>總額 120,000 · 4 期，每期 30,000</span></div>' +
-        '<div class="row"><span>第 1 期（已收）</span><span class="amt">30,000</span></div>' +
-        '<div class="row"><span>第 2–4 期（預收）</span><span class="amt">90,000</span></div>' +
-        '<div class="row total"><span>預收款已綁定計畫</span><span class="amt">90,000</span></div></div>'
+        '<div class="row"><span>第 1 期 · 訂金（取模、裝矯正器）</span><span class="amt">30,000 · 已收</span></div>' +
+        '<div class="row"><span>第 2 期 · 矯正開始（回診調線）</span><span class="amt">30,000 · 預收</span></div>' +
+        '<div class="row"><span>第 3 期 · 矯正中期（回診調線）</span><span class="amt">30,000 · 預收</span></div>' +
+        '<div class="row"><span>第 4 期 · 完成（拆矯正器、維持器）</span><span class="amt">30,000 · 預收</span></div>' +
+        '<div class="row total"><span>總額 · 4 期，每期 30,000</span><span class="amt">120,000</span></div></div>'
       : '';
+    var consentDetail = s.plan
+      ? '<table><thead><tr><th>品項</th><th>代碼</th><th>數量</th><th style="text-align:right">單價</th><th style="text-align:right">金額</th></tr></thead><tbody>' +
+        '<tr><td><b>矯正療程</b></td><td class="mono">矯正-01</td><td>1 療程</td><td class="mono" style="text-align:right">120,000</td><td class="mono" style="text-align:right">120,000</td></tr>' +
+        '</tbody></table><p class="pv-note">自費同意書已簽署（王小明 · 11/26，平板簽名）。</p>'
+      : '<p class="pv-note">自費同意書：品項、代碼、數量、單價、金額一次寫明 — 建立分期計畫時在平板簽署。</p>';
     return '<div style="margin-bottom:12px">' + btn + '</div>' +
       '<table><thead><tr><th>病患</th><th>療程</th><th>主治醫師</th><th>進度</th><th>報價</th><th>狀態</th></tr></thead><tbody>' +
       '<tr><td><b>王小明</b> <span class="mono none">P000102</span></td><td>矯正</td><td>陳柏宇</td><td><span class="mono">1/4</span></td><td class="mono">120,000</td><td>' + consent + '</td></tr>' +
@@ -1205,18 +1308,46 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       '<div class="row"><b>02/26</b>第 4 期：拆矯正器、維持器 <span class="pill">預定</span></div></div></section>' +
       '<section class="card"><h2>同意書<small>電子簽名（平板）</small></h2>' +
       '<p style="font-size:14px;margin-top:8px">矯正治療同意書 · 總額 120,000 · 4 期</p>' +
-      '<p class="pv-note">簽署狀態：' + (s.plan ? '已簽署（王小明 · 11/26）' : '待簽署 — 建立分期計畫時在平板簽署') + '</p>' + planCard + '</section></div>';
+      consentDetail + planCard + '</section></div>';
   }
-  // D1 批價收費 — her posView 現場收款 (today list + bill card)
+  // D1 批價收費 — her posView 現場收款 (today list + bill card) + S3 分期收款
   function pvD1(){
     var s = pvSt();
-    var inst = s.plan
-      ? '<h3 class="pv-h">分期收款</h3><div class="bill"><div class="bill-h"><b>王小明 · 矯正分期計畫</b><span>11/26</span></div>' +
-        '<div class="row"><span>總額 120,000 · 4 期，每期 30,000</span></div>' +
-        '<div class="row"><span>第 1 期（已收）</span><span class="amt">30,000</span></div>' +
-        '<div class="row"><span>第 2–4 期（預收）</span><span class="amt">90,000</span></div>' +
-        '<div class="row total"><span>預收款已綁定計畫</span><span class="amt">90,000</span></div></div>'
-      : '<h3 class="pv-h">分期收款</h3><p class="pv-note">尚未建立分期計畫 — 到 C3 治療計畫與同意書建立。</p>';
+    var inst = '';
+    if (!s.plan) {
+      inst = '<h3 class="pv-h">分期收款</h3><p class="pv-note">尚未建立分期計畫 — 到 C3 治療計畫與同意書建立。</p>';
+    } else {
+      var st2pill, st34pill;
+      if (s3Voided) { st2pill = '<span class="pill grey">已作廢</span>'; st34pill = '<span class="pill grey">已作廢</span>'; }
+      else if (s3Refunded) { st2pill = '<span class="pill" style="background:#FFE9E7;color:#C0392B">已退費</span>'; st34pill = '<span class="pill grey">待收</span>'; }
+      else if (s3Collected) { st2pill = '<span class="pill" style="background:#FFF2E6;color:#B45309">已收 · 預收款</span>'; st34pill = '<span class="pill grey">待收</span>'; }
+      else { st2pill = '<span class="pill grey">待收</span>'; st34pill = '<span class="pill grey">待收</span>'; }
+      var got = (s3Collected && !s3Refunded && !s3Voided) ? 60000 : 30000;
+      var prepaid = (s3Collected && !s3Refunded && !s3Voided) ? 30000 : 0;
+      var todo = s3Voided ? 0 : (s3Collected ? 60000 : 90000);
+      var rows = [
+        ['第 1 期','訂金（取模、裝矯正器）','11/26','30,000','<span class="pill">已收 · 已認列收入</span>'],
+        ['第 2 期','矯正開始（回診調線）','12/26','30,000', st2pill],
+        ['第 3 期','矯正中期（回診調線）','01/26','30,000', st34pill],
+        ['第 4 期','完成（拆矯正器、維持器）','02/26','30,000', st34pill]
+      ].map(function(r){
+        return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td class="mono">' + r[2] + '</td><td class="mono" style="text-align:right">' + r[3] + '</td><td>' + r[4] + '</td></tr>';
+      }).join('');
+      var collectBtn = (!SCN[3].done && s3Step === 2 && !s3Collected && !s3Voided)
+        ? '<button id="pvCollectBtn" class="btn primary" type="button">收第 2 期 30,000</button>'
+        : '';
+      var refundBtn = '<button id="pvRefundBtn" class="btn ghost" type="button">退費 / 作廢</button>';
+      inst = '<h3 class="pv-h">分期收款 · 王小明 矯正</h3>' +
+        '<table><thead><tr><th>期</th><th>療程階段</th><th>應收日</th><th style="text-align:right">金額</th><th>狀態</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<div class="mini-bill" style="margin-top:14px">' +
+        '<div class="row"><span>已收</span><span class="amt">' + fmt(got) + '</span></div>' +
+        '<div class="row"><span>其中：已認列收入（療程已完成）</span><span class="amt">30,000</span></div>' +
+        '<div class="row"><span>其中：預收款（已付、療程未完成）</span><span class="amt">' + fmt(prepaid) + '</span></div>' +
+        '<div class="row"><span>待收' + (s3Voided ? '（計畫已作廢）' : '') + '</span><span class="amt">' + fmt(todo) + '</span></div>' +
+        '<div class="row total"><span>計畫總額</span><span class="amt">120,000</span></div></div>' +
+        '<p class="pv-note">預收款 ≠ 收入：錢先收了、療程還沒做，帳上是預收款；療程做完，才認列為收入。' + ((s3Collected && !s3Refunded && !s3Voided) ? '第 2 期 30,000 已收、12/26 回診尚未完成，所以現在是預收款。' : '') + '</p>' +
+        '<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">' + collectBtn + refundBtn + '</div>';
+    }
     return '<div class="grid2" style="margin-top:0">' +
       '<section class="card"><h2>今天看診<small>11/26 · 待收款 1 位</small></h2><table><thead><tr><th>時間</th><th>病患</th><th>醫師</th><th>處置</th><th>狀態</th></tr></thead><tbody>' +
       '<tr><td class="mono">10:00</td><td><b>王小明</b></td><td>陳柏宇</td><td>人工植牙</td><td><span class="pill">完成</span></td></tr>' +
@@ -1229,6 +1360,31 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       '<div class="row"><span>自費：人工植牙（單顆）</span><span class="amt">85,000</span></div>' +
       '<div class="row total"><span>應收合計</span><span class="amt">85,200</span></div></div>' +
       '<p class="pv-note">收款後開收據；分期每期回診時出現在帳單上。</p></section></div>' + inst;
+  }
+  // D3 未完成療程 — 系統拿分期計畫比對，標出三種異常；下次報到主動提醒
+  function pvD3(){
+    var s = pvSt();
+    var rows = [];
+    if (s.plan && s3Collected && !s3Refunded && !s3Voided) {
+      rows.push(['王小明','矯正','收了沒做','第 2 期 30,000 已收，12/26 回診調線尚未完成','30,000','<span class="pill" style="background:#FFF2E6;color:#B45309">收了沒做</span>']);
+    }
+    rows.push(['李○華','補骨','做了沒收','療程已完成，12,000 未收','12,000','<span class="pill" style="background:#FFE9E7;color:#C0392B">做了沒收</span>']);
+    rows.push(['陳小婷','矯正','超過合理期限','超過 6 個月未回診，療程未完成，尾款未收','30,000','<span class="pill" style="background:#FFE9E7;color:#C0392B">超過合理期限</span>']);
+    var body = rows.map(function(r){
+      return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[5] + '</td><td>' + r[3] + '</td><td class="mono" style="text-align:right">' + r[4] + '</td></tr>';
+    }).join('');
+    var confirmBtn = (!SCN[3].done && s3Step === 3)
+      ? '<button id="pvConfirmAnomBtn" class="btn primary" type="button">確認異常清單</button>'
+      : (SCN[3].done ? '<button class="btn ghost" type="button" disabled>異常清單已確認 ✓</button>' : '');
+    return '<p class="pv-note" style="margin-top:0">系統拿分期計畫比對，自動標出異常：做了沒收、收了沒做、超過合理期限。11/27 訪談：受訪者靠記憶才追回十幾萬欠款 — 現在不用再靠記憶。</p>' +
+      '<h3 class="pv-h">異常清單 · ' + rows.length + ' 筆</h3>' +
+      '<table><thead><tr><th>病患</th><th>療程</th><th>異常類型</th><th>說明</th><th style="text-align:right">金額</th></tr></thead><tbody>' + body + '</tbody></table>' +
+      '<h3 class="pv-h">下次報到主動提醒</h3>' +
+      '<div class="bill"><div class="bill-h"><b>A2 掛號與報到 · 王小明插卡報到</b><span>下次回診</span></div>' +
+      '<div class="row"><span>⚠ 療程或付款尚未完成</span><span class="amt">第 2 期預收款 30,000 · 12/26 未回診</span></div>' +
+      '<div class="row total"><span>櫃台看到提醒，先確認再收費</span><span class="amt">資料來自 D3</span></div></div>' +
+      '<p class="pv-note">病患一出現（插卡報到、開啟病患主頁）就主動提醒「療程或付款尚未完成」。資料來自 D3 未完成療程。</p>' +
+      (confirmBtn ? '<div style="margin-top:14px">' + confirmBtn + '</div>' : '');
   }
   // F1 品項主檔 — her itemsView 耗材品項 (KPIs + item/lot table)
   function pvF1(){
@@ -1274,7 +1430,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       '<tr><td><b>林○志</b></td><td>櫃檯</td><td><span class="pill">已同步</span></td><td>—</td></tr>' +
       '</tbody></table><p class="pv-note">出勤對上排班，直接流入薪資；醫師拆帳送出後流入 12 月薪資。</p>' + detail;
   }
-  var PV = {C2: pvC2, F5: pvF5, I1: pvI1, E4: pvE4, C3: pvC3, D1: pvD1, F1: pvF1, I2: pvI2};
+  var PV = {C2: pvC2, F5: pvF5, I1: pvI1, E4: pvE4, C3: pvC3, D1: pvD1, D3: pvD3, F1: pvF1, I2: pvI2};
   // open a scenario modal from an in-page button (same pulse rules as the top button)
   function openPvModal(mid){
     document.querySelectorAll('.pulse').forEach(function(b){ b.classList.remove('pulse'); });
@@ -1286,6 +1442,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     else if (mid === 'modalS2c') { $('confirmPayrollBtn').classList.add('pulse'); }
     else if (mid === 'modal2') { if (checked) $('confirmBtn2').classList.add('pulse'); else $('checkBtn').classList.add('pulse'); }
     else if (mid === 'modal3') { if (signed) $('confirmBtn3').classList.add('pulse'); else $('signBtn').classList.add('pulse'); }
+    else if (mid === 'modalS3b') { $('confirmCollectBtn').classList.add('pulse'); }
   }
   function wirePvActions(code){
     var b;
@@ -1336,15 +1493,35 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     } else if (code === 'C3') {
       b = $('pvPlanBtn');
       if (b) b.addEventListener('click', function(){
-        if (cur !== 3 || SCN[3].done) return;
+        if (cur !== 3 || SCN[3].done || s3Step !== 1) return;
         openPvModal('modal3');
         setHint(SCN[3].h2);
+      });
+    } else if (code === 'D1') {
+      b = $('pvCollectBtn');
+      if (b) b.addEventListener('click', function(){
+        if (cur !== 3 || SCN[3].done || s3Step !== 2) return;
+        openPvModal('modalS3b');
+        setHint(SCN[3].h2);
+      });
+      b = $('pvRefundBtn');
+      if (b) b.addEventListener('click', function(){
+        renderRefundBill();
+        openModal('modalS3refund');
+      });
+    } else if (code === 'D3') {
+      b = $('pvConfirmAnomBtn');
+      if (b) b.addEventListener('click', function(){
+        if (cur !== 3 || SCN[3].done || s3Step !== 3) return;
+        addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>未完成療程已檢核<small>做了沒收、收了沒做、超過合理期限都已標出；下次報到自動提醒</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:58</span></div>');
+        completeScenario(3, '✓ 三個情境都完成了！', '植牙、排班、預收款與分期管理都跑過一次了。');
+        if (curPage === 'D3') refreshPvBody();
       });
     }
   }
   // pulse the in-page action button of the current step/page (if any)
   function syncPvPulse(){
-    ['pvSlipBtn','pvPickBtn','pvSplitBtn','pvRosterBtn','pvLeaveBtn','pvGoPayrollBtn','pvPayrollBtn','pvPlanBtn'].forEach(function(id){
+    ['pvSlipBtn','pvPickBtn','pvSplitBtn','pvRosterBtn','pvLeaveBtn','pvGoPayrollBtn','pvPayrollBtn','pvPlanBtn','pvCollectBtn','pvConfirmAnomBtn'].forEach(function(id){
       var b = $(id); if (b) b.classList.remove('pulse');
     });
     if (cur === 1 && !SCN[1].done) {
@@ -1355,8 +1532,10 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       if (curPage === 'E4' && s2Step === 1) { var b4a = $('pvRosterBtn'); if (b4a) b4a.classList.add('pulse'); }
       else if (curPage === 'E4' && s2Step === 2) { var b4b = $('pvLeaveBtn'); if (b4b) b4b.classList.add('pulse'); }
       else if (curPage === 'I2' && s2Step === 3) { var b4c = $('pvPayrollBtn'); if (b4c) b4c.classList.add('pulse'); }
-    } else if (cur === 3 && !SCN[3].done && curPage === 'C3') {
-      var b5 = $('pvPlanBtn'); if (b5) b5.classList.add('pulse');
+    } else if (cur === 3 && !SCN[3].done) {
+      if (curPage === 'C3' && s3Step === 1) { var b5 = $('pvPlanBtn'); if (b5) b5.classList.add('pulse'); }
+      else if (curPage === 'D1' && s3Step === 2) { var b6 = $('pvCollectBtn'); if (b6) b6.classList.add('pulse'); }
+      else if (curPage === 'D3' && s3Step === 3) { var b7 = $('pvConfirmAnomBtn'); if (b7) b7.classList.add('pulse'); }
     }
   }
   // re-render the current page body after a scenario completes on it
@@ -1385,6 +1564,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
         setScenario(n);
         if (n === 1 && !SCN[1].done) { showPage(S1_STEPS[s1Step].page); }
         else if (n === 2 && !SCN[2].done) { showPage(S2_STEPS[s2Step].page); }
+        else if (n === 3 && !SCN[3].done) { showPage(S3_STEPS[s3Step].page); }
         else { showOverview(); }
         window.scrollTo({top:0, behavior:'smooth'});
       });
@@ -1492,6 +1672,12 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
       showPage(S2_STEPS[s2Step].page);
       return;
     }
+    if (cur === 3) {
+      // S3: the flow lives on the IA pages — go to the current step page
+      newBtn.classList.remove('pulse');
+      showPage(S3_STEPS[s3Step].page);
+      return;
+    }
     openModal(sc.modal);
     newBtn.classList.remove('pulse');
     setHint(sc.h2);
@@ -1499,9 +1685,6 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     if (cur === 2) {
       if (!checked) $('checkBtn').classList.add('pulse');
       else $('confirmBtn2').classList.add('pulse');
-    } else if (cur === 3) {
-      if (!signed) $('signBtn').classList.add('pulse');
-      else $('confirmBtn3').classList.add('pulse');
     }
   });
 
@@ -1635,7 +1818,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     if (curPage === 'I2') refreshPvBody();
   });
 
-  // ---- scenario 3: ortho instalments ----  // ---- scenario 3: ortho instalments ----
+  // ---- scenario 3: prepayments & instalments (C3 plan -> D1 collect -> D3 anomalies) ----
   var signed = false;
   $('cancelBtn3').addEventListener('click', function(){ closeModal('modal3'); });
   $('signBtn').addEventListener('click', function(){
@@ -1645,22 +1828,76 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     $('confirmBtn3').disabled = false;
     $('signBtn').classList.remove('pulse');
     $('confirmBtn3').classList.add('pulse');
-    setHint('<b>步驟 3 / 3</b>：點「確認建立」');
+    setHint('<b>已簽署 ✓</b>：點「確認建立」完成分期計畫');
   });
+  // step 1: 定分期計畫 (C3 治療計畫與同意書）
   $('planForm').addEventListener('submit', function(e){
     e.preventDefault();
-    if (!signed || SCN[3].done) return;
+    if (!signed || SCN[3].done || s3Step !== 1) return;
     closeModal('modal3');
     $('confirmBtn3').classList.remove('pulse');
-    newBtn.disabled = true;
-    newBtn.textContent = '已建立 ✓';
-    newBtn.classList.remove('pulse');
     $('planBill').hidden = false;
-    addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>矯正分期計畫已建立，4 期一次排定<small>王小明 · 總額 120,000，每期 30,000</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:52</span></div>' +
-      '<div class="feed-card"><div class="ic">✓</div><div><p>預收款 90,000 已綁定計畫，日結可對<small>預收與已實現每天都對得上</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:52</span></div>');
-    document.getElementById('planBill').scrollIntoView({behavior:'smooth', block:'center'});
-    completeScenario(3, '✓ 三個情境都完成了！', '植牙、排班、預收款與分期管理都跑過一次了。');
-    if (curPage === 'C3' || curPage === 'D1') refreshPvBody();
+    addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>矯正分期計畫已建立，4 期綁定療程階段<small>王小明 · 總額 120,000，每期 30,000（訂金／矯正開始／矯正中期／完成）</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:52</span></div>' +
+      '<div class="feed-card"><div class="ic">✓</div><div><p>預收款 90,000 已綁定計畫，日結可對<small>自費同意書已在平板簽署 · 品項、代碼、數量、單價、金額一次寫明</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:52</span></div>');
+    setS3Step(2);
+    showPage('D1');
+  });
+  // step 2: 依進度收款 (D1 批價收費）
+  $('cancelCollectBtn').addEventListener('click', function(){ closeModal('modalS3b'); });
+  $('collectForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (SCN[3].done || s3Step !== 2 || s3Collected || s3Voided) return;
+    closeModal('modalS3b');
+    $('confirmCollectBtn').classList.remove('pulse');
+    s3Collected = true;
+    var pm = $('fPayMethod') ? $('fPayMethod').value : '現金';
+    addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>第 2 期 30,000 已收，收據已開<small>王小明 · 矯正開始（回診調線）· ' + pm + '</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:55</span></div>' +
+      '<div class="feed-card"><div class="ic">✓</div><div><p>預收款 30,000 與收入 30,000 已分開<small>第 2 期先付、療程未完成是預收款；第 1 期已完成是收入</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:55</span></div>');
+    setS3Step(3);
+    showPage('D3');
+  });
+  // step 2b: 退費 / 作廢 (D1 同一頁）
+  function renderRefundBill(){
+    var el = $('refundBill');
+    if (!el) return;
+    var rows = '';
+    if (s3Voided) {
+      rows = '<div class="row"><span>分期計畫</span><span class="amt">已作廢</span></div>';
+      $('confirmRefundBtn').disabled = true;
+    } else if (s3Refunded) {
+      rows = '<div class="row"><span>第 2 期預收款</span><span class="amt">已退費 30,000</span></div>' +
+        '<div class="row"><span>第 1 期收入（療程已完成）</span><span class="amt">30,000 · 不可退</span></div>';
+      $('confirmRefundBtn').disabled = true;
+    } else if (s3Collected) {
+      rows = '<div class="row"><span>第 2 期預收款（已付、療程未完成）</span><span class="amt">30,000 · 可退</span></div>' +
+        '<div class="row"><span>第 1 期收入（療程已完成）</span><span class="amt">30,000 · 不可退</span></div>' +
+        '<div class="row total"><span>本次退費</span><span class="amt">30,000</span></div>';
+      $('confirmRefundBtn').disabled = false;
+    } else {
+      rows = '<div class="row"><span>預收款</span><span class="amt">目前沒有可退的預收款</span></div>' +
+        '<div class="row"><span>第 1 期收入（療程已完成）</span><span class="amt">30,000 · 不可退</span></div>' +
+        '<div class="row"><span>第 2 期</span><span class="amt">尚未收款</span></div>';
+      $('confirmRefundBtn').disabled = true;
+    }
+    el.innerHTML = rows;
+    var vb = $('voidPlanBtn');
+    if (vb) vb.disabled = s3Voided || !pvSt().plan;
+  }
+  $('cancelRefundBtn').addEventListener('click', function(){ closeModal('modalS3refund'); });
+  $('refundForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!s3Collected || s3Refunded || s3Voided) return;
+    closeModal('modalS3refund');
+    s3Refunded = true;
+    addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>第 2 期預收款 30,000 已退費<small>王小明 · 矯正開始未做，先付的預收款退回；第 1 期收入不退</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:55</span></div>');
+    refreshPvBody();
+  });
+  $('voidPlanBtn').addEventListener('click', function(){
+    if (s3Voided || !pvSt().plan) return;
+    closeModal('modalS3refund');
+    s3Voided = true;
+    addFeed('<div class="feed-card"><div class="ic">✓</div><div><p>矯正分期計畫已作廢<small>王小明 · 未收的分期已取消；第 1 期收入 30,000 不受影響</small></p></div><span style="margin-left:auto;color:var(--muted);font-size:13px">10:55</span></div>');
+    refreshPvBody();
   });
 
   // ---- reset all ----
@@ -1673,6 +1910,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     $('signBox1').classList.remove('show');
     $('confirmPickBtn').disabled = true;
     checked = false; signed = false;
+    s3Collected = false; s3Refunded = false; s3Voided = false;
     lawChecked = false; rosterDone = false; s2LeaveBal = 3;
     $('checkOk').classList.remove('show');
     $('confirmBtn2').disabled = true;
@@ -1700,6 +1938,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     SCN[1].done = SCN[2].done = SCN[3].done = false;
     setS1Step(1);
     setS2Step(1);
+    setS3Step(1);
     setScenario(1);
     showPage('C2');
     window.scrollTo({top:0, behavior:'smooth'});
