@@ -153,10 +153,12 @@ dialog .b{padding:20px}
 .persona-card .need{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink);font-weight:700}
 .exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
 .exp-card{border:1px solid var(--line);border-radius:20px;padding:24px;background:#fff}
-.exp-card h3{font-size:18px;margin:0 0 12px}
+.exp-card h3{font-size:18px;margin:0 0 12px;color:#1f8a4c}
 .exp-card p{margin:0 0 8px;color:var(--mute)}
 .exp-card p:last-child{margin-bottom:0}
-.exp-card .to{color:#1f8a4c;font-weight:700}
+.exp-card .to{color:var(--ink);font-weight:700;font-size:18px;line-height:1.5;min-height:54px}
+.exp-ic{width:48px;height:48px;border-radius:14px;background:#e8f5e9;color:#1f8a4c;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.exp-ic svg{display:block}
 #persona .hd span,#exp .hd span{color:#1f8a4c}
 #exp .hd{margin-bottom:16px}
 
@@ -541,41 +543,17 @@ html[lang="en"] .hd>span{display:none}
   "zh": "預期成效<span class=\"dot\">.</span>",
   "en": "Expected Outcomes<span class=\"dot\">.</span>"
  },
- "exp1_t": {
-  "zh": "排班",
-  "en": "Scheduling"
- },
- "exp1_c": {
-  "zh": "現況：每月 Excel 人工班表 1.5+ 小時",
-  "en": "Now: 1.5+ hours a month rebuilding the roster in Excel"
- },
  "exp1_w": {
-  "zh": "預期：排班時間 −50%",
-  "en": "Target: scheduling time −50%"
- },
- "exp2_t": {
-  "zh": "庫存與進貨單",
-  "en": "Inventory & Goods Receipts"
- },
- "exp2_c": {
-  "zh": "現況：~90% 庫存紀錄仍在紙上，進貨單人工處理、雙人核對",
-  "en": "Now: ~90% of stock records still on paper; goods receipts handled by hand, checked by two people"
+  "zh": "排班時間 −50%，免重建 Excel",
+  "en": "Scheduling time −50%, no more rebuilding Excel"
  },
  "exp2_w": {
-  "zh": "預期：掃批號即時扣庫存，進貨單系統化、核對自動化，庫存數量即時可查",
-  "en": "Target: scan a batch to deduct stock, goods receipts in the system with the check running automatically, quantities visible in real time"
- },
- "exp3_t": {
-  "zh": "拆帳與欠款",
-  "en": "Splits & Balances"
- },
- "exp3_c": {
-  "zh": "現況：矯正收了兩年才發現療程沒做完",
-  "en": "Now: two years of ortho payments collected before anyone noticed the treatment was unfinished"
+  "zh": "庫存即時可查，進貨單自動核對",
+  "en": "Stock visible in real time, purchase orders auto-reconciled"
  },
  "exp3_w": {
-  "zh": "預期：未完成療程與欠款主動標示，即時可見",
-  "en": "Target: unfinished treatments and outstanding balances flagged automatically, visible at a glance"
+  "zh": "未完成療程主動標示，欠款即時可見",
+  "en": "Unfinished treatments flagged proactively, balances visible instantly"
  },
  "p1_alt": {
   "zh": "醫師插圖",
@@ -833,19 +811,16 @@ html[lang="en"] .hd>span{display:none}
     <div class="hd"><span data-i18n="exp_eb">待 MVP 上線後作數據驗證</span><h2 data-i18n-html="exp_h">預期成效<span class="dot">.</span></h2></div>
     <div class="exp-grid">
       <div class="exp-card">
-        <h3 data-i18n="exp1_t">排班</h3>
-        <p data-i18n="exp1_c">現況：每月 Excel 人工班表 1.5+ 小時</p>
-        <p class="to" data-i18n="exp1_w">預期：排班時間 −50%</p>
+        <div class="exp-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <p class="to" data-i18n="exp1_w">排班時間 −50%，免重建 Excel</p>
       </div>
       <div class="exp-card">
-        <h3 data-i18n="exp2_t">庫存與進貨單</h3>
-        <p data-i18n="exp2_c">現況：~90% 庫存紀錄仍在紙上，進貨單人工處理、雙人核對</p>
-        <p class="to" data-i18n="exp2_w">預期：掃批號即時扣庫存，進貨單系統化、核對自動化，庫存數量即時可查</p>
+        <div class="exp-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div>
+        <p class="to" data-i18n="exp2_w">庫存即時可查，進貨單自動核對</p>
       </div>
       <div class="exp-card">
-        <h3 data-i18n="exp3_t">拆帳與欠款</h3>
-        <p data-i18n="exp3_c">現況：矯正收了兩年才發現療程沒做完</p>
-        <p class="to" data-i18n="exp3_w">預期：未完成療程與欠款主動標示，即時可見</p>
+        <div class="exp-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div>
+        <p class="to" data-i18n="exp3_w">未完成療程主動標示，欠款即時可見</p>
       </div>
     </div>
   </section>
