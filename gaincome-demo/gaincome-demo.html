@@ -1462,7 +1462,7 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
     var nb = $('nextScnBtn');
     if (n < 3) {
       nb.textContent = '下一個情境：' + SCN[n + 1].name + ' →';
-      nb.onclick = function(){ setScenario(n + 1); window.scrollTo({top:0, behavior:'smooth'}); };
+      nb.onclick = function(){ setScenario(n + 1); showPage(SCN[n + 1].primary); window.scrollTo({top:0, behavior:'smooth'}); };
     } else {
       nb.textContent = '重新操作';
       nb.onclick = resetAll;
