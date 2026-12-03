@@ -168,9 +168,9 @@ dialog .b{padding:20px}
 .pill-buyer{background:#ff792e}
 .flow-chart{margin-top:8px}
 .flow-chart svg{width:100%;height:auto;display:block}
-.accept{background:var(--accent);border-radius:20px;padding:32px}
-.accept b{color:#fff;font-size:20px;line-height:1.6}
-.accept p{color:rgba(255,255,255,.85);font-size:15px;margin-top:12px;line-height:1.7}
+.acc-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.acc-card b{display:block;color:var(--ink);font-size:16px;line-height:1.7}
+.acc-note{color:var(--mute);font-size:14px;margin-top:12px}
 .gallery figure.fit img{object-fit:contain;background:#fff}
 @media(max-width:760px){.per-grid{grid-template-columns:1fr}}
 
@@ -359,10 +359,6 @@ dialog .b{padding:20px}
  "h_show": {
   "zh": "產品展示<span class=\"dot\">.</span>",
   "en": "Product Showcase<span class=\"dot\">.</span>"
- },
- "h_acc": {
-  "zh": "第一階段驗收標準<span class=\"dot\">.</span>",
-  "en": "Phase 1 Acceptance Criteria<span class=\"dot\">.</span>"
  },
  "acc_p": {
   "zh": "一個人能不能顧完一場多平台直播的收單與對單，不漏單、不超賣。做不到，後面的功能都不算數。",
@@ -785,15 +781,13 @@ dialog .b{padding:20px}
       <figure class="fit"><img src="../assets/works/kaching/brand-logo.png" alt="KaChing 卡鏘品牌標誌"></figure>
     </div>
   </section>
-  <section class="case" id="acceptance">
-    <div class="hd"><span>ACCEPTANCE CRITERIA</span><h2 data-i18n-html="h_acc">第一階段驗收標準<span class="dot">.</span></h2></div>
-    <div class="accept">
-      <b data-i18n="acc_p">一個人能不能顧完一場多平台直播的收單與對單，不漏單、不超賣。做不到，後面的功能都不算數。</b>
-      <p data-i18n="acc_note">這是目標，不是成果。MVP 進行中，有真實直播數據後再補成效。</p>
-    </div>
-  </section>
   <section class="case" id="roadmap">
     <div class="hd"><span>ROADMAP</span><h2 data-i18n-html="h_road">產品路線<span class="dot">.</span></h2></div>
+    <div class="acc-card">
+      <span class="gap-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+      <b data-i18n="acc_p">一個人能不能顧完一場多平台直播的收單與對單，不漏單、不超賣。做不到，後面的功能都不算數。</b>
+    </div>
+    <p class="acc-note" data-i18n="acc_note">這是目標，不是成果。MVP 進行中，有真實直播數據後再補成效。</p>
     <div class="road">
       <div class="rd-col">
         <div class="rd-rule live"></div>
