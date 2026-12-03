@@ -274,7 +274,7 @@ tr:last-child td{border-bottom:0}
   .emr-ws{grid-template-columns:1fr}
 }
 /* ---------- S1 step panel (page view) ---------- */
-/* ---------- S1 guided mode: lock sidebar + non-flow buttons ---------- */
+/* ---------- guided mode: lock sidebar + non-flow buttons (S1/S2/S3) ---------- */
 body.s1-locked #iaNav a,body.s1-locked #iaNav .mod-h{pointer-events:none;opacity:.45}
 body.s1-locked #iaNav a.active{opacity:1}
 body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.45}
@@ -849,8 +849,11 @@ body.s1-locked #backOv,body.s1-locked .pv-try .btn{pointer-events:none;opacity:.
         hint:'<b>步驟 3 / 3</b>：送出本月拆帳',
         title:'月結拆帳', desc:'管理者確認本月醫師拆帳（自費分潤先扣耗材成本），送出後流入 12 月薪資。'},
   };
+  // Guided-mode lock: while the current scenario is unfinished, the sidebar
+  // shows only the active page (others dimmed + inert) so the audience
+  // stays on the step. Applies to S1, S2 and S3 alike.
   function updateS1Lock(){
-    document.body.classList.toggle('s1-locked', cur === 1 && !SCN[1].done);
+    document.body.classList.toggle('s1-locked', !SCN[cur].done);
   }
   function renderScnStep(){
     var st = null, on = false;
