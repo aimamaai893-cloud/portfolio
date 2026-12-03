@@ -144,6 +144,7 @@ dialog .b{padding:20px}
 .gap-ic svg{display:block}
 .gap-card b{display:block;color:var(--ink);font-size:16px;margin-bottom:8px}
 .gap-card p{font-size:15px;line-height:1.7;margin:0;color:var(--mute)}
+.gap-badge{display:inline-block;font-size:12px;font-weight:700;color:#c2410c;background:#fff2e6;border-radius:99px;padding:3px 10px;margin-bottom:10px}
 .srcnote{color:var(--mute);font-size:13px;margin-top:14px}
 .case>p.aigap{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 28px;font-size:17px;line-height:1.7;font-weight:700;color:var(--ink);margin-top:20px}
 .aigap .stat{color:var(--accent)}
@@ -189,36 +190,36 @@ dialog .b{padding:20px}
   "en": "Background & Problem<span class=\"dot\">.</span>"
  },
  "bg_p1": {
-  "zh": "一場直播同時開 IG、TikTok、蝦皮，留言和訂單散在三個後台，靠人工跨平台對單，又慢又容易漏單、超賣。蝦皮留言根本收不到，TikTok 只能靠非官方擷取、隨時會斷，庫存也不是雙向同步；留言、私訊、客服各管各的，沒有同一個顧客視圖。開一場直播，要開五、六個系統。",
-  "en": "One livestream runs on IG, TikTok, and Shopee at the same time, with comments and orders scattered across three backends. Matching them across platforms is manual work — slow, easy to miss an order, easy to oversell. Shopee comments can't be collected at all; TikTok only works through unofficial scrapers that can break at any time; inventory doesn't sync both ways; comments, DMs, and customer service each live in their own place, with no single customer view. Running one livestream means opening five or six systems."
+  "zh": "一場直播同時經營 IG、TikTok、蝦皮，留言與訂單分散在不同後台，仰賴人工跨平台對單，容易漏單、超賣。平台串接不完整、庫存無法同步，顧客互動資訊也各自獨立，導致直播作業必須頻繁切換五、六套系統。",
+  "en": "One livestream runs on IG, TikTok, and Shopee at the same time, with comments and orders scattered across different backends. Matching them across platforms is manual work — easy to miss an order, easy to oversell. Platform integrations are incomplete, inventory can't sync, and customer interaction data lives in separate silos, so running a livestream means constantly switching between five or six systems."
  },
  "bg_gaps_t": {
   "zh": "市場缺口",
   "en": "Market gaps"
  },
  "bg_g1t": {
-  "zh": "蝦皮",
+  "zh": "蝦皮 Shopee",
   "en": "Shopee"
  },
  "bg_g1": {
-  "zh": "蝦皮直播收單幾乎空白：主流系統皆不支援。",
-  "en": "Shopee livestream order-taking is almost a blank: no mainstream system supports it."
+  "zh": "直播留言與收單整合仍有工具支援落差。",
+  "en": "Livestream comment and order integration still lacks adequate tooling support."
  },
  "bg_g2t": {
   "zh": "TikTok",
   "en": "TikTok"
  },
  "bg_g2": {
-  "zh": "TikTok 沒有官方直播留言 API，全市場靠非官方管道。",
-  "en": "TikTok has no official live-comment API; the whole market relies on unofficial channels."
+  "zh": "缺乏公開的官方 LIVE 即時留言 API，仰賴非官方技術擷取。",
+  "en": "No public official LIVE real-time comment API; relies on unofficial scraping."
  },
  "bg_g3t": {
-  "zh": "FB社團",
+  "zh": "FB 社團",
   "en": "FB Groups"
  },
  "bg_g3": {
-  "zh": "社團收單在 Meta 關閉 Groups API 後退化。",
-  "en": "Groups order-taking degraded after Meta shut down the Groups API."
+  "zh": "Groups API 停用後，社團自動化收單受到限制。",
+  "en": "Since the Groups API was shut down, automated order collection in groups is limited."
  },
  "bg_g4t": {
   "zh": "AI 功能",
@@ -563,6 +564,18 @@ dialog .b{padding:20px}
  "chip1": {
   "zh": "KaChing 卡鏘",
   "en": "KaChing"
+ },
+ "bg_g1b": {
+  "zh": "整合不足",
+  "en": "Integration Gap"
+ },
+ "bg_g2b": {
+  "zh": "官方 API 缺口",
+  "en": "Official API Gap"
+ },
+ "bg_g3b": {
+  "zh": "API 受限",
+  "en": "API Restricted"
  }
 }</script>
 <script src="../assets/i18n.js"></script>
@@ -592,14 +605,14 @@ dialog .b{padding:20px}
 
   <section class="case" id="background">
     <div class="hd"><span>BACKGROUND</span><h2 data-i18n-html="h_bg">背景與問題<span class="dot">.</span></h2></div>
-    <p data-i18n="bg_p1">一場直播同時開 IG、TikTok、蝦皮，留言和訂單散在三個後台，靠人工跨平台對單，又慢又容易漏單、超賣。蝦皮留言根本收不到，TikTok 只能靠非官方擷取、隨時會斷，庫存也不是雙向同步；留言、私訊、客服各管各的，沒有同一個顧客視圖。開一場直播，要開五、六個系統。</p>
+    <p data-i18n="bg_p1">一場直播同時經營 IG、TikTok、蝦皮，留言與訂單分散在不同後台，仰賴人工跨平台對單，容易漏單、超賣。平台串接不完整、庫存無法同步，顧客互動資訊也各自獨立，導致直播作業必須頻繁切換五、六套系統。</p>
     <h3 class="vline" data-i18n="bg_gaps_t">市場缺口</h3>
     <div class="gaps-grid">
-      <div class="gap-card"><span class="gap-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><b data-i18n="bg_g1t">蝦皮</b><p data-i18n="bg_g1">蝦皮直播收單幾乎空白：主流系統皆不支援。</p></div>
-      <div class="gap-card"><span class="gap-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><b data-i18n="bg_g2t">TikTok</b><p data-i18n="bg_g2">TikTok 沒有官方直播留言 API，全市場靠非官方管道。</p></div>
-      <div class="gap-card"><span class="gap-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><b data-i18n="bg_g3t">FB社團</b><p data-i18n="bg_g3">社團收單在 Meta 關閉 Groups API 後退化。</p></div>
-      <div class="gap-card"><span class="gap-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></span><b data-i18n="bg_g4t">AI 功能</b><p data-i18n="bg_g4">多數系統沒有公開 AI 功能。</p></div>
-      <div class="gap-card"><span class="gap-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span><b data-i18n="bg_g5t">價格</b><p data-i18n="bg_g5">價格不透明：多家廠商月費未公開，須洽詢。</p></div>
+      <div class="gap-card"><b data-i18n="bg_g1t">蝦皮 Shopee</b><span class="gap-badge" data-i18n="bg_g1b">整合不足</span><p data-i18n="bg_g1">直播留言與收單整合仍有工具支援落差。</p></div>
+      <div class="gap-card"><b data-i18n="bg_g2t">TikTok</b><span class="gap-badge" data-i18n="bg_g2b">官方 API 缺口</span><p data-i18n="bg_g2">缺乏公開的官方 LIVE 即時留言 API，仰賴非官方技術擷取。</p></div>
+      <div class="gap-card"><b data-i18n="bg_g3t">FB 社團</b><span class="gap-badge" data-i18n="bg_g3b">API 受限</span><p data-i18n="bg_g3">Groups API 停用後，社團自動化收單受到限制。</p></div>
+      <div class="gap-card"><b data-i18n="bg_g4t">AI 功能</b><p data-i18n="bg_g4">多數系統沒有公開 AI 功能。</p></div>
+      <div class="gap-card"><b data-i18n="bg_g5t">價格</b><p data-i18n="bg_g5">價格不透明：多家廠商月費未公開，須洽詢。</p></div>
     </div>
 
     <p class="aigap" data-i18n-html="bg_ai_p">連市場上規模最大的幾家系統也沒有公開 AI 功能，全市場真正有實質 AI 的只有三家——這就是 KaChing「<span class="stat">AI 直播電商營運助理</span>」的切入點。</p>
