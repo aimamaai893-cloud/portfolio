@@ -183,7 +183,7 @@ dialog .b{padding:20px}
 .rd-pill{display:inline-block;padding:4px 14px;border-radius:99px;font-size:13px;font-weight:700}
 .rd-pill.live{background:#1f8a4c;color:#fff}
 .rd-pill.plan{background:var(--soft);color:var(--mute)}
-.rd-card h3{font-size:18px;margin:12px 0 10px}
+.rd-card h3{font-size:18px;margin:0 0 10px}
 .rd-card .date{color:var(--mute);font-size:14px;margin:0 0 10px}
 .rd-card ul{margin:0;padding-left:18px;color:var(--ink);font-size:14px;line-height:1.7}
 .rd-card li{margin-bottom:6px}
@@ -419,65 +419,25 @@ html[lang="en"] .hd>span{display:none}
   "zh": "MVP",
   "en": "MVP"
  },
- "rd1_d": {
-  "zh": "2026 年 12 月",
-  "en": "Dec 2026"
- },
  "rd1_items": {
   "zh": "<li>完整跑過一天的診所作業</li><li>串起掛號、看診到每日結帳</li><li>管理自費療程與分期付款</li><li>測試離線操作與健保連線</li>",
   "en": "<li>Run a full clinic day end to end</li><li>Link booking, visits and daily close</li><li>Manage self-pay treatments and instalments</li><li>Test offline use and NHI connection</li>"
- },
- "rd1_s": {
-  "zh": "進行中",
-  "en": "In progress"
  },
  "rd2_t": {
   "zh": "Phase 1",
   "en": "Phase 1"
  },
- "rd2_d": {
-  "zh": "2027 年 1–3 月",
-  "en": "Jan – Mar 2027"
- },
  "rd2_items": {
   "zh": "<li>確保收款、退款與帳務正確</li><li>看診後自動扣除耗材庫存</li><li>自動計算醫師拆帳</li><li>整合醫師排班與薪資計算</li>",
   "en": "<li>Get collections, refunds and accounts right</li><li>Auto-deduct stock after each visit</li><li>Auto-calculate dentist pay split</li><li>Link rosters with payroll</li>"
- },
- "rd2_s": {
-  "zh": "規劃中",
-  "en": "Planned"
  },
  "rd3_t": {
   "zh": "Phase 2 & Growth",
   "en": "Phase 2 & Growth"
  },
- "rd3_d": {
-  "zh": "2027年3月1日~",
-  "en": "Mar 1, 2027 ~"
- },
  "rd3_items": {
   "zh": "<li>正式上線，導入 AI 功能</li><li>正式串接健保申報</li><li>推出 AI 診所營運助理</li><li>提供院長營運與財務報表</li><li>拓展更多診所客戶</li><li>支援連鎖診所與多分院管理</li><li>整合技工單管理</li>",
   "en": "<li>Go live with AI features</li><li>Connect live NHI claims</li><li>Launch the AI clinic operations assistant</li><li>Owner operations and finance reports</li><li>Grow to more clinics</li><li>Support chains and multi-branch management</li><li>Integrate lab work orders</li>"
- },
- "rd3_s": {
-  "zh": "規劃中",
-  "en": "Planned"
- },
- "g_months": {
-  "zh": "<span></span><span>12月</span><span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span><span>6月</span><span>7月</span>",
-  "en": "<span></span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span>"
- },
- "g_b1": {
-  "zh": "12月",
-  "en": "Dec"
- },
- "g_b2": {
-  "zh": "1–3月",
-  "en": "Jan–Mar"
- },
- "g_b3": {
-  "zh": "3月1日~",
-  "en": "Mar 1 ~"
  },
  "h_persona": {
   "zh": "使用者角色<span class=\"dot\">.</span>",
@@ -492,8 +452,8 @@ html[lang="en"] .hd>span{display:none}
   "en": "Sees patients, writes treatment plans and consent forms, picks surgical materials"
  },
  "p1_w": {
-  "zh": "耗材與拆帳自動算好，看診專注在病人身上",
-  "en": "Materials and splits calculated automatically, so the visit stays focused on the patient"
+  "zh": "解決痛點：耗材與拆帳自動算好，看診專注在病人身上",
+  "en": "Pain point solved: Materials and splits calculated automatically, so the visit stays focused on the patient"
  },
  "p2_n": {
   "zh": "牙助",
@@ -504,8 +464,8 @@ html[lang="en"] .hd>span{display:none}
   "en": "Assists in the chair, picks up and signs off surgical materials, handles leave requests"
  },
  "p2_w": {
-  "zh": "領料掃一下就好，請假不用人工對班表",
-  "en": "Scan a batch to take stock; no more matching leave against the roster by hand"
+  "zh": "解決痛點：領料掃一下就好，請假不用人工對班表",
+  "en": "Pain point solved: Scan a batch to take stock; no more matching leave against the roster by hand"
  },
  "p3_n": {
   "zh": "櫃檯",
@@ -516,8 +476,8 @@ html[lang="en"] .hd>span{display:none}
   "en": "Appointments, check-in, billing, and instalment collection"
  },
  "p3_w": {
-  "zh": "未完成療程與欠款不用人工追，系統主動提醒",
-  "en": "Unfinished treatments and outstanding balances surface on their own, no manual chasing"
+  "zh": "解決痛點：未完成療程與欠款不用人工追，系統主動提醒",
+  "en": "Pain point solved: Unfinished treatments and outstanding balances surface on their own, no manual chasing"
  },
  "p4_n": {
   "zh": "診所管理者",
@@ -528,8 +488,8 @@ html[lang="en"] .hd>span{display:none}
   "en": "Operations reports, doctor splits, payroll, inventory, and NHI claims"
  },
  "p4_w": {
-  "zh": "一個畫面看完診所今天的狀況，數字即時",
-  "en": "The whole clinic at a glance, with numbers that are current"
+  "zh": "解決痛點：一個畫面看完診所今天的狀況，數字即時",
+  "en": "Pain point solved: The whole clinic at a glance, with numbers that are current"
  },
  "exp_eb": {
   "zh": "待 MVP 上線後作數據驗證",
@@ -728,7 +688,7 @@ html[lang="en"] .hd>span{display:none}
             <p data-i18n="p1_d">看診、開立治療計畫與同意書、挑選手術材料</p>
           </div>
         </div>
-        <p class="need" data-i18n="p1_w">耗材與拆帳自動算好，看診專注在病人身上</p>
+        <p class="need" data-i18n="p1_w">解決痛點：耗材與拆帳自動算好，看診專注在病人身上</p>
       </div>
       <div class="persona-card">
         <div class="persona-head">
@@ -738,7 +698,7 @@ html[lang="en"] .hd>span{display:none}
             <p data-i18n="p2_d">協助看診、領料與簽收手術材料、處理排班請假</p>
           </div>
         </div>
-        <p class="need" data-i18n="p2_w">領料掃一下就好，請假不用人工對班表</p>
+        <p class="need" data-i18n="p2_w">解決痛點：領料掃一下就好，請假不用人工對班表</p>
       </div>
       <div class="persona-card">
         <div class="persona-head">
@@ -748,7 +708,7 @@ html[lang="en"] .hd>span{display:none}
             <p data-i18n="p3_d">掛號、預約、批價收費、分期收款對帳</p>
           </div>
         </div>
-        <p class="need" data-i18n="p3_w">未完成療程與欠款不用人工追，系統主動提醒</p>
+        <p class="need" data-i18n="p3_w">解決痛點：未完成療程與欠款不用人工追，系統主動提醒</p>
       </div>
       <div class="persona-card">
         <div class="persona-head">
@@ -758,7 +718,7 @@ html[lang="en"] .hd>span{display:none}
             <p data-i18n="p4_d">營運報表、醫師拆帳、薪資、庫存、健保申報</p>
           </div>
         </div>
-        <p class="need" data-i18n="p4_w">一個畫面看完診所今天的狀況，數字即時</p>
+        <p class="need" data-i18n="p4_w">解決痛點：一個畫面看完診所今天的狀況，數字即時</p>
       </div>
     </div>
   </section>
@@ -780,25 +740,15 @@ html[lang="en"] .hd>span{display:none}
   </section>
   <section class="case" id="roadmap">
     <div class="hd"><span>ROADMAP</span><h2 data-i18n-html="h_road">產品路線<span class="dot">.</span></h2></div>
-    <div class="gantt"><div class="g-inner">
-      <div class="g-quarters"><span></span><span style="grid-column:span 1">2026 Q4</span><span style="grid-column:span 3">2027 Q1</span><span style="grid-column:span 3">2027 Q2</span><span style="grid-column:span 1">2027 Q3</span></div>
-      <div class="g-months" data-i18n-html="g_months"><span></span><span>12月</span><span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span><span>6月</span><span>7月</span></div>
-      <div class="g-row"><div class="g-phase" data-i18n="rd1_t">MVP</div><div class="g-bar b1" data-i18n="g_b1">12月</div></div>
-      <div class="g-row"><div class="g-phase" data-i18n="rd2_t">Phase 1</div><div class="g-bar b2" data-i18n="g_b2">1–3月</div></div>
-      <div class="g-row"><div class="g-phase" data-i18n="rd3_t">Phase 2 &amp; Growth</div><div class="g-bar b3" data-i18n="g_b3">3月1日~</div></div>
-    </div></div>
     <div class="road-lists">
       <div class="rd-col">
-        <div class="rd-rule live"></div>
-        <div class="rd-card"><span class="rd-pill live" data-i18n="rd1_s">進行中</span><h3 data-i18n="rd1_t">MVP</h3><div class="date" data-i18n="rd1_d">2026 年 12 月</div><ul data-i18n-html="rd1_items"><li>完整跑過一天的診所作業</li><li>串起掛號、看診到每日結帳</li><li>管理自費療程與分期付款</li><li>測試離線操作與健保連線</li></ul></div>
+        <div class="rd-card"><h3 data-i18n="rd1_t">MVP</h3><ul data-i18n-html="rd1_items"><li>完整跑過一天的診所作業</li><li>串起掛號、看診到每日結帳</li><li>管理自費療程與分期付款</li><li>測試離線操作與健保連線</li></ul></div>
       </div>
       <div class="rd-col">
-        <div class="rd-rule"></div>
-        <div class="rd-card"><span class="rd-pill plan" data-i18n="rd2_s">規劃中</span><h3 data-i18n="rd2_t">Phase 1</h3><div class="date" data-i18n="rd2_d">2027 年 1–3 月</div><ul data-i18n-html="rd2_items"><li>確保收款、退款與帳務正確</li><li>看診後自動扣除耗材庫存</li><li>自動計算醫師拆帳</li><li>整合醫師排班與薪資計算</li></ul></div>
+        <div class="rd-card"><h3 data-i18n="rd2_t">Phase 1</h3><ul data-i18n-html="rd2_items"><li>確保收款、退款與帳務正確</li><li>看診後自動扣除耗材庫存</li><li>自動計算醫師拆帳</li><li>整合醫師排班與薪資計算</li></ul></div>
       </div>
       <div class="rd-col">
-        <div class="rd-rule"></div>
-        <div class="rd-card"><span class="rd-pill plan" data-i18n="rd3_s">規劃中</span><h3 data-i18n="rd3_t">Phase 2 &amp; Growth</h3><div class="date" data-i18n="rd3_d">2027年3月1日~</div><ul data-i18n-html="rd3_items"><li>正式上線，導入 AI 功能</li><li>正式串接健保申報</li><li>推出 AI 診所營運助理</li><li>提供院長營運與財務報表</li><li>拓展更多診所客戶</li><li>支援連鎖診所與多分院管理</li><li>整合技工單管理</li></ul></div>
+        <div class="rd-card"><h3 data-i18n="rd3_t">Phase 2 &amp; Growth</h3><ul data-i18n-html="rd3_items"><li>正式上線，導入 AI 功能</li><li>正式串接健保申報</li><li>推出 AI 診所營運助理</li><li>提供院長營運與財務報表</li><li>拓展更多診所客戶</li><li>支援連鎖診所與多分院管理</li><li>整合技工單管理</li></ul></div>
       </div>
     </div>
   </section>
