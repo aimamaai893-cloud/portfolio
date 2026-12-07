@@ -132,8 +132,22 @@ dialog .b{padding:20px}
 .bg-flow h3{font-size:19px;margin:28px 0 8px}
 .bg-flow h3:first-child{margin-top:0}
 .bg-flow p{color:var(--mute);font-size:15px;line-height:1.7}
-.bg-flow ol{margin:12px 0 0;padding-left:22px;color:var(--ink);font-size:15px;line-height:1.9}
+.bg-flow ol,.bg-flow ul{margin:12px 0 0;padding-left:22px;color:var(--ink);font-size:15px;line-height:1.9}
 .bg-flow .bg-time{margin-top:28px;color:var(--ink);font-weight:700}
+.bg-flow.cmp-card{border:1px solid var(--line);border-radius:20px;padding:32px;background:#fff}
+.bg-flow.cmp-card h3{margin:0 0 8px}
+.cmp-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.cmp-col h3{font-size:17px}
+.cmp-col .cmp-count{font-size:40px;font-weight:700;line-height:1.2;margin:0 0 12px;color:var(--ink)}
+.cmp-col.cmp-after h3,.cmp-col.cmp-after .cmp-count{color:#1f8a4c}
+.cmp-col p{color:var(--mute);font-size:15px;line-height:1.7}
+.cmp-col ol,.cmp-col ul{margin:12px 0 0;padding-left:22px;color:var(--ink);font-size:15px;line-height:1.9}
+.cmp-diff{border-top:1px solid var(--line);margin-top:28px;padding-top:24px}
+.cmp-diff h4{font-size:19px;color:#1f8a4c;margin:0 0 4px}
+.cmp-diff .cmp-diff-l{font-size:13px;color:var(--mute);margin:0 0 12px}
+.cmp-diff p{color:var(--mute);font-size:15px;line-height:1.7;margin:0 0 4px}
+.bg-time{margin-top:28px;color:var(--ink);font-weight:700}
+@media(max-width:760px){.cmp-cols{grid-template-columns:1fr}}
 </style>
 <script>window.PAGE_I18N={
  "__title__": {
@@ -145,104 +159,96 @@ dialog .b{padding:20px}
   "en": "Tifun Corporate Event Registration | Laly Chang, Internal Systems"
  },
  "h_bg": {
- "zh": "背景與問題<span class=\"dot\">.</span>",
- "en": "Background & Problem<span class=\"dot\">.</span>"
+  "zh": "背景與問題<span class=\"dot\">.</span>",
+  "en": "Background & Problem<span class=\"dot\">.</span>"
  },
  "bg_before_t": {
- "zh": "原流程：7 個人工操作步驟",
- "en": "Before: 7 manual steps"
- },
- "bg_before_p": {
- "zh": "從建立 Google 表單、下載及彙整報名資料，到安排交通接駁、用餐桌次與確認活動名單，整體流程仰賴福委人工整理與跨步驟協調。",
- "en": "From creating the Google Form to downloading and consolidating responses, then arranging shuttles, seating, and the final list — the whole flow relied on the welfare committee's manual work and coordination across steps."
+  "zh": "優化前：7 個人工步驟",
+  "en": "Before: 7 manual steps"
  },
  "bg_b1": {
- "zh": "建立報名表單：使用 Google 表單建立活動資訊與報名欄位。",
- "en": "Create the registration form: build event details and sign-up fields in Google Forms."
+  "zh": "建立 Google 報名表單",
+  "en": "Create the Google registration form"
  },
  "bg_b2": {
- "zh": "開放員工報名：發布表單連結，通知員工填寫活動報名資訊。",
- "en": "Open registration: share the form link and notify employees to sign up."
+  "zh": "開放員工填寫",
+  "en": "Open registration for employees"
  },
  "bg_b3": {
- "zh": "下載報名資料：手動匯出 Google 表單回覆，整理員工報名名單。",
- "en": "Download responses: manually export Google Forms replies and compile the sign-up list."
+  "zh": "下載報名資料",
+  "en": "Download registration data"
  },
  "bg_b4": {
- "zh": "彙整報名資訊：確認報名人數、參加人員、同行眷屬及特殊需求。",
- "en": "Consolidate sign-ups: verify headcount, attendees, accompanying family, and special requests."
+  "zh": "彙整人數與眷屬需求",
+  "en": "Consolidate headcount and family needs"
  },
  "bg_b5": {
- "zh": "安排交通接駁：依照員工報名地點與人數，規劃遊覽車數量及乘車名單。",
- "en": "Arrange shuttles: plan bus count and passenger lists by sign-up location and headcount."
+  "zh": "安排交通接駁",
+  "en": "Arrange shuttles"
  },
  "bg_b6": {
- "zh": "規劃用餐座位：依據參加人數安排餐廳桌數、座位及分桌名單。",
- "en": "Plan seating: arrange tables, seats, and seating groups by headcount."
+  "zh": "規劃用餐桌次",
+  "en": "Plan dining tables"
  },
  "bg_b7": {
- "zh": "確認活動名單：再次核對報名資料、交通與用餐安排，完成活動前置準備。",
- "en": "Confirm the final list: re-check sign-ups, shuttles, and seating to complete event prep."
+  "zh": "核對活動名單",
+  "en": "Verify the event list"
  },
  "bg_after_t": {
- "zh": "優化後：4 個操作步驟",
- "en": "After: 4 steps"
- },
- "bg_after_p": {
- "zh": "讓員工報名資料自動彙整，減少福委重複整理與資料轉換的時間。",
- "en": "Sign-up data consolidates automatically, cutting the welfare committee's repeated manual work and data re-entry."
+  "zh": "優化後：4 個作業步驟",
+  "en": "After: 4 steps"
  },
  "bg_a1": {
- "zh": "填寫活動報名表單",
- "en": "Fill in the event registration form"
+  "zh": "建立活動報名",
+  "en": "Set up event registration"
  },
  "bg_a2": {
- "zh": "登記交通接駁",
- "en": "Register for shuttle service"
+  "zh": "系統自動彙整資料",
+  "en": "System auto-consolidates data"
  },
  "bg_a3": {
- "zh": "登記飲食偏好",
- "en": "Register meal preferences"
+  "zh": "安排交通與用餐",
+  "en": "Arrange shuttles and meals"
  },
  "bg_a4": {
- "zh": "送出前再次確認報名資訊",
- "en": "Review everything before submitting"
+  "zh": "確認活動名單",
+  "en": "Confirm the event list"
  },
  "bg_time": {
- "zh": "2026 年 2 月規劃、6 月上線，9 月公司運動會首次使用。",
- "en": "Planned in February 2026, launched in June, first used at the company sports day in September."
+  "zh": "2026 年 2 月規劃、6 月上線，9 月公司運動會首次使用。",
+  "en": "Planned in February 2026, launched in June, first used at the company sports day in September."
  },
  "h_overview": {
- "zh": "專案概覽<span class=\"dot\">.</span>",
- "en": "Project Overview<span class=\"dot\">.</span>"
+  "zh": "專案概覽<span class=\"dot\">.</span>",
+  "en": "Project Overview<span class=\"dot\">.</span>"
  },
  "ov_role_l": {
- "zh": "我的角色",
- "en": "My Role"
+  "zh": "我的角色",
+  "en": "My Role"
  },
  "ov_user_l": {
- "zh": "使用者",
- "en": "Users"
+  "zh": "使用者",
+  "en": "Users"
  },
  "ov_user_b": {
- "zh": "企業員工",
- "en": "Company employees"
+  "zh": "企業員工",
+  "en": "Company employees"
  },
  "ov_sys_l": {
- "zh": "系統",
- "en": "Systems"
+  "zh": "系統",
+  "en": "Systems"
  },
  "ov_sys_b": {
- "zh": "Tifun 企業活動報名系統",
- "en": "Tifun Corporate Event Registration System"
+  "zh": "Tifun 企業活動報名系統",
+  "en": "Tifun Corporate Event Registration System"
  },
  "ov_scope_l": {
- "zh": "範圍",
- "en": "Scope"
+  "zh": "範圍",
+  "en": "Scope"
  },
  "ov_scope_b": {
- "zh": "活動報名表單 · 交通接駁安排",
- "en": "Event registration forms · Shuttle arrangements"
+  "zh": "活動報名表單 · 交通接駁安排",
+  "en": "Event registration forms · Shuttle arrangements"
  },
  "tag": {
   "zh": "企業內部系統",
@@ -261,8 +267,8 @@ dialog .b{padding:20px}
   "en": "Shuttle transport arrangement"
  },
  "intro": {
-  "zh": "企業內部活動報名系統：員工可報名活動、登記交通接駁與飲食偏好，送出前可再次確認報名資訊。",
-  "en": "An internal corporate event registration system: employees can sign up for events, book shuttle transport, and note dietary preferences — then review all registration details before submitting."
+  "zh": "企業內部活動報名系統：建立活動報名後，系統自動彙整資料、安排交通與用餐，統一確認活動名單。",
+  "en": "An internal corporate event registration system: once registration is set up, the system auto-consolidates sign-ups, arranges shuttles and meals, and confirms the final list in one place."
  },
  "h_outcome": {
   "zh": "產品成效<span class=\"dot\">.</span>",
@@ -275,6 +281,22 @@ dialog .b{padding:20px}
  "out_p": {
   "zh": "300 位員工線上報名，資料自動彙整提供福委，將原本 7 個作業步驟精簡至 4 個。",
   "en": "300 employees signed up online, and their information was automatically compiled for the welfare committee — cutting the original 7-step workflow down to 4 steps."
+ },
+ "bg_b_count": {
+  "zh": "7 步驟",
+  "en": "7 steps"
+ },
+ "bg_a_count": {
+  "zh": "4 步驟",
+  "en": "4 steps"
+ },
+ "bg_diff_t": {
+  "zh": "減少 3 個人工操作步驟",
+  "en": "3 fewer manual steps"
+ },
+ "bg_diff_p": {
+  "zh": "從人工建立、下載與彙整，轉為系統集中管理報名資料。",
+  "en": "From manual creation, download, and consolidation to centralized system management of registration data."
  }
 }</script>
 <script src="../assets/i18n.js"></script>
@@ -288,7 +310,7 @@ dialog .b{padding:20px}
   
   <div class="chips"><span data-i18n="chip1">活動報名表單</span><span data-i18n="chip2">交通接駁安排</span></div>
   <p class="note" data-i18n="note">為保護客戶/作品原始設計檔案，本頁面展示的設計作品均經過降畫質處理。</p>
-  <p class="intro" data-i18n="intro">企業內部活動報名系統：員工可報名活動、登記交通接駁與飲食偏好，送出前可再次確認報名資訊。</p>
+  <p class="intro" data-i18n="intro">企業內部活動報名系統：建立活動報名後，系統自動彙整資料、安排交通與用餐，統一確認活動名單。</p>
   
   
   </div>
@@ -303,28 +325,37 @@ dialog .b{padding:20px}
   </section>
   <section class="case" id="background">
     <div class="hd"><span>BACKGROUND</span><h2 data-i18n-html="h_bg">背景與問題<span class="dot">.</span></h2></div>
-    <div class="bg-flow">
-      <h3 data-i18n="bg_before_t">原流程：7 個人工操作步驟</h3>
-      <p data-i18n="bg_before_p">從建立 Google 表單、下載及彙整報名資料，到安排交通接駁、用餐桌次與確認活動名單，整體流程仰賴福委人工整理與跨步驟協調。</p>
-      <ol>
-        <li data-i18n="bg_b1">建立報名表單：使用 Google 表單建立活動資訊與報名欄位。</li>
-        <li data-i18n="bg_b2">開放員工報名：發布表單連結，通知員工填寫活動報名資訊。</li>
-        <li data-i18n="bg_b3">下載報名資料：手動匯出 Google 表單回覆，整理員工報名名單。</li>
-        <li data-i18n="bg_b4">彙整報名資訊：確認報名人數、參加人員、同行眷屬及特殊需求。</li>
-        <li data-i18n="bg_b5">安排交通接駁：依照員工報名地點與人數，規劃遊覽車數量及乘車名單。</li>
-        <li data-i18n="bg_b6">規劃用餐座位：依據參加人數安排餐廳桌數、座位及分桌名單。</li>
-        <li data-i18n="bg_b7">確認活動名單：再次核對報名資料、交通與用餐安排，完成活動前置準備。</li>
-      </ol>
-      <h3 data-i18n="bg_after_t">優化後：4 個操作步驟</h3>
-      <p data-i18n="bg_after_p">讓員工報名資料自動彙整，減少福委重複整理與資料轉換的時間。</p>
-      <ol>
-        <li data-i18n="bg_a1">填寫活動報名表單</li>
-        <li data-i18n="bg_a2">登記交通接駁</li>
-        <li data-i18n="bg_a3">登記飲食偏好</li>
-        <li data-i18n="bg_a4">送出前再次確認報名資訊</li>
-      </ol>
-      <p class="bg-time" data-i18n="bg_time">2026 年 2 月規劃、6 月上線，9 月公司運動會首次使用。</p>
+    <div class="bg-flow cmp-card">      <div class="cmp-cols">
+        <div class="cmp-col">
+          <h3 data-i18n="bg_before_t">優化前：7 個人工步驟</h3>
+          <p class="cmp-count" data-i18n="bg_b_count">7 步驟</p>
+          <ul>
+            <li data-i18n="bg_b1">建立 Google 報名表單</li>
+            <li data-i18n="bg_b2">開放員工填寫</li>
+            <li data-i18n="bg_b3">下載報名資料</li>
+            <li data-i18n="bg_b4">彙整人數與眷屬需求</li>
+            <li data-i18n="bg_b5">安排交通接駁</li>
+            <li data-i18n="bg_b6">規劃用餐桌次</li>
+            <li data-i18n="bg_b7">核對活動名單</li>
+          </ul>
+        </div>
+        <div class="cmp-col cmp-after">
+          <h3 data-i18n="bg_after_t">優化後：4 個作業步驟</h3>
+          <p class="cmp-count" data-i18n="bg_a_count">4 步驟</p>
+          <ul>
+            <li data-i18n="bg_a1">建立活動報名</li>
+            <li data-i18n="bg_a2">系統自動彙整資料</li>
+            <li data-i18n="bg_a3">安排交通與用餐</li>
+            <li data-i18n="bg_a4">確認活動名單</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cmp-diff">
+        <h4 data-i18n="bg_diff_t">減少 3 個人工操作步驟</h4>
+        <p data-i18n="bg_diff_p">從人工建立、下載與彙整，轉為系統集中管理報名資料。</p>
+      </div>
     </div>
+    <p class="bg-time" data-i18n="bg_time">2026 年 2 月規劃、6 月上線，9 月公司運動會首次使用。</p>
   </section>
   <div class="hero-img"><img src="../assets/Tifun_Event_Registration.png" alt="Tifun 企業活動報名系統" data-i18n-attr="alt:title"></div>
   <section class="case" id="outcome">
