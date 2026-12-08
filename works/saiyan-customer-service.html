@@ -118,7 +118,25 @@ dialog .b{padding:20px}
 .pager a span{color:var(--mute);font-size:13px;display:block}
 .pager a span.pl{display:inline;color:inherit;font-size:inherit}
 .flow{padding:56px 0 8px}
-.flow-intro{color:var(--mute);margin-top:12px}
+.flow .cmp-wrap{margin-bottom:8px}
+.cmp-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.cmp-card{border-radius:24px;padding:36px 40px 40px;background:#f4f4f6}
+.cmp-card.cmp-after{background:#eef5ff}
+.cmp-card h3{font-size:24px;line-height:1.3;margin:0 0 18px;color:var(--ink)}
+.cmp-card .cmp-count{font-size:42px;font-weight:800;line-height:1.15;margin:0 0 16px;color:var(--ink)}
+.cmp-card.cmp-after .cmp-count{color:#2f6fed}
+.cmp-pill{display:inline-block;border-radius:99px;padding:7px 14px;background:#e4e4e7;color:#34343d;font-size:14px;font-weight:600;line-height:1.35}
+.cmp-after .cmp-pill{background:#dff3e4;color:#1f7a43}
+.cmp-divider{border:0;border-top:1px solid #d7d7de;margin:30px 0}
+.cmp-after .cmp-divider{border-top-color:#c9dcf5}
+.cmp-role{font-size:21px;font-weight:700;line-height:1.4;margin:0 0 18px;color:var(--ink)}
+.cmp-card ol{margin:0 0 0 38px;padding-left:24px;color:var(--ink);font-size:17px;line-height:1.75}
+.cmp-card li{padding-left:4px}
+.cmp-summary{margin-top:24px;border:1px solid var(--line);border-radius:24px;padding:30px 36px;background:#fff}
+.cmp-summary .cmp-sum-num{font-size:40px;font-weight:800;line-height:1.15;margin:0 0 12px;color:#1f7a43}
+.cmp-summary h4{font-size:24px;line-height:1.4;margin:0 0 8px;color:var(--ink)}
+.cmp-summary p{margin:0;color:var(--mute);font-size:16px;line-height:1.7}
+@media(max-width:760px){.cmp-cards{grid-template-columns:1fr}.cmp-card{padding:30px 26px 34px}.cmp-summary{padding:26px}}
 .fc-wrap{max-width:1040px;margin:28px auto 0}.fc-wrap svg{width:100%;height:auto;display:block}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 28px}
 .legend span{border:1.5px solid var(--line);border-radius:99px;padding:5px 14px;font-size:13px;color:var(--mute);background:#fff}
@@ -208,210 +226,314 @@ dialog .b{padding:20px}
 </style>
 <script>document.documentElement.classList.add("i18n-pending")</script>
 <script>window.PAGE_I18N={
-  "__title__": {
-    "zh": "Customer Service 客服系統｜Laly Chang 作品集",
-    "en": "Customer Service | Laly Chang Portfolio"
-  },
-  "__desc__": {
-    "zh": "Customer Service 客服系統｜Laly Chang，後台管理系統",
-    "en": "Customer Service | Laly Chang, Back-office Systems"
-  },
-  "tag": {
-    "zh": "後台管理系統",
-    "en": "Back-office Systems"
-  },
-  "h1": {
-    "zh": "Customer Service 客服系統",
-    "en": "Customer Service"
-  },
-  "chip1": {
-    "zh": "Call report 通話與每月報表",
-    "en": "Call Report · Calls & Monthly Reports"
-  },
-  "h_overview": {
-    "zh": "專案概覽<span class=\"dot\">.</span>",
-    "en": "Project Overview<span class=\"dot\">.</span>"
-  },
-  "ov_role_l": {
-    "zh": "我的角色",
-    "en": "My Role"
-  },
-  "ov_user_l": {
-    "zh": "使用者",
-    "en": "Users"
-  },
-  "ov_user_b": {
-    "zh": "客服主管 Team Lead<br>電訪人員 Telemarketer",
-    "en": "CS Supervisor Team Lead<br>Telemarketer"
-  },
-  "ov_sys_l": {
-    "zh": "系統",
-    "en": "Systems"
-  },
-  "ov_sys_b": {
-    "zh": "Saiyan 客服管理後台",
-    "en": "Saiyan Customer Service Management Back Office"
-  },
-  "ov_scope_l": {
-    "zh": "範圍",
-    "en": "Scope"
-  },
-  "ov_scope_b": {
-    "zh": "通話紀錄 · 排班管理 · 任務分派",
-    "en": "Call Records · Schedule Management · Task Assignment"
-  },
-  "h_bg": {
-    "zh": "背景與問題<span class=\"dot\">.</span>",
-    "en": "Background & Problem<span class=\"dot\">.</span>"
-  },
-  "bg_p": {
-    "zh": "每週需人工安排客服班表及匯入待聯絡名單，整體作業仰賴人工處理。遇到臨時請假時，也難以即時調整人力與名單分配，容易造成資訊不同步，增加管理負擔與作業錯誤風險。",
-    "en": "Each week, the roster and contact lists must be arranged and imported by hand, so the whole process depends on manual work. When someone takes last-minute leave, staffing and list assignment are hard to adjust in time, leaving information out of sync and adding management burden and risk of errors."
-  },
-  "bg_p2": {
-    "zh": "每天需依照分配的聯絡名單逐一進行外撥，過程中需手動查找、輸入電話號碼，並頻繁切換不同系統完成撥號與通話紀錄。繁瑣的重複操作不僅耗費時間，也降低每日外撥效率。",
-    "en": "Each day, telemarketers call through their assigned contact lists one by one, manually looking up and entering phone numbers and frequently switching between different systems to complete the call and log the record. The tedious, repetitive work not only eats time but also lowers daily outbound efficiency."
-  },
-  "bg_tl_t": {
-    "zh": "客服團隊主管",
-    "en": "Customer Service Team Supervisor"
-  },
-  "bg_tm_t": {
-    "zh": "電話行銷 / 電訪人員",
-    "en": "Telemarketing / Telemarketer"
-  },
-  "h_persona": {
-    "zh": "使用者角色<span class=\"dot\">.</span>",
-    "en": "User Personas<span class=\"dot\">.</span>"
-  },
-  "per_tl_d": {
-    "zh": "負責管理團隊日常營運，包含排班、名單分配與績效追蹤。",
-    "en": "Manages the team's daily operations — rostering, list assignment, and performance tracking."
-  },
-  "per_tl_g1": {
-    "zh": "快速完成每週排班與人力配置",
-    "en": "Finish weekly rostering and staffing quickly"
-  },
-  "per_tl_g2": {
-    "zh": "確保聯絡名單與人員對應正確",
-    "en": "Make sure contact lists match the right people"
-  },
-  "per_tl_g3": {
-    "zh": "即時掌握團隊績效",
-    "en": "Track team performance in real time"
-  },
-  "per_tl_p1": {
-    "zh": "每週需人工安排班表、匯入名單",
-    "en": "Rosters must be arranged and lists imported by hand every week"
-  },
-  "per_tl_p2": {
-    "zh": "臨時請假難以快速調整人力",
-    "en": "Last-minute leave is hard to cover quickly"
-  },
-  "per_tl_p3": {
-    "zh": "報表需人工整理與檢視",
-    "en": "Reports must be compiled and reviewed by hand"
-  },
-  "per_tl_n1": {
-    "zh": "自動化排班與名單分配",
-    "en": "Automated rostering and list assignment"
-  },
-  "per_tl_n2": {
-    "zh": "集中管理團隊績效",
-    "en": "Team performance managed in one place"
-  },
-  "per_tl_n3": {
-    "zh": "降低行政作業負擔",
-    "en": "Less admin workload"
-  },
-  "per_tm_d": {
-    "zh": "依照名單執行外撥任務，聯繫客戶並記錄通話結果。",
-    "en": "Works through assigned lists making outbound calls, contacting customers and logging call outcomes."
-  },
-  "per_tm_g1": {
-    "zh": "快速取得當日待聯絡名單",
-    "en": "Get the day's contact list quickly"
-  },
-  "per_tm_g2": {
-    "zh": "有效率地完成外撥任務",
-    "en": "Complete outbound tasks efficiently"
-  },
-  "per_tm_g3": {
-    "zh": "清楚掌握個人工作進度",
-    "en": "See personal progress clearly"
-  },
-  "per_tm_p1": {
-    "zh": "需手動查找及複製號碼",
-    "en": "Must look up and copy numbers by hand"
-  },
-  "per_tm_p2": {
-    "zh": "撥號時需切換不同介面",
-    "en": "Must switch between interfaces to dial"
-  },
-  "per_tm_p3": {
-    "zh": "重複操作影響工作效率",
-    "en": "Repetitive steps slow the work down"
-  },
-  "per_tm_n1": {
-    "zh": "一鍵撥號，簡化操作步驟",
-    "en": "One-click dialing to simplify the steps"
-  },
-  "per_tm_n2": {
-    "zh": "集中查看通話紀錄",
-    "en": "Call records in one place"
-  },
-  "per_tm_n3": {
-    "zh": "簡單直覺的系統介面",
-    "en": "A simple, intuitive interface"
-  },
-  "per_goals": {
-    "zh": "Goals 目標",
-    "en": "Goals"
-  },
-  "per_pains": {
-    "zh": "Pain Points 痛點",
-    "en": "Pain Points"
-  },
-  "per_needs": {
-    "zh": "Needs 需求",
-    "en": "Needs"
-  },
-  "per_tl_alt": {
-    "zh": "Team Lead 客服團隊主管插圖",
-    "en": "Illustration of the Team Lead, customer service team supervisor"
-  },
-  "per_tm_alt": {
-    "zh": "Telemarketer 電訪人員插圖",
-    "en": "Illustration of the Telemarketer"
-  },
-  "h_flow": {
-    "zh": "使用者流程<span class=\"dot\">.</span>",
-    "en": "User Flow<span class=\"dot\">.</span>"
-  },
-  "h_showcase": {
-    "zh": "產品展示<span class=\"dot\">.</span>",
-    "en": "Product Showcase<span class=\"dot\">.</span>"
-  },
-  "h_outcome": {
-    "zh": "產品成效<span class=\"dot\">.</span>",
-    "en": "Product Impact<span class=\"dot\">.</span>"
-  },
-  "out1_t": {
-    "zh": "排班與名單分配作業時間減少 <span class=\"stat\">60%</span>",
-    "en": "Time spent on rostering and list assignment reduced by <span class=\"stat\">60%</span>"
-  },
-  "out1_p": {
-    "zh": "透過 Weekly Roster 自動排班、名單自動分配及 Performance Report 自動產出，減少 Team Lead 每週手動排班、確認請假與協調代班，以及 CS 人員整理報表的作業負擔，提升團隊整體營運效率。",
-    "en": "Automatic rostering via Weekly Roster, automatic list assignment, and auto-generated Performance Reports cut the manual work Team Leads did every week — arranging rosters, confirming leave, and coordinating cover — as well as the time CS staff spent compiling reports, improving overall team efficiency."
-  },
-  "out2_t": {
-    "zh": "Click to Dial 撥號操作步驟減少 <span class=\"stat\">75%</span>",
-    "en": "Click to Dial dialing steps reduced by <span class=\"stat\">75%</span>"
-  },
-  "out2_p": {
-    "zh": "整合一鍵撥號功能，將原先 4 個手動操作步驟（查找、複製、切換介面、輸入號碼）簡化為 1 次點擊，減少重複操作，提升客服聯繫效率。",
-    "en": "One-click dialing condenses four manual steps — look up, copy, switch screens, enter the number — into a single click, cutting repetitive work and making customer outreach faster."
-  }
+ "__title__": {
+  "zh": "Customer Service 客服系統｜Laly Chang 作品集",
+  "en": "Customer Service | Laly Chang Portfolio"
+ },
+ "__desc__": {
+  "zh": "Customer Service 客服系統｜Laly Chang，後台管理系統",
+  "en": "Customer Service | Laly Chang, Back-office Systems"
+ },
+ "tag": {
+  "zh": "後台管理系統",
+  "en": "Back-office Systems"
+ },
+ "h1": {
+  "zh": "Customer Service 客服系統",
+  "en": "Customer Service"
+ },
+ "chip1": {
+  "zh": "Call report 通話與每月報表",
+  "en": "Call Report · Calls & Monthly Reports"
+ },
+ "h_overview": {
+  "zh": "專案概覽<span class=\"dot\">.</span>",
+  "en": "Project Overview<span class=\"dot\">.</span>"
+ },
+ "ov_role_l": {
+  "zh": "我的角色",
+  "en": "My Role"
+ },
+ "ov_user_l": {
+  "zh": "使用者",
+  "en": "Users"
+ },
+ "ov_user_b": {
+  "zh": "客服主管 Team Lead<br>電訪人員 Telemarketer",
+  "en": "CS Supervisor Team Lead<br>Telemarketer"
+ },
+ "ov_sys_l": {
+  "zh": "系統",
+  "en": "Systems"
+ },
+ "ov_sys_b": {
+  "zh": "Saiyan 客服管理後台",
+  "en": "Saiyan Customer Service Management Back Office"
+ },
+ "ov_scope_l": {
+  "zh": "範圍",
+  "en": "Scope"
+ },
+ "ov_scope_b": {
+  "zh": "通話紀錄 · 排班管理 · 任務分派",
+  "en": "Call Records · Schedule Management · Task Assignment"
+ },
+ "h_bg": {
+  "zh": "背景與問題<span class=\"dot\">.</span>",
+  "en": "Background & Problem<span class=\"dot\">.</span>"
+ },
+ "bg_p": {
+  "zh": "每週需人工安排客服班表及匯入待聯絡名單，整體作業仰賴人工處理。遇到臨時請假時，也難以即時調整人力與名單分配，容易造成資訊不同步，增加管理負擔與作業錯誤風險。",
+  "en": "Each week, the roster and contact lists must be arranged and imported by hand, so the whole process depends on manual work. When someone takes last-minute leave, staffing and list assignment are hard to adjust in time, leaving information out of sync and adding management burden and risk of errors."
+ },
+ "bg_p2": {
+  "zh": "每天需依照分配的聯絡名單逐一進行外撥，過程中需手動查找、輸入電話號碼，並頻繁切換不同系統完成撥號與通話紀錄。繁瑣的重複操作不僅耗費時間，也降低每日外撥效率。",
+  "en": "Each day, telemarketers call through their assigned contact lists one by one, manually looking up and entering phone numbers and frequently switching between different systems to complete the call and log the record. The tedious, repetitive work not only eats time but also lowers daily outbound efficiency."
+ },
+ "bg_tl_t": {
+  "zh": "客服團隊主管",
+  "en": "Customer Service Team Supervisor"
+ },
+ "bg_tm_t": {
+  "zh": "電話行銷 / 電訪人員",
+  "en": "Telemarketing / Telemarketer"
+ },
+ "h_persona": {
+  "zh": "使用者角色<span class=\"dot\">.</span>",
+  "en": "User Personas<span class=\"dot\">.</span>"
+ },
+ "per_tl_d": {
+  "zh": "負責管理團隊日常營運，包含排班、名單分配與績效追蹤。",
+  "en": "Manages the team's daily operations — rostering, list assignment, and performance tracking."
+ },
+ "per_tl_g1": {
+  "zh": "快速完成每週排班與人力配置",
+  "en": "Finish weekly rostering and staffing quickly"
+ },
+ "per_tl_g2": {
+  "zh": "確保聯絡名單與人員對應正確",
+  "en": "Make sure contact lists match the right people"
+ },
+ "per_tl_g3": {
+  "zh": "即時掌握團隊績效",
+  "en": "Track team performance in real time"
+ },
+ "per_tl_p1": {
+  "zh": "每週需人工安排班表、匯入名單",
+  "en": "Rosters must be arranged and lists imported by hand every week"
+ },
+ "per_tl_p2": {
+  "zh": "臨時請假難以快速調整人力",
+  "en": "Last-minute leave is hard to cover quickly"
+ },
+ "per_tl_p3": {
+  "zh": "報表需人工整理與檢視",
+  "en": "Reports must be compiled and reviewed by hand"
+ },
+ "per_tl_n1": {
+  "zh": "自動化排班與名單分配",
+  "en": "Automated rostering and list assignment"
+ },
+ "per_tl_n2": {
+  "zh": "集中管理團隊績效",
+  "en": "Team performance managed in one place"
+ },
+ "per_tl_n3": {
+  "zh": "降低行政作業負擔",
+  "en": "Less admin workload"
+ },
+ "per_tm_d": {
+  "zh": "依照名單執行外撥任務，聯繫客戶並記錄通話結果。",
+  "en": "Works through assigned lists making outbound calls, contacting customers and logging call outcomes."
+ },
+ "per_tm_g1": {
+  "zh": "快速取得當日待聯絡名單",
+  "en": "Get the day's contact list quickly"
+ },
+ "per_tm_g2": {
+  "zh": "有效率地完成外撥任務",
+  "en": "Complete outbound tasks efficiently"
+ },
+ "per_tm_g3": {
+  "zh": "清楚掌握個人工作進度",
+  "en": "See personal progress clearly"
+ },
+ "per_tm_p1": {
+  "zh": "需手動查找及複製號碼",
+  "en": "Must look up and copy numbers by hand"
+ },
+ "per_tm_p2": {
+  "zh": "撥號時需切換不同介面",
+  "en": "Must switch between interfaces to dial"
+ },
+ "per_tm_p3": {
+  "zh": "重複操作影響工作效率",
+  "en": "Repetitive steps slow the work down"
+ },
+ "per_tm_n1": {
+  "zh": "一鍵撥號，簡化操作步驟",
+  "en": "One-click dialing to simplify the steps"
+ },
+ "per_tm_n2": {
+  "zh": "集中查看通話紀錄",
+  "en": "Call records in one place"
+ },
+ "per_tm_n3": {
+  "zh": "簡單直覺的系統介面",
+  "en": "A simple, intuitive interface"
+ },
+ "per_goals": {
+  "zh": "Goals 目標",
+  "en": "Goals"
+ },
+ "per_pains": {
+  "zh": "Pain Points 痛點",
+  "en": "Pain Points"
+ },
+ "per_needs": {
+  "zh": "Needs 需求",
+  "en": "Needs"
+ },
+ "per_tl_alt": {
+  "zh": "Team Lead 客服團隊主管插圖",
+  "en": "Illustration of the Team Lead, customer service team supervisor"
+ },
+ "per_tm_alt": {
+  "zh": "Telemarketer 電訪人員插圖",
+  "en": "Illustration of the Telemarketer"
+ },
+ "h_flow": {
+  "zh": "使用者流程<span class=\"dot\">.</span>",
+  "en": "User Flow<span class=\"dot\">.</span>"
+ },
+ "h_showcase": {
+  "zh": "產品展示<span class=\"dot\">.</span>",
+  "en": "Product Showcase<span class=\"dot\">.</span>"
+ },
+ "h_outcome": {
+  "zh": "產品成效<span class=\"dot\">.</span>",
+  "en": "Product Impact<span class=\"dot\">.</span>"
+ },
+ "out1_t": {
+  "zh": "排班與名單分配作業時間減少 <span class=\"stat\">60%</span>",
+  "en": "Time spent on rostering and list assignment reduced by <span class=\"stat\">60%</span>"
+ },
+ "out1_p": {
+  "zh": "透過 Weekly Roster 自動排班、名單自動分配及 Performance Report 自動產出，減少 Team Lead 每週手動排班、確認請假與協調代班，以及 CS 人員整理報表的作業負擔，提升團隊整體營運效率。",
+  "en": "Automatic rostering via Weekly Roster, automatic list assignment, and auto-generated Performance Reports cut the manual work Team Leads did every week — arranging rosters, confirming leave, and coordinating cover — as well as the time CS staff spent compiling reports, improving overall team efficiency."
+ },
+ "out2_t": {
+  "zh": "Click to Dial 撥號操作步驟減少 <span class=\"stat\">75%</span>",
+  "en": "Click to Dial dialing steps reduced by <span class=\"stat\">75%</span>"
+ },
+ "out2_p": {
+  "zh": "整合一鍵撥號功能，將原先 4 個手動操作步驟（查找、複製、切換介面、輸入號碼）簡化為 1 次點擊，減少重複操作，提升客服聯繫效率。",
+  "en": "One-click dialing condenses four manual steps — look up, copy, switch screens, enter the number — into a single click, cutting repetitive work and making customer outreach faster."
+ },
+ "cmp_before_t": {
+  "zh": "原流程",
+  "en": "Original flow"
+ },
+ "cmp_b_count": {
+  "zh": "8 步驟",
+  "en": "8 steps"
+ },
+ "cmp_b_tl_t": {
+  "zh": "客服團隊主管",
+  "en": "Team Lead"
+ },
+ "cmp_b_tl1": {
+  "zh": "人工匯入待聯絡名單",
+  "en": "Manually import the contact list"
+ },
+ "cmp_b_tl2": {
+  "zh": "人工安排每週班表",
+  "en": "Manually arrange the weekly roster"
+ },
+ "cmp_b_tl3": {
+  "zh": "臨時請假，手動調整人力與名單",
+  "en": "Manually adjust staffing and lists for sudden leave"
+ },
+ "cmp_b_tl4": {
+  "zh": "人工查看漏打名單與撥打狀況",
+  "en": "Manually check missed calls and call status"
+ },
+ "cmp_b_tm_t": {
+  "zh": "電訪人員",
+  "en": "Telemarketer"
+ },
+ "cmp_b_tm1": {
+  "zh": "接收分配的聯絡名單",
+  "en": "Receive the assigned contact list"
+ },
+ "cmp_b_tm2": {
+  "zh": "手動複製電話號碼，逐一外撥",
+  "en": "Manually copy phone numbers and dial one by one"
+ },
+ "cmp_b_tm3": {
+  "zh": "切換至另一套系統撥打電話",
+  "en": "Switch to another system to make calls"
+ },
+ "cmp_b_tm4": {
+  "zh": "返回原系統紀錄 CRM",
+  "en": "Return to the original system to record in CRM"
+ },
+ "cmp_after_t": {
+  "zh": "新系統",
+  "en": "New system"
+ },
+ "cmp_a_count": {
+  "zh": "5 步驟",
+  "en": "5 steps"
+ },
+ "cmp_a_tl_t": {
+  "zh": "客服團隊主管",
+  "en": "Team Lead"
+ },
+ "cmp_a_tl1": {
+  "zh": "系統自動安排班表與名單",
+  "en": "The system automatically arranges rosters and lists"
+ },
+ "cmp_a_tl2": {
+  "zh": "即時查看通話報表與團隊績效",
+  "en": "View call reports and team performance in real time"
+ },
+ "cmp_a_tm_t": {
+  "zh": "電訪人員",
+  "en": "Telemarketer"
+ },
+ "cmp_a_tm1": {
+  "zh": "系統內查看聯絡名單",
+  "en": "View the contact list within the system"
+ },
+ "cmp_a_tm2": {
+  "zh": "Click to Dial 一鍵撥打",
+  "en": "Click to Dial — one click to call"
+ },
+ "cmp_a_tm3": {
+  "zh": "通話中直接確認資訊並紀錄 CRM",
+  "en": "Confirm information during the call and record it in CRM"
+ },
+ "cmp_b_pill": {
+  "zh": "高度仰賴人工操作",
+  "en": "Highly manual"
+ },
+ "cmp_a_pill": {
+  "zh": "自動化與整合操作",
+  "en": "Automated and integrated"
+ },
+ "cmp_sum_num": {
+  "zh": "8 → 5",
+  "en": "8 → 5"
+ },
+ "cmp_sum_t": {
+  "zh": "作業流程從 8 步驟整合為 5 步驟",
+  "en": "Workflow consolidated from 8 steps to 5"
+ },
+ "cmp_sum_p": {
+  "zh": "減少 3 個操作步驟，將人工排班、名單管理與跨系統撥打整合至同一平台。",
+  "en": "Three fewer steps, bringing manual scheduling, list management, and cross-system dialing onto one platform."
+ }
 };</script>
 <script src="../assets/i18n.js"></script>
 </head>
@@ -514,9 +636,57 @@ dialog .b{padding:20px}
   </section>
   <section class="flow" id="user-flow">
     <div class="hd"><span>USER FLOW</span><h2 data-i18n-html="h_flow">使用者流程<span class="dot">.</span></h2></div>
+    <div class="cmp-wrap">
+      <div class="cmp-cards">
+        <div class="cmp-card">
+          <h3 data-i18n="cmp_before_t">原流程</h3>
+          <p class="cmp-count" data-i18n="cmp_b_count">8 步驟</p>
+          <span class="cmp-pill" data-i18n="cmp_b_pill">高度仰賴人工操作</span>
+          <hr class="cmp-divider">
+          <h4 class="cmp-role" data-i18n="cmp_b_tl_t">客服團隊主管</h4>
+          <ol>
+            <li data-i18n="cmp_b_tl1">人工匯入待聯絡名單</li>
+            <li data-i18n="cmp_b_tl2">人工安排每週班表</li>
+            <li data-i18n="cmp_b_tl3">臨時請假，手動調整人力與名單</li>
+            <li data-i18n="cmp_b_tl4">人工查看漏打名單與撥打狀況</li>
+          </ol>
+          <hr class="cmp-divider">
+          <h4 class="cmp-role" data-i18n="cmp_b_tm_t">電訪人員</h4>
+          <ol start="5">
+            <li data-i18n="cmp_b_tm1">接收分配的聯絡名單</li>
+            <li data-i18n="cmp_b_tm2">手動複製電話號碼，逐一外撥</li>
+            <li data-i18n="cmp_b_tm3">切換至另一套系統撥打電話</li>
+            <li data-i18n="cmp_b_tm4">返回原系統紀錄 CRM</li>
+          </ol>
+        </div>
+        <div class="cmp-card cmp-after">
+          <h3 data-i18n="cmp_after_t">新系統</h3>
+          <p class="cmp-count" data-i18n="cmp_a_count">5 步驟</p>
+          <span class="cmp-pill" data-i18n="cmp_a_pill">自動化與整合操作</span>
+          <hr class="cmp-divider">
+          <h4 class="cmp-role" data-i18n="cmp_a_tl_t">客服團隊主管</h4>
+          <ol>
+            <li data-i18n="cmp_a_tl1">系統自動安排班表與名單</li>
+            <li data-i18n="cmp_a_tl2">即時查看通話報表與團隊績效</li>
+          </ol>
+          <hr class="cmp-divider">
+          <h4 class="cmp-role" data-i18n="cmp_a_tm_t">電訪人員</h4>
+          <ol start="3">
+            <li data-i18n="cmp_a_tm1">系統內查看聯絡名單</li>
+            <li data-i18n="cmp_a_tm2">Click to Dial 一鍵撥打</li>
+            <li data-i18n="cmp_a_tm3">通話中直接確認資訊並紀錄 CRM</li>
+          </ol>
+        </div>
+      </div>
+      <div class="cmp-summary">
+        <p class="cmp-sum-num" data-i18n="cmp_sum_num">8 → 5</p>
+        <h4 data-i18n="cmp_sum_t">作業流程從 8 步驟整合為 5 步驟</h4>
+        <p data-i18n="cmp_sum_p">減少 3 個操作步驟，將人工排班、名單管理與跨系統撥打整合至同一平台。</p>
+      </div>
+    </div>
     <div class="legend"><span class="lg-t">■ Team Lead</span><span class="lg-r">■ Telemarketer</span><span class="lg-d">◆ Decision Point</span></div>
     <div class="fc-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 1300" width="100%" font-family="Noto Sans TC, Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, system-ui, sans-serif" role="img" aria-label="Customer Service user flow: after login, the flow splits into team lead and telemarketer lanes; the team lead lane branches into Current, History and Performance">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 1300" width="100%" font-family="Noto Sans TC, Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, system-ui, sans-serif" role="img" aria-label="Customer Service user flow: the team lead lane branches into Current, History and Performance">
 <title>Customer Service User Flow</title>
 <defs>
 <marker id="ar-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#4a90d9"/></marker>
