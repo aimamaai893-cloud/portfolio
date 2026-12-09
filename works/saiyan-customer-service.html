@@ -129,6 +129,7 @@ dialog .b{padding:20px}
 .cmp-divider{border:0;border-top:1px solid var(--line);margin:24px 0}
 .cmp-role{font-size:17px;font-weight:700;line-height:1.4;margin:0 0 12px;color:var(--ink)}
 .cmp-card ol{margin:0;padding-left:22px;color:var(--ink);font-size:15px;line-height:1.9}
+.cmp-card li.cmp-match{color:var(--accent)}
 .cmp-summary{margin-top:20px;border:1px solid var(--line);border-radius:20px;padding:32px;background:#fff}
 .cmp-summary .cmp-sum-num{font-size:40px;font-weight:700;line-height:1.2;margin:0 0 12px;color:#1f8a4c}
 .cmp-summary h4{font-size:19px;line-height:1.4;margin:0 0 4px;color:var(--ink)}
@@ -420,12 +421,12 @@ dialog .b{padding:20px}
   "en": "Automatic rostering via Weekly Roster, automatic list assignment, and auto-generated Performance Reports cut the manual work Team Leads did every week — arranging rosters, confirming leave, and coordinating cover — as well as the time CS staff spent compiling reports, improving overall team efficiency."
  },
  "out2_t": {
-  "zh": "Click to Dial 撥號操作步驟減少 <span class=\"stat\">75%</span>",
-  "en": "Click to Dial dialing steps reduced by <span class=\"stat\">75%</span>"
+  "zh": "Click to Dial 撥號操作步驟減少 <span class=\"stat\">67%</span>",
+  "en": "Click to Dial dialing steps reduced by <span class=\"stat\">67%</span>"
  },
  "out2_p": {
-  "zh": "整合一鍵撥號功能，將原先 4 個手動操作步驟（查找、複製、切換介面、輸入號碼）簡化為 1 次點擊，減少重複操作，提升客服聯繫效率。",
-  "en": "One-click dialing condenses four manual steps — look up, copy, switch screens, enter the number — into a single click, cutting repetitive work and making customer outreach faster."
+  "zh": "整合一鍵撥號功能，將原先複製號碼、切換系統與輸入號碼 3 個手動操作，簡化為 1 次點擊，減少重複操作，提升客服聯繫效率。",
+  "en": "One-click dialing condenses three manual steps — copy the number, switch systems, and enter the number — into a single click, cutting repetitive work and making customer outreach faster."
  },
  "cmp_before_t": {
   "zh": "原流程",
@@ -642,17 +643,17 @@ dialog .b{padding:20px}
           <hr class="cmp-divider">
           <h4 class="cmp-role" data-i18n="cmp_b_tl_t">客服團隊主管</h4>
           <ol>
-            <li data-i18n="cmp_b_tl1">人工匯入待聯絡名單</li>
-            <li data-i18n="cmp_b_tl2">人工安排每週班表</li>
-            <li data-i18n="cmp_b_tl3">臨時請假，手動調整人力與名單</li>
+            <li class="cmp-match" data-i18n="cmp_b_tl1">人工匯入待聯絡名單</li>
+            <li class="cmp-match" data-i18n="cmp_b_tl2">人工安排每週班表</li>
+            <li class="cmp-match" data-i18n="cmp_b_tl3">臨時請假，手動調整人力與名單</li>
             <li data-i18n="cmp_b_tl4">人工查看漏打名單與撥打狀況</li>
           </ol>
           <hr class="cmp-divider">
           <h4 class="cmp-role" data-i18n="cmp_b_tm_t">電訪人員</h4>
           <ol start="5">
             <li data-i18n="cmp_b_tm1">接收分配的聯絡名單</li>
-            <li data-i18n="cmp_b_tm2">手動複製電話號碼，逐一外撥</li>
-            <li data-i18n="cmp_b_tm3">切換至另一套系統撥打電話</li>
+            <li class="cmp-match" data-i18n="cmp_b_tm2">手動複製電話號碼，逐一外撥</li>
+            <li class="cmp-match" data-i18n="cmp_b_tm3">切換至另一套系統撥打電話</li>
             <li data-i18n="cmp_b_tm4">返回原系統紀錄 CRM</li>
           </ol>
         </div>
@@ -820,8 +821,8 @@ dialog .b{padding:20px}
       </div>
       <div class="out-item">
         <span class="pill pill-tm">Telemarketer</span>
-        <b data-i18n-html="out2_t">Click to Dial 撥號操作步驟減少 <span class="stat">75%</span></b>
-        <p data-i18n="out2_p">整合一鍵撥號功能，將原先 4 個手動操作步驟（查找、複製、切換介面、輸入號碼）簡化為 1 次點擊，減少重複操作，提升客服聯繫效率。</p>
+        <b data-i18n-html="out2_t">Click to Dial 撥號操作步驟減少 <span class="stat">67%</span></b>
+        <p data-i18n="out2_p">整合一鍵撥號功能，將原先複製號碼、切換系統與輸入號碼 3 個手動操作，簡化為 1 次點擊，減少重複操作，提升客服聯繫效率。</p>
       </div>
     </div>
   </section>
