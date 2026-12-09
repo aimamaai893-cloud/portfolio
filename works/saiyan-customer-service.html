@@ -184,6 +184,7 @@ dialog .b{padding:20px}
 .ov div small{display:block;color:var(--mute);font-size:12px;letter-spacing:.12em;font-weight:700;margin-bottom:4px}
 .ov div b{font-size:15px}
 .ov div span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.ov div .ov-sub{font-size:12px;line-height:1.5;font-weight:500;margin-top:6px}
 .outcome{margin-top:8px;background:var(--soft);border-radius:20px;padding:32px;text-align:left}
 .out-item b{display:block;font-size:17px;line-height:1.5}
 .out-item .pill{margin-bottom:10px}
@@ -251,6 +252,10 @@ dialog .b{padding:20px}
  "ov_role_l": {
   "zh": "我的角色",
   "en": "My Role"
+ },
+ "ov_role_sub": {
+  "zh": "需求分析・UX/UI・流程優化",
+  "en": "Requirements Analysis · UX/UI · Process Optimization"
  },
  "ov_user_l": {
   "zh": "使用者",
@@ -552,7 +557,7 @@ dialog .b{padding:20px}
   <section class="case" id="overview">
     <div class="hd"><span>OVERVIEW</span><h2 data-i18n-html="h_overview">專案概覽<span class="dot">.</span></h2></div>
     <div class="ov">
-      <div><small data-i18n="ov_role_l">我的角色</small><b>Product Designer</b></div>
+      <div><small data-i18n="ov_role_l">我的角色</small><b>Product Designer</b><span class="ov-sub" data-i18n="ov_role_sub">需求分析・UX/UI・流程優化</span></div>
       <div><small data-i18n="ov_user_l">使用者</small><b data-i18n-html="ov_user_b">客服主管 Team Lead<br>電訪人員 Telemarketer</b></div>
       <div><small data-i18n="ov_sys_l">系統</small><b data-i18n="ov_sys_b">Saiyan 客服管理後台</b></div>
       <div><small data-i18n="ov_scope_l">範圍</small><b data-i18n="ov_scope_b">通話紀錄 · 排班管理 · 任務分派</b></div>
