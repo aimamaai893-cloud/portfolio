@@ -130,9 +130,8 @@ dialog .b{padding:20px}
 .ia .lead{color:var(--mute);margin-top:10px}
 .ia-tree{margin-top:32px}
 .ia-root{text-align:center}
-.ia-root a{display:inline-block;background:var(--accent);color:#fff;border-radius:16px;padding:14px 28px;font-weight:700;font-size:18px;line-height:1.4}
-.ia-root a small{display:block;font-size:13px;font-weight:400;opacity:.85}
-.ia-root a:hover{background:#5a4bd6}
+.ia-root span{display:inline-block;background:var(--accent);color:#fff;border-radius:16px;padding:14px 28px;font-weight:700;font-size:18px;line-height:1.4}
+.ia-root span small{display:block;font-size:13px;font-weight:400;opacity:.85}
 .ia-stem{width:2px;height:28px;background:var(--line);margin:0 auto}
 .ia-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;margin-top:28px}
 .ia-cols:before{content:"";position:absolute;top:-28px;left:12.5%;right:12.5%;height:2px;background:var(--line)}
@@ -158,11 +157,25 @@ dialog .b{padding:20px}
 .mark{margin-top:56px}
 .mark h2{font-size:28px;line-height:1.25}
 .mark .lead{color:var(--mute);margin-top:10px}
-.mark-show{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:48px 24px 36px;text-align:center;cursor:pointer}
-.mark-stage{position:relative;width:min(320px,80%);aspect-ratio:1;margin:0 auto}
-.mark-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.92);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
-.mark-stage img.on{opacity:1;transform:scale(1)}
-.mark-cap{margin:20px 0 0;font-size:15px;font-weight:700;letter-spacing:.1em;color:var(--mute);min-height:24px}
+.mark-show{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 24px;text-align:center;cursor:pointer}
+.mark-stage{position:relative;width:min(760px,100%);aspect-ratio:16/10;margin:0 auto}
+.mark-stage figure{position:absolute;margin:0;opacity:0;transform:translateY(16px) scale(.85);transition:opacity .6s ease,transform .6s cubic-bezier(.34,1.56,.64,1)}
+.mark-stage figure img{width:100%;display:block}
+.mark-stage figcaption{display:inline-block;margin-top:4px;padding:2px 12px;border-radius:99px;background:#dbeafe;color:#1e3a5f;font-size:13px;font-weight:700}
+.mark-stage .mk-logo{left:50%;top:50%;width:38%;transform:translate(-50%,-50%) scale(.85)}
+.mark-stage .mk-seal{left:2%;top:4%;width:24%}
+.mark-stage .mk-otter{right:2%;top:4%;width:22%}
+.mark-stage .mk-mola{left:4%;bottom:2%;width:23%}
+.mark-stage .mk-manta{left:39%;bottom:0;width:26%}
+.mark-stage .mk-eel{right:5%;bottom:2%;width:15%}
+.mark-show.play .mk-logo{opacity:1;transform:translate(-50%,-50%) scale(1);transition-delay:.1s}
+.mark-show.play .mk-seal{opacity:1;transform:none;transition-delay:1s}
+.mark-show.play .mk-otter{opacity:1;transform:none;transition-delay:1.7s}
+.mark-show.play .mk-mola{opacity:1;transform:none;transition-delay:2.4s}
+.mark-show.play .mk-manta{opacity:1;transform:none;transition-delay:3.1s}
+.mark-show.play .mk-eel{opacity:1;transform:none;transition-delay:3.8s}
+.mark-cap{margin:16px 0 0;font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.mark-stage figure{opacity:1;transform:none;transition:none}.mark-stage .mk-logo{transform:translate(-50%,-50%)}}
 @media(max-width:760px){.gallery{grid-template-columns:1fr}
 .ia-cols{grid-template-columns:1fr}
 .ia-cols:before,.ia-col:before,.ia-stem{display:none}
@@ -203,36 +216,36 @@ dialog .b{padding:20px}
   "en": "Helped <span class=\"stat\">7</span> new hires quickly get up to speed on their work and complete onboarding training."
  },
  "h_overview": {
- "zh": "專案概覽<span class=\"dot\">.</span>",
- "en": "Project Overview<span class=\"dot\">.</span>"
+  "zh": "專案概覽<span class=\"dot\">.</span>",
+  "en": "Project Overview<span class=\"dot\">.</span>"
  },
  "ov_role_l": {
- "zh": "我的角色",
- "en": "My Role"
+  "zh": "我的角色",
+  "en": "My Role"
  },
  "ov_user_l": {
- "zh": "使用者",
- "en": "Users"
+  "zh": "使用者",
+  "en": "Users"
  },
  "ov_user_b": {
- "zh": "部門新進同仁",
- "en": "New department hires"
+  "zh": "部門新進同仁",
+  "en": "New department hires"
  },
  "ov_sys_l": {
- "zh": "系統",
- "en": "Systems"
+  "zh": "系統",
+  "en": "Systems"
  },
  "ov_sys_b": {
- "zh": "部門新人入職訓練網站",
- "en": "Department New-Hire Onboarding Website"
+  "zh": "部門新人入職訓練網站",
+  "en": "Department New-Hire Onboarding Website"
  },
  "ov_scope_l": {
- "zh": "範圍",
- "en": "Scope"
+  "zh": "範圍",
+  "en": "Scope"
  },
  "ov_scope_b": {
- "zh": "12 週學習航線規劃 · 團隊文化與 Scrum 介紹",
- "en": "12-week learning journey planning · Team culture & Scrum introduction"
+  "zh": "12 週學習航線規劃 · 團隊文化與 Scrum 介紹",
+  "en": "12-week learning journey planning · Team culture & Scrum introduction"
  },
  "tag": {
   "zh": "企業內部系統",
@@ -251,7 +264,7 @@ dialog .b{padding:20px}
   "en": "Team culture & Scrum introduction"
  },
  "intro": {
-  "zh": "為 部門新進同仁打造的入職指南網站，以航海旅程為主題，串起團隊介紹、12 週學習航線與船隊文化，協助新人快速融入團隊。",
+  "zh": "為部門新進同仁打造的入職指南網站，以航海旅程為主題，串起團隊介紹、12 週學習航線與船隊文化，協助新人快速融入團隊。",
   "en": "An onboarding guide website for new department members, themed around an ocean voyage — connecting team introductions, a 12-week learning route, and fleet culture to help newcomers settle in quickly."
  },
  "ia_h": {
@@ -259,8 +272,8 @@ dialog .b{padding:20px}
   "en": "Site IA<span class=\"dot\">.</span>"
  },
  "ia_root": {
-  "zh": "部門新人入職訓練計畫<small>入職指南網站 · 探索東藍</small>",
-  "en": "Department New-Hire Onboarding Program<small>Onboarding guide · Explore the East Blue Fleet</small>"
+  "zh": "部門新人入職訓練計畫<small>入職指南網站 · 協助新人融入團隊</small>",
+  "en": "Department New-Hire Onboarding Program<small>Onboarding guide · Helping new hires fit in</small>"
  },
  "ia_num1": {
   "zh": "起點 · HOME",
@@ -299,19 +312,19 @@ dialog .b{padding:20px}
   "en": "Working norms and how we sail together"
  },
  "ia_k1a": {
-  "zh": "探索路線",
+  "zh": "探索培訓路線",
   "en": "Journey Route"
  },
  "ia_k1b": {
-  "zh": "旅程須知",
+  "zh": "培訓旅程須知",
   "en": "Journey Notes"
  },
  "ia_k2a": {
-  "zh": "小組介紹",
+  "zh": "小組與成員介紹",
   "en": "Team Groups"
  },
  "ia_k2b": {
-  "zh": "船艙座位圖",
+  "zh": "船艙(部門)座位圖",
   "en": "Seating Map"
  },
  "ia_k3a": {
@@ -353,6 +366,14 @@ dialog .b{padding:20px}
  "mark_alt": {
   "zh": "部門新人入職訓練計畫標誌",
   "en": "Department New-Hire Onboarding Program logo"
+ },
+ "fig_devices_alt": {
+  "zh": "部門新人入職訓練計畫網站電腦畫面",
+  "en": "Department onboarding site on desktop"
+ },
+ "mark_cap": {
+  "zh": "點擊重播動畫",
+  "en": "Click to replay"
  }
 }</script>
 <script src="../assets/i18n.js"></script>
@@ -381,25 +402,26 @@ dialog .b{padding:20px}
       <div><small data-i18n="ov_scope_l">範圍</small><b data-i18n="ov_scope_b">12 週學習航線規劃 · 團隊文化與 Scrum 介紹</b></div>
     </div>
   </section>
-  <p class="intro" data-i18n="intro">為 部門新進同仁打造的入職指南網站，以航海旅程為主題，串起團隊介紹、12 週學習航線與船隊文化，協助新人快速融入團隊。</p>
+  <p class="intro" data-i18n="intro">為部門新進同仁打造的入職指南網站，以航海旅程為主題，串起團隊介紹、12 週學習航線與船隊文化，協助新人快速融入團隊。</p>
+  <div class="hero-img"><img src="../assets/twsc-devices.webp" alt="部門新人入職訓練計畫網站電腦畫面" data-i18n-attr="alt:fig_devices_alt"></div>
   <section class="ia" id="ia">
     <h2 data-i18n-html="ia_h">網站 IA 架構<span class="dot">.</span></h2>
     <div class="ia-tree">
-      <div class="ia-root"><a href="../twsc-onboarding/welcome.html" target="_blank" rel="noopener" data-i18n-html="ia_root">部門新人入職訓練計畫<small>入職指南網站 · 探索東藍</small></a></div>
+      <div class="ia-root"><span data-i18n-html="ia_root">部門新人入職訓練計畫<small>入職指南網站 · 協助新人融入團隊</small></span></div>
       <div class="ia-stem" aria-hidden="true"></div>
       <div class="ia-cols">
         <div class="ia-col">
           <a class="ia-page" href="../twsc-onboarding/welcome.html" target="_blank" rel="noopener"><span class="num" data-i18n="ia_num1">起點 · HOME</span><b data-i18n="ia_p1">首頁</b><small data-i18n="ia_d1">歡迎登船，新夥伴！</small></a>
           <ul class="ia-kids">
-            <li><a href="../twsc-onboarding/welcome.html#journey" target="_blank" rel="noopener"><b data-i18n="ia_k1a">探索路線</b></a></li>
-            <li><a href="../twsc-onboarding/welcome.html#notes-heading" target="_blank" rel="noopener"><b data-i18n="ia_k1b">旅程須知</b></a></li>
+            <li><a href="../twsc-onboarding/welcome.html#journey" target="_blank" rel="noopener"><b data-i18n="ia_k1a">探索培訓路線</b></a></li>
+            <li><a href="../twsc-onboarding/welcome.html#notes-heading" target="_blank" rel="noopener"><b data-i18n="ia_k1b">培訓旅程須知</b></a></li>
           </ul>
         </div>
         <div class="ia-col">
           <a class="ia-page" href="../twsc-onboarding/team.html" target="_blank" rel="noopener"><span class="num">01 · TEAM</span><b data-i18n="ia_p2">團隊成員</b><small data-i18n="ia_d2">認識每一位船員夥伴</small></a>
           <ul class="ia-kids">
-            <li><b data-i18n="ia_k2a">小組介紹</b></li>
-            <li><a href="../twsc-onboarding/team.html#map-heading" target="_blank" rel="noopener"><b data-i18n="ia_k2b">船艙座位圖</b></a></li>
+            <li><b data-i18n="ia_k2a">小組與成員介紹</b></li>
+            <li><a href="../twsc-onboarding/team.html#map-heading" target="_blank" rel="noopener"><b data-i18n="ia_k2b">船艙(部門)座位圖</b></a></li>
           </ul>
         </div>
         <div class="ia-col">
@@ -425,16 +447,16 @@ dialog .b{padding:20px}
   <section class="mark" id="logo">
     <h2 data-i18n-html="mark_h">標誌設計<span class="dot">.</span></h2>
     <p class="lead" data-i18n="mark_lead">按照高雄部門海洋主視覺風格，並搭配各小組名稱代表 Seal、Otter、Molamola、Manta、Garden eel 組成</p>
-    <div class="mark-show" id="markShow">
+    <div class="mark-show" id="markShow" title="點擊重播">
       <div class="mark-stage" id="markStage">
-        <img src="../twsc-onboarding/assets/images/seal.svg" alt="Seal">
-        <img src="../twsc-onboarding/assets/images/otter.svg" alt="Otter">
-        <img src="../twsc-onboarding/assets/images/mola.svg" alt="Molamola">
-        <img src="../twsc-onboarding/assets/images/manta.svg" alt="Manta">
-        <img src="../twsc-onboarding/assets/images/eel.svg" alt="Garden eel">
-        <img class="on" src="../assets/twsc-logo.svg" alt="部門新人入職訓練計畫標誌" data-i18n-attr="alt:mark_alt">
+        <figure class="mk-logo"><img src="../assets/twsc-logo.svg" alt="部門新人入職訓練計畫標誌" data-i18n-attr="alt:mark_alt"></figure>
+        <figure class="mk-seal"><img src="../twsc-onboarding/assets/images/seal.svg" alt="Seal"><figcaption>Seal</figcaption></figure>
+        <figure class="mk-otter"><img src="../twsc-onboarding/assets/images/otter.svg" alt="Otter"><figcaption>Otter</figcaption></figure>
+        <figure class="mk-mola"><img src="../twsc-onboarding/assets/images/mola.svg" alt="Molamola"><figcaption>Molamola</figcaption></figure>
+        <figure class="mk-manta"><img src="../twsc-onboarding/assets/images/manta.svg" alt="Manta"><figcaption>Manta</figcaption></figure>
+        <figure class="mk-eel"><img src="../twsc-onboarding/assets/images/eel.svg" alt="Garden eel"><figcaption>Garden eel</figcaption></figure>
       </div>
-      <p class="mark-cap" id="markCap">部門</p>
+      <p class="mark-cap" data-i18n="mark_cap">點擊重播動畫</p>
     </div>
   </section>
   <section class="case" id="outcome">
@@ -451,31 +473,15 @@ dialog .b{padding:20px}
 <script>
 (function(){
   var show=document.getElementById('markShow');if(!show)return;
-  var stage=document.getElementById('markStage');
-  var imgs=stage.querySelectorAll('img');
-  var cap=document.getElementById('markCap');
-  var names=['Seal','Otter','Molamola','Manta','Garden eel','部門'];
-  var timers=[];var played=false;
-  function clearTimers(){timers.forEach(clearTimeout);timers=[];}
-  function showStep(i){
-    imgs.forEach(function(im){im.classList.remove('on');});
-    imgs[i].classList.add('on');
-    cap.textContent=names[i];
-  }
-  function play(){
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){showStep(5);return;}
-    clearTimers();played=true;
-    for(var i=0;i<6;i++){
-      timers.push(setTimeout(showStep, i*1200, i));
-    }
-  }
+  var played=false;
+  function play(){show.classList.remove('play');void show.offsetWidth;show.classList.add('play');played=true;}
   show.addEventListener('click',play);
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){if(e.isIntersecting&&!played){play();io.disconnect();}});
-    },{threshold:0.4});
+    },{threshold:0.35});
     io.observe(show);
-  }
+  }else{play();}
 })();
 </script>
 </body>
