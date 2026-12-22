@@ -31,7 +31,7 @@ nav{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(
 nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
 .logo{display:flex;flex-direction:column;line-height:1.25}.logo img{height:46px;width:auto;display:block}.logo span{font-size:11px;color:var(--mute);font-weight:400;letter-spacing:.05em}
 nav b{font-size:20px}nav a.l{margin-left:26px;font-size:14px;color:var(--mute)}nav a.l:hover{color:var(--accent)}
-.lang-switch{margin-left:26px;font:inherit;font-size:14px;color:var(--mute);background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:5px 10px;cursor:pointer}.lang-switch:hover{border-color:var(--accent);color:var(--accent)}
+.lang-switch{margin-left:26px;font:inherit;font-size:14px;color:var(--mute);background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:5px 10px;}.lang-switch:hover{border-color:var(--accent);color:var(--accent)}
 .hero{padding:96px 0 72px;text-align:center}
 .hero small{color:var(--accent);letter-spacing:.2em;font-size:13px;font-weight:700}
 .hero h1{font-size:clamp(28px,3.9vw,44px);line-height:1.15;margin:14px 0 18px}
@@ -74,8 +74,13 @@ dialog{border:0;border-radius:22px;max-width:640px;width:92%;padding:0}
 dialog::backdrop{background:rgba(20,20,28,.6)}
 dialog img{width:100%;display:block}dialog .b{padding:24px}
 dialog ul{margin:10px 0 0 20px;color:var(--mute)}
-dialog button{position:absolute;right:10px;top:6px;background:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
+dialog button{position:absolute;right:10px;top:6px;background:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:20px;}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@keyframes mkPop{0%{opacity:0;transform:translateY(16px) scale(.85)}6%{opacity:1;transform:none}88%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(16px) scale(.85)}}
+@keyframes mkLogo{0%{opacity:0;transform:translate(-50%,-50%) scale(.85)}6%{opacity:1;transform:translate(-50%,-50%) scale(1)}88%{opacity:1;transform:translate(-50%,-50%) scale(1)}96%,100%{opacity:0;transform:translate(-50%,-50%) scale(.85)}}
+.mark-stage figure{animation:mkPop 10s ease infinite}
+.mark-stage .mk-logo{animation:mkLogo 10s ease infinite}
+.mark-stage .mk-seal{animation-delay:1.2s}.mark-stage .mk-otter{animation-delay:2s}.mark-stage .mk-mola{animation-delay:2.8s}.mark-stage .mk-manta{animation-delay:3.6s}.mark-stage .mk-eel{animation-delay:4.4s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:760px){
 .hero{grid-template-columns:1fr;padding:48px 0 56px;gap:32px}
@@ -157,7 +162,7 @@ dialog .b{padding:20px}
 .mark{margin-top:56px}
 .mark h2{font-size:28px;line-height:1.25}
 .mark .lead{color:var(--mute);margin-top:10px}
-.mark-show{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 24px;text-align:center;cursor:pointer}
+.mark-show{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 24px;text-align:center;}
 .mark-stage{position:relative;width:min(760px,100%);aspect-ratio:16/10;margin:0 auto}
 .mark-stage figure{position:absolute;margin:0;opacity:0;transform:translateY(16px) scale(.85);transition:opacity .6s ease,transform .6s cubic-bezier(.34,1.56,.64,1)}
 .mark-stage figure img{width:100%;display:block}
@@ -168,14 +173,13 @@ dialog .b{padding:20px}
 .mark-stage .mk-mola{left:4%;bottom:2%;width:23%}
 .mark-stage .mk-manta{left:39%;bottom:0;width:26%}
 .mark-stage .mk-eel{right:5%;bottom:2%;width:15%}
-.mark-show.play .mk-logo{opacity:1;transform:translate(-50%,-50%) scale(1);transition-delay:.1s}
-.mark-show.play .mk-seal{opacity:1;transform:none;transition-delay:1s}
-.mark-show.play .mk-otter{opacity:1;transform:none;transition-delay:1.7s}
-.mark-show.play .mk-mola{opacity:1;transform:none;transition-delay:2.4s}
-.mark-show.play .mk-manta{opacity:1;transform:none;transition-delay:3.1s}
-.mark-show.play .mk-eel{opacity:1;transform:none;transition-delay:3.8s}
 .mark-cap{margin:16px 0 0;font-size:14px;color:var(--mute)}
-@media(prefers-reduced-motion:reduce){.mark-stage figure{opacity:1;transform:none;transition:none}.mark-stage .mk-logo{transform:translate(-50%,-50%)}}
+@keyframes mkPop{0%{opacity:0;transform:translateY(16px) scale(.85)}6%{opacity:1;transform:none}88%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(16px) scale(.85)}}
+@keyframes mkLogo{0%{opacity:0;transform:translate(-50%,-50%) scale(.85)}6%{opacity:1;transform:translate(-50%,-50%) scale(1)}88%{opacity:1;transform:translate(-50%,-50%) scale(1)}96%,100%{opacity:0;transform:translate(-50%,-50%) scale(.85)}}
+.mark-stage figure{animation:mkPop 10s ease infinite}
+.mark-stage .mk-logo{animation:mkLogo 10s ease infinite}
+.mark-stage .mk-seal{animation-delay:1.2s}.mark-stage .mk-otter{animation-delay:2s}.mark-stage .mk-mola{animation-delay:2.8s}.mark-stage .mk-manta{animation-delay:3.6s}.mark-stage .mk-eel{animation-delay:4.4s}
+@media(prefers-reduced-motion:reduce){.mark-stage figure{opacity:1;transform:none;transition:none;animation:none}.mark-stage .mk-logo{transform:translate(-50%,-50%)}}
 @media(max-width:760px){.gallery{grid-template-columns:1fr}
 .ia-cols{grid-template-columns:1fr}
 .ia-cols:before,.ia-col:before,.ia-stem{display:none}
@@ -370,10 +374,6 @@ dialog .b{padding:20px}
  "fig_devices_alt": {
   "zh": "部門新人入職訓練計畫網站電腦畫面",
   "en": "Department onboarding site on desktop"
- },
- "mark_cap": {
-  "zh": "點擊重播動畫",
-  "en": "Click to replay"
  }
 }</script>
 <script src="../assets/i18n.js"></script>
@@ -447,16 +447,15 @@ dialog .b{padding:20px}
   <section class="mark" id="logo">
     <h2 data-i18n-html="mark_h">標誌設計<span class="dot">.</span></h2>
     <p class="lead" data-i18n="mark_lead">按照高雄部門海洋主視覺風格，並搭配各小組名稱代表 Seal、Otter、Molamola、Manta、Garden eel 組成</p>
-    <div class="mark-show" id="markShow" title="點擊重播">
+    <div class="mark-show" id="markShow">
       <div class="mark-stage" id="markStage">
-        <figure class="mk-logo"><img src="../assets/twsc-logo.svg" alt="部門新人入職訓練計畫標誌" data-i18n-attr="alt:mark_alt"></figure>
-        <figure class="mk-seal"><img src="../twsc-onboarding/assets/images/seal.svg" alt="Seal"><figcaption>Seal</figcaption></figure>
-        <figure class="mk-otter"><img src="../twsc-onboarding/assets/images/otter.svg" alt="Otter"><figcaption>Otter</figcaption></figure>
-        <figure class="mk-mola"><img src="../twsc-onboarding/assets/images/mola.svg" alt="Molamola"><figcaption>Molamola</figcaption></figure>
-        <figure class="mk-manta"><img src="../twsc-onboarding/assets/images/manta.svg" alt="Manta"><figcaption>Manta</figcaption></figure>
-        <figure class="mk-eel"><img src="../twsc-onboarding/assets/images/eel.svg" alt="Garden eel"><figcaption>Garden eel</figcaption></figure>
+        <figure class="mk-logo"><img src="../assets/twsc-logo.webp" alt="部門新人入職訓練計畫標誌" data-i18n-attr="alt:mark_alt"></figure>
+        <figure class="mk-seal"><img src="../assets/twsc-seal.webp" alt="Seal"><figcaption>Seal</figcaption></figure>
+        <figure class="mk-otter"><img src="../assets/twsc-otter.webp" alt="Otter"><figcaption>Otter</figcaption></figure>
+        <figure class="mk-mola"><img src="../assets/twsc-mola.webp" alt="Molamola"><figcaption>Molamola</figcaption></figure>
+        <figure class="mk-manta"><img src="../assets/twsc-manta.webp" alt="Manta"><figcaption>Manta</figcaption></figure>
+        <figure class="mk-eel"><img src="../assets/twsc-eel.webp" alt="Garden eel"><figcaption>Garden eel</figcaption></figure>
       </div>
-      <p class="mark-cap" data-i18n="mark_cap">點擊重播動畫</p>
     </div>
   </section>
   <section class="case" id="outcome">
@@ -470,19 +469,5 @@ dialog .b{padding:20px}
   <div class="pager"><a href="nami-design-system.html"><span data-i18n="prev" style="display:inline;font-size:inherit;color:inherit">← 上一個作品</span><span data-i18n-title="nami-design-system">Nami Design System</span></a><a href="tifun.html" style="text-align:right"><span data-i18n="next" style="display:inline;font-size:inherit;color:inherit">下一個作品 →</span><span data-i18n-title="tifun">Tifun 企業活動報名系統</span></a></div>
 </main>
 <footer><div class="wrap"><h2 data-i18n-html="foot_h">與我聯絡<span class="dot">.</span></h2><p data-i18n="foot_p">歡迎透過以下方式與我聯絡。</p><a class="btn" href="mailto:lalydesignwork2023@gmail.com">lalydesignwork2023@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/laly-chang-350393335" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://medium.com/@lalydesignwork2023" target="_blank" rel="noopener" data-i18n="foot_medium">Medium</a><small data-i18n="foot_copy">© 2026 Laly Chang · Laly.Lab 品牌實驗室</small></div></footer>
-<script>
-(function(){
-  var show=document.getElementById('markShow');if(!show)return;
-  var played=false;
-  function play(){show.classList.remove('play');void show.offsetWidth;show.classList.add('play');played=true;}
-  show.addEventListener('click',play);
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting&&!played){play();io.disconnect();}});
-    },{threshold:0.35});
-    io.observe(show);
-  }else{play();}
-})();
-</script>
 </body>
 </html>
