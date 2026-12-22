@@ -50,17 +50,17 @@ nav b{font-size:20px}nav a.l{margin-left:26px;font-size:14px;color:var(--mute)}n
 section{padding:32px 0}
 .alt{background:var(--soft)}
 .hd{margin-bottom:20px}.hd h2{font-size:32px;line-height:1.2}.hd span{color:var(--mute);font-size:14px;letter-spacing:.15em}
-.road{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:8px}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
 .rd-col{display:flex;flex-direction:column}
 .rd-rule{height:3px;border-radius:99px;background:var(--line);margin-bottom:16px}
 .rd-rule.live{background:var(--accent)}
-.rd-card{border:1px solid var(--line);border-radius:20px;padding:24px;background:#fff;flex:1}
+.rd-card{border:1px solid var(--line);border-radius:20px;padding:20px 18px;background:#fff;flex:1}
 .rd-pill{display:inline-block;padding:4px 14px;border-radius:99px;font-size:13px;font-weight:700}
 .rd-pill.live{background:var(--accent);color:#fff}
 .rd-pill.plan{background:var(--soft);color:var(--mute)}
 .rd-card h3{font-size:18px;margin:0 0 10px}
-.rd-card p{color:var(--mute);font-size:14px;line-height:1.7;margin:0}
-.rd-card ul{margin:0;padding-left:18px;color:var(--ink);font-size:14px;line-height:1.7}
+.rd-card p{color:var(--mute);font-size:13px;line-height:1.7;margin:0}
+.rd-card ul{margin:0;padding-left:16px;color:var(--ink);font-size:13px;line-height:1.7}
 .rd-card li{margin-bottom:6px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
 .tabs button{background:#fff;border:1.5px solid var(--line);color:var(--mute);padding:6px 18px;border-radius:99px;cursor:pointer;font:inherit;font-size:14px}
@@ -340,16 +340,12 @@ dialog .b{padding:20px}
   "en": "MVP | Core order-taking"
  },
  "rd_1p": {
-  "zh": "第一階段・優先開發<br>目標：一套系統完成直播收單。",
-  "en": "Phase 1 · Priority development<br>Goal: Complete livestream order-taking in one system."
+  "zh": "目標：一套系統完成直播收單。",
+  "en": "Goal: complete livestream order-taking in one system."
  },
  "rd_1i1": {
   "zh": "FB 粉專、FB 社團＋IG 直播",
   "en": "Facebook Page, Group, and IG livestreams"
- },
- "rd_1i2": {
-  "zh": "買家 5 模組、賣家 6 模組",
-  "en": "5 buyer modules, 6 seller modules"
  },
  "rd_1i3": {
   "zh": "AI 辨識非標準喊單，降低漏單",
@@ -366,10 +362,6 @@ dialog .b{padding:20px}
  "rd_2i1": {
   "zh": "買家行為、VIP／棄單風險",
   "en": "Buyer behavior, VIP / no-show risk"
- },
- "rd_2i2": {
-  "zh": "銷貨報表、直播戰情室",
-  "en": "Sales reports, livestream command center"
  },
  "rd_2i3": {
   "zh": "代客下單、訂單併單",
@@ -412,8 +404,8 @@ dialog .b{padding:20px}
   "en": "Live cheat sheet, automatic summaries"
  },
  "rd_3i5": {
-  "zh": "AI 客服、統一訊息收件匣",
-  "en": "AI customer service, unified inbox"
+  "zh": "AI 客服",
+  "en": "AI customer service"
  },
  "rd_3i6": {
   "zh": "AI 商品圖片優化",
@@ -424,7 +416,7 @@ dialog .b{padding:20px}
   "en": "Future store"
  },
  "rd_4p": {
-  "zh": "目標：擴展為全天候電商生態。",
+  "zh": "目標：擴展為全時電商生態。",
   "en": "Goal: Expand into an always-on e-commerce ecosystem."
  },
  "rd_4i1": {
@@ -446,10 +438,6 @@ dialog .b{padding:20px}
  "rd_4i5": {
   "zh": "VIP 分級與專屬價格",
   "en": "VIP tiers and exclusive prices"
- },
- "rd_4i6": {
-  "zh": "跨直播主推薦",
-  "en": "Cross-streamer recommendations"
  },
  "rd_4i7": {
   "zh": "語音／圖片搜尋",
@@ -787,10 +775,9 @@ dialog .b{padding:20px}
       <div class="rd-col">
         <div class="rd-card">
           <h3 data-i18n="rd_1t">MVP｜核心收單</h3>
-          <p data-i18n-html="rd_1p">第一階段・優先開發<br>目標：一套系統完成直播收單。</p>
+          <p data-i18n-html="rd_1p">目標：一套系統完成直播收單。</p>
           <ul>
             <li data-i18n="rd_1i1">FB 粉專、FB 社團＋IG 直播</li>
-            <li data-i18n="rd_1i2">買家 5 模組、賣家 6 模組</li>
             <li data-i18n="rd_1i3">AI 辨識非標準喊單，降低漏單</li>
           </ul>
         </div>
@@ -801,7 +788,6 @@ dialog .b{padding:20px}
           <p data-i18n="rd_2p">目標：延伸訂單、會員與出貨管理。</p>
           <ul>
             <li data-i18n="rd_2i1">買家行為、VIP／棄單風險</li>
-            <li data-i18n="rd_2i2">銷貨報表、直播戰情室</li>
             <li data-i18n="rd_2i3">代客下單、訂單併單</li>
             <li data-i18n="rd_2i4">超賣、預購、單品免運</li>
             <li data-i18n="rd_2i5">首購、滿額與優惠券</li>
@@ -818,7 +804,7 @@ dialog .b{padding:20px}
             <li data-i18n="rd_3i2">酸民留言分析</li>
             <li data-i18n="rd_3i3">語音切換商品</li>
             <li data-i18n="rd_3i4">即時小抄、自動總結</li>
-            <li data-i18n="rd_3i5">AI 客服、統一訊息收件匣</li>
+            <li data-i18n="rd_3i5">AI 客服</li>
             <li data-i18n="rd_3i6">AI 商品圖片優化</li>
           </ul>
         </div>
@@ -826,14 +812,13 @@ dialog .b{padding:20px}
       <div class="rd-col">
         <div class="rd-card">
           <h3 data-i18n="rd_4t">後續商城</h3>
-          <p data-i18n="rd_4p">目標：擴展為全天候電商生態。</p>
+          <p data-i18n="rd_4p">目標：擴展為全時電商生態。</p>
           <ul>
             <li data-i18n="rd_4i1">品牌商城 24 小時接單</li>
             <li data-i18n="rd_4i2">直播預告、AI 選品</li>
             <li data-i18n="rd_4i3">直播切片生成商品頁</li>
             <li data-i18n="rd_4i4">直播／商城庫存同步</li>
             <li data-i18n="rd_4i5">VIP 分級與專屬價格</li>
-            <li data-i18n="rd_4i6">跨直播主推薦</li>
             <li data-i18n="rd_4i7">語音／圖片搜尋</li>
             <li data-i18n="rd_4i8">可疑賣家偵測</li>
           </ul>
