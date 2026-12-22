@@ -212,7 +212,6 @@
       { name: 'Hotkey (VIM)', duration: '3hr', category: 'dev-tools', week: 1 },
       { name: '公司部門介紹', duration: '0.5hr', category: 'orientation', week: 2 },
       { name: 'Product and Project Relationship', duration: '1hr', category: 'domain', week: 2 },
-      { name: 'SBO Table Introduce', duration: '1hr', category: 'product', week: 2 },
       { name: 'Bacchus + QuickSilver Table Introduction', duration: '4hr (2 sessions)', category: 'product', week: 2 },
       { name: 'TrexDino + TypeORM', duration: '1.5hr', category: 'product', week: 3 },
       { name: 'TrexDino 運作機制', duration: '2hr', category: 'product', week: 3 },
@@ -221,26 +220,12 @@
       { name: 'What NOC Can Do for You', duration: null, category: 'general', week: 4 },
       { name: 'Support Orientation', duration: '4hr (2 sessions)', category: 'support', week: 4 },
       { name: 'Incident Management', duration: null, category: 'general', week: 4 },
-      { name: 'B2C Product Overview', duration: '1hr', category: 'product', week: 4 },
       { name: 'Chatbot', duration: '1hr', category: 'product', week: 4 },
       { name: 'Crawler', duration: '1hr', category: 'product', week: 4 },
       { name: 'GeoIP + InfoCenter', duration: '1hr', category: 'product', week: 4 },
       { name: 'C# (Basics + Intermediate + Advanced)', duration: null, category: 'general', week: 4 },
     ];
 
-    const PRODUCTS = [
-      { name: 'Bacchus', icon: '🏛️' },
-      { name: 'QuickSilver', icon: '⚡' },
-      { name: 'SBO Table', icon: '📋' },
-      { name: 'TrexDino', icon: '🦖' },
-      { name: 'New Leo Saiyan', icon: '🦁' },
-      { name: 'Call Center', icon: '📞' },
-      { name: 'NOC', icon: '🖥️' },
-      { name: 'B2C Products', icon: '🛒' },
-      { name: 'Chatbot', icon: '🤖' },
-      { name: 'Crawler', icon: '🕷️' },
-      { name: 'GeoIP + InfoCenter', icon: 'ℹ️' },
-    ];
 
     // Milestone icon mapping
     const MILESTONE_ICONS = {
@@ -473,61 +458,7 @@
       container.appendChild(listEl);
     }
 
-    const PRODUCT_DESCRIPTIONS = {
-      'Bacchus': '紅利與獎金系統',
-      'QuickSilver': '快速交易引擎',
-      'SBO Table': '體育博彩表格',
-      'TrexDino': '後端核心服務',
-      'New Leo Saiyan': '新一代前端平台',
-      'Call Center': '客服中心系統',
-      'NOC': '網路營運中心',
-      'B2C Products': '面向用戶產品',
-      'Chatbot': '智能客服機器人',
-      'Crawler': '資料爬蟲系統',
-      'GeoIP + InfoCenter': '地理定位與資訊中心'
-    };
 
-    function renderProducts() {
-      var container = document.getElementById('courses-section');
-      if (!container) return;
-
-      var mapEl = document.createElement('div');
-      mapEl.className = 'product-map';
-      mapEl.id = 'product-map';
-
-      var titleEl = document.createElement('h3');
-      titleEl.className = 'product-map__title';
-      titleEl.textContent = '🗺️ 產品地圖';
-      mapEl.appendChild(titleEl);
-
-      var gridEl = document.createElement('div');
-      gridEl.className = 'grid grid--3col';
-
-      PRODUCTS.forEach(function(product) {
-        var cardEl = document.createElement('div');
-        cardEl.className = 'product-card card card--compact';
-
-        var iconEl = document.createElement('div');
-        iconEl.className = 'card__icon';
-        iconEl.textContent = product.icon;
-
-        var nameEl = document.createElement('h4');
-        nameEl.className = 'card__title';
-        nameEl.textContent = product.name;
-
-        var descEl = document.createElement('p');
-        descEl.className = 'card__body';
-        descEl.textContent = PRODUCT_DESCRIPTIONS[product.name] || '';
-
-        cardEl.appendChild(iconEl);
-        cardEl.appendChild(nameEl);
-        cardEl.appendChild(descEl);
-        gridEl.appendChild(cardEl);
-      });
-
-      mapEl.appendChild(gridEl);
-      container.appendChild(mapEl);
-    }
 
     function renderCourseMappingPlaceholder() {
       var container = document.getElementById('courses-section');
@@ -555,7 +486,6 @@
     document.addEventListener('DOMContentLoaded', function() {
       renderTimeline();
       renderCourses();
-      renderProducts();
       renderCourseMappingPlaceholder();
     });
   </script>
